@@ -1,14 +1,14 @@
 {
-"checkedAt": "2026-12-21T21:50:20.065Z",
+"checkedAt": "2026-12-21T22:35:42.098Z",
 "sources": [
 {"id":"emiciclo","label":"Pagina dell'emiciclo","url":"https://www.camera.it/deputati/","ok":true,"detail":"398 deputati al loro posto, 14 gruppi e componenti"},
-{"id":"deputato","label":"Dataset deputati","url":"https://dati.camera.it/ocd/dump/deputato-19.rdf.zip","ok":true,"detail":"417 persone"},
-{"id":"mandatoCamera","label":"Dataset mandati","url":"https://dati.camera.it/ocd/dump/mandatoCamera-19.rdf.zip","ok":true,"detail":"399 in corso, 18 terminati"},
 {"id":"elezione","label":"Dataset elezioni","url":"https://dati.camera.it/ocd/dump/elezione-19.rdf.zip","ok":true,"detail":"417 collegi"},
-{"id":"organo","label":"Dataset organi","url":"https://dati.camera.it/ocd/dump/organo-19.rdf.zip","ok":true,"detail":"72 organi attivi"},
-{"id":"ufficioParlamentare","label":"Dataset uffici","url":"https://dati.camera.it/ocd/dump/ufficioParlamentare-19.rdf.zip","ok":true,"detail":"653 cariche in corso"},
 {"id":"incarico","label":"Dataset incarichi nei gruppi","url":"https://dati.camera.it/ocd/dump/incarico-19.rdf.zip","ok":true,"detail":"60 incarichi in corso"},
+{"id":"mandatoCamera","label":"Dataset mandati","url":"https://dati.camera.it/ocd/dump/mandatoCamera-19.rdf.zip","ok":true,"detail":"399 in corso, 18 terminati"},
+{"id":"organo","label":"Dataset organi","url":"https://dati.camera.it/ocd/dump/organo-19.rdf.zip","ok":true,"detail":"72 organi attivi"},
 {"id":"elenco","label":"Elenco dei deputati","url":"https://www.camera.it/deputati/ws/elenco_deputati?_format=json&leg=19","ok":true,"detail":"398 deputati in carica"},
+{"id":"deputato","label":"Dataset deputati","url":"https://dati.camera.it/ocd/dump/deputato-19.rdf.zip","ok":true,"detail":"417 persone"},
+{"id":"ufficioParlamentare","label":"Dataset uffici","url":"https://dati.camera.it/ocd/dump/ufficioParlamentare-19.rdf.zip","ok":true,"detail":"653 cariche in corso"},
 {"id":"commissioni","label":"Pagine delle commissioni","url":"https://www.camera.it/leg19/28","ok":true,"detail":"72 lette su 72"},
 {"id":"schede","label":"Schede personali","url":"https://www.camera.it/deputati/elenco","ok":true,"detail":"4 lette su 4"}
 ],
