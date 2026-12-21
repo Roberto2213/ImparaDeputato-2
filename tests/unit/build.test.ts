@@ -126,11 +126,12 @@ describe('correzioni manuali', () => {
   it('si applicano, liberano il seggio occupato e si possono annullare', () => {
     const fixes = editFixes({}, official.deputies[0]!, { seat: 101, surname: 'Rossi', name: 'Nome100' }, NOW);
     expect(Object.keys(fixes['100']!)).toEqual(['seat', 'surname']);
-    const { data } = applyFixes(official, fixes);
+    const { data, fixes: kept } = applyFixes(official, fixes);
     expect(data.deputies[0]).toMatchObject({ seat: 101, surname: 'Rossi', edited: ['seat', 'surname'] });
     expect(data.deputies[1]!.seat).toBeNull();
-    const restored = withoutFixes(data, fixes).deputies[0]!;
-    expect(restored).toEqual(official.deputies[0]);
+    expect(kept['100']!.seat!.displaced).toBe('101');
+    expect(withoutFixes(data, kept)).toEqual(official);
+    const restored = withoutFixes(data, kept).deputies[0]!;
     expect(editFixes(fixes, restored, { seat: 100, surname: 'Cognome100' }, NOW)).toEqual({});
   });
   it('cadono da sole quando la Camera riporta lo stesso valore', () => {

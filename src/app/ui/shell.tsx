@@ -1,0 +1,76 @@
+/** Cornice comune: intestazione, navigazione, avvisi, piè di pagina. */
+import type { ComponentChildren } from 'preact';
+import { useEffect } from 'preact/hooks';
+import { applyUpdate, updateReady } from '../state/offline.ts';
+import { href, navigate, path } from '../state/router.ts';
+import { settings } from '../state/store.ts';
+import { adminUser } from '../state/session.ts';
+import { inTraining } from '../pages/training.tsx';
+import { Freshness } from '../pages/home.tsx';
+import { DeputyCard } from './deputy-card.tsx';
+import { Icon } from './icon.tsx';
+import type { IconName } from './icon.tsx';
+
+const PAGES: [to: string, label: string, icon: IconName][] = [
+  ['/', 'Allenati', 'allenati'],
+  ['/deputati', 'Deputati', 'deputati'],
+  ['/emiciclo', 'Emiciclo', 'emiciclo'],
+  ['/progressi', 'Progressi', 'progressi'],
+  ['/novita', 'Novità', 'novita'],
+];
+
+export function Shell({ children }: { children: ComponentChildren }) {
+  const playing = inTraining();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'g') {
+        e.preventDefault();
+        navigate('/amministrazione');
+      }
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
+  const { sounds } = settings.value;
+  const isCurrent = (to: string) => path.value === to || (to === '/' && (path.value === '/allenamento' || path.value === '/selezione'));
+  return (
+    <div class="shell" data-playing={playing ? '' : undefined}>
+      <a class="skip" href="#contenuto">Vai al contenuto</a>
+      <header class="top">
+        <a class="brand" href={href('/')}>ImparaDeputato</a>
+        <nav aria-label="Principale">
+          {PAGES.map(([to, label, icon]) => (
+            <a key={to} href={href(to)} aria-current={isCurrent(to) ? 'page' : undefined}><Icon name={icon} />{label}</a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button
+            type="button" class="icon-button" aria-label={sounds ? 'Togli i suoni' : 'Attiva i suoni'}
+            onClick={() => (settings.value = { ...settings.value, sounds: !sounds })}
+          >
+            <Icon name={sounds ? 'suono' : 'muto'} />
+          </button>
+          <a class="icon-button" href={href('/impostazioni')} aria-label="Impostazioni" aria-current={path.value === '/impostazioni' ? 'page' : undefined}><Icon name="impostazioni" /></a>
+          {adminUser.value && <a class="icon-button" href={href('/amministrazione')} aria-label="Amministrazione"><Icon name="lucchetto" /></a>}
+        </div>
+      </header>
+      <main id="contenuto" tabIndex={-1}>{children}</main>
+      {!playing && (
+        <footer>
+          <Freshness />
+          <p>
+            Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>, licenza CC BY-SA.
+          </p>
+          <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0.</p>
+        </footer>
+      )}
+      <DeputyCard />
+      {updateReady.value && !playing && (
+        <div class="toast" role="status">
+          <p>È pronta una nuova versione del sito.</p>
+          <button type="button" class="primary" onClick={applyUpdate}>Aggiorna</button>
+        </div>
+      )}
+    </div>
+  );
+}

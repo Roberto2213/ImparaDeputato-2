@@ -1,0 +1,20 @@
+{
+  "name": "ImparaDeputato",
+  "short_name": "Deputati",
+  "description": "Impara a riconoscere i deputati, i loro gruppi e il posto in Aula.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12343b",
+  "theme_color": "#12343b",
+  "icons": [
+    { "src": "icons/icona-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/icona-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icons/icona-maschera.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Emiciclo", "url": "emiciclo" },
+    { "name": "Cerca un deputato", "url": "deputati" }
+  ]
+}

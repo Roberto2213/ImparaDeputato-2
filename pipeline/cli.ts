@@ -1,6 +1,6 @@
 /**
  * Aggiornamento dei dati: `npm run aggiorna`.
- * Pubblica solo se i controlli passano; altrimenti non tocca nessun file ed esce con codice 2.
+ * Pubblica solo se i controlli passano; altrimenti lascia i dati come sono, annota il motivo ed esce con codice 2.
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -87,6 +87,11 @@ async function main(): Promise<number> {
   for (const c of release.latest?.changes.slice(0, 40) ?? []) log(`  ${c.type}: ${c.name}${c.from ? ` da ${c.from}` : ''}${c.to ? ` a ${c.to}` : ''}`);
 
   if (isBlocked(release.checks) && !options.forza) {
+    const verified = read<Verification>(FILES.verification);
+    // Il motivo resta leggibile sul sito e nell'area di amministrazione.
+    if (!options.prova && verified) {
+      write(FILES.verification, { ...verified, stopped: { at: now, checks: release.checks, changes: release.latest?.changes ?? [] } } satisfies Verification);
+    }
     console.error('\nAggiornamento fermato: restano online i dati precedenti. Usa --forza se hai verificato che i cambiamenti sono reali.');
     return 2;
   }

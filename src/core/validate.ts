@@ -5,7 +5,7 @@
 import type { Check, CheckLevel, Dataset, SeatMap } from './types.ts';
 import { findGroup, familyOf } from './groups.ts';
 import { matchByName } from './matching.ts';
-import { fold, fullName } from './text.ts';
+import { fold, fullName, properCase } from './text.ts';
 import type { OfficialTotals } from './sources/hemicycle.ts';
 import type { RosterRow } from './sources/tables.ts';
 
@@ -46,20 +46,21 @@ export function validate(data: Dataset, evidence: Evidence): Check[] {
     const regionOf = (text: string) => fold(text).replace(/\s*\d*\s*-\s*[pu]\d+.*$/, '').replace(/[^a-z]/g, '').replace(/sudtirol$/, '');
     const counted = new Map<string, number>();
     const expected = new Map(Object.entries(totals.byRegion).map(([k, v]) => [regionOf(k), v]));
+    const label = new Map(Object.keys(totals.byRegion).map((k) => [regionOf(k), properCase(k)]));
     for (const d of active) {
       const key = regionOf(d.constituency);
       const region = expected.has(key) ? key : /^(europa|america|africa)/.test(key) ? 'estero' : key;
       counted.set(region, (counted.get(region) ?? 0) + 1);
     }
     const differences = [...expected].map(([k, v]) => ({ k, v, own: counted.get(k) ?? 0 })).filter(({ v, own }) => own !== v);
-    const wrong = differences.map(({ k, v, own }) => `${k} ${own} invece di ${v}`);
+    const wrong = differences.map(({ k, v, own }) => `${label.get(k)} ${own} invece di ${v}`);
     // La tabella per regione della Camera a volte non comprende tutti i deputati che lei stessa conta.
     const uncounted = totals.women + totals.men - [...expected.values()].reduce((a, b) => a + b, 0);
     const explained = uncounted > 0 && differences.every(({ v, own }) => own > v) && differences.reduce((s, { v, own }) => s + own - v, 0) === uncounted;
     if (expected.size) {
       add('regioni', 'Luogo di elezione', wrong.length && !explained ? 'avviso' : 'ok',
         !wrong.length ? `I conteggi di tutte le ${expected.size} aree coincidono con quelli della Camera.`
-          : explained ? `La tabella della Camera ne colloca ${totals.women + totals.men - uncounted} su ${totals.women + totals.men}; i ${uncounted} mancanti sono in archivio (${list(differences.map(({ k }) => k))}).`
+          : explained ? `La tabella della Camera ne colloca ${totals.women + totals.men - uncounted} su ${totals.women + totals.men}; i ${uncounted} mancanti sono in archivio (${list(differences.map(({ k }) => label.get(k)!))}).`
             : `Non tornano: ${list(wrong)}.`);
     }
   }

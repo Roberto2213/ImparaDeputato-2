@@ -12,11 +12,12 @@ function assign(d: Deputy, field: EditableField, value: unknown): void {
 
 /** Riporta i valori ufficiali al posto di quelli corretti. */
 export function withoutFixes(data: Dataset, fixes: Fixes): Dataset {
+  const givenBack = new Map(Object.values(fixes).flatMap(({ seat }) => (seat?.displaced ? [[seat.displaced, seat.value as number] as const] : [])));
   return {
     ...data,
     deputies: data.deputies.map((d) => {
       const { edited: _, ...rest } = d;
-      const copy: Deputy = { ...rest };
+      const copy: Deputy = { ...rest, ...(givenBack.has(d.id) && { seat: givenBack.get(d.id)! }) };
       for (const [field, fix] of Object.entries(fixes[d.id] ?? {})) assign(copy, field as EditableField, fix.official);
       return copy;
     }),
@@ -51,8 +52,13 @@ export function applyFixes(data: Dataset, fixes: Fixes): FixResult {
   // Un seggio corretto a mano toglie il posto a chi lo occupava secondo la Camera.
   for (const id of Object.keys(kept)) {
     const deputy = byId.get(id)!;
-    if (!kept[id]!.seat || deputy.seat === null) continue;
-    for (const other of byId.values()) if (other !== deputy && other.seat === deputy.seat && !kept[other.id]?.seat) other.seat = null;
+    if (!kept[id]!.seat) continue;
+    const { displaced: _, ...fix } = kept[id]!.seat;
+    kept[id]!.seat = fix;
+    const other = deputy.seat === null ? undefined : [...byId.values()].find((o) => o !== deputy && o.seat === deputy.seat && !kept[o.id]?.seat);
+    if (!other) continue;
+    other.seat = null;
+    kept[id]!.seat = { ...fix, displaced: other.id };
   }
   return { data: { ...data, deputies: [...byId.values()] }, fixes: kept, dropped };
 }

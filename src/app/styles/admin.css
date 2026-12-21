@@ -1,0 +1,40 @@
+.sign-in { display: grid; gap: 2rem; max-width: 40rem; }
+.sign-in form { display: grid; gap: 1rem; }
+.sign-in form .primary { justify-self: start; }
+.sign-in > p { margin-top: -1rem; }
+.steps { display: grid; gap: .75rem; margin: 1rem 0; padding-left: 1.5rem; list-style: decimal; max-width: 68ch; }
+.steps button { display: flex; margin-top: .5rem; }
+
+.admin { display: grid; gap: 2rem; }
+.admin > header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.admin > section { display: grid; gap: 1rem; justify-items: start; max-width: 60rem; }
+.admin > section > :is(.fixes, .upload, .checks, .stopped, .change-group) { width: 100%; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 2rem; padding: 1rem 0; border-block: 1px solid var(--linea); }
+.numbers dt { color: var(--tenue); font-weight: 500; }
+.numbers dd { font-size: 1.2rem; font-weight: 700; font-stretch: 85%; }
+
+.run-steps { display: grid; gap: .375rem; }
+.run-steps li { position: relative; padding-left: 1.75rem; color: var(--tenue); }
+.run-steps li::before { content: ''; position: absolute; left: .125rem; top: .3rem; width: .875rem; height: .875rem; border: 2px solid var(--bordo); border-radius: 50%; }
+.run-steps [data-state='in_progress'] { color: var(--testo); font-weight: 600; }
+.run-steps [data-state='in_progress']::before { border-color: var(--ottone); background: var(--ottone); }
+.run-steps [data-state='success']::before { border-color: var(--giusto); background: var(--giusto); }
+.run-steps [data-state='failure'] { color: var(--sbagliato); font-weight: 600; }
+.run-steps [data-state='failure']::before { border-color: var(--sbagliato); background: var(--sbagliato); }
+.run-outcome { display: grid; gap: .5rem; }
+.stopped, .preview, .upload form, .upload > div { display: grid; gap: 1rem; justify-items: start; }
+.stopped > *, .preview > * { max-width: 100%; }
+.preview > :is(.checks, .change-group) { width: 100%; }
+.fixes li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
+.upload summary { cursor: pointer; }
+.upload summary h2 { display: inline; }
+.upload > div { padding-top: 1rem; }
+
+.editor { display: grid; gap: .875rem 1.25rem; align-items: start; }
+.editor > :is(.editor-organs, .actions, .notice) { grid-column: 1 / -1; }
+.editor-organs { border-block: 1px solid var(--linea); }
+.editor-organs summary { padding: .75rem 0; cursor: pointer; }
+.editor-organs fieldset { padding-bottom: 1rem; }
+.editor-organs fieldset > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+.editor-organs select { width: auto; }
+@media (width >= 40rem) { .editor { grid-template-columns: 1fr 1fr; } .editor > .check { align-self: end; } }

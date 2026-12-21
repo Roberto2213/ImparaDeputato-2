@@ -90,6 +90,8 @@ export interface Verification {
   checkedAt: string;
   sources: SourceStatus[];
   checks: Check[];
+  /** Ultimo aggiornamento fermato dai controlli, finché uno successivo non riesce. */
+  stopped?: { at: string; checks: Check[]; changes: Change[] };
 }
 
 export type ChangeType = 'entra' | 'cessa' | 'gruppo' | 'seggio' | 'organi' | 'nome';
@@ -116,6 +118,8 @@ export interface FieldFix {
   value: unknown;
   official: unknown;
   at: string;
+  /** Solo per il seggio: chi lo occupava secondo la Camera, per ridarglielo se si annulla. */
+  displaced?: string;
 }
 
 export type Fixes = Record<string, Partial<Record<EditableField, FieldFix>>>;

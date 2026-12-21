@@ -1,0 +1,114 @@
+import { deputies, filterDeputies } from '../state/data.ts';
+import type { DeputyView } from '../state/data.ts';
+import { goBack, href, navigate, route, withQuery } from '../state/router.ts';
+import { quizSetup, selection } from '../state/store.ts';
+import { count, DeputyLine, DeputyLink, GroupSelect, OrganSelect, Plate } from '../ui/bits.tsx';
+import { Icon } from '../ui/icon.tsx';
+
+/** I filtri stanno nell'indirizzo: la ricerca si può condividere e resta tornando indietro. */
+const setFilter = (key: string, value: string) => navigate(withQuery({ [key]: value || null }), { replace: true, keepScroll: true });
+
+function useFilters() {
+  const { query } = route.value;
+  const filter = {
+    text: query.get('cerca') ?? '', group: query.get('gruppo') ?? '', organ: query.get('commissione') ?? '', ended: query.get('cessati') === 'si',
+  };
+  return { filter, found: filterDeputies(deputies.value, filter) };
+}
+
+function Filters({ filter, withEnded = false }: { filter: ReturnType<typeof useFilters>['filter']; withEnded?: boolean }) {
+  return (
+    <search>
+      <form class="filters" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
+        <div class="field field-search">
+          <label for="cerca">Cerca per nome, gruppo, commissione o seggio</label>
+          <Icon name="cerca" />
+          <input
+            id="cerca" name="cerca" type="search" value={filter.text} autocomplete="off" spellcheck={false} enterkeyhint="search" {...{ autocorrect: 'off' }}
+            onInput={(e) => setFilter('cerca', e.currentTarget.value)}
+          />
+        </div>
+        <GroupSelect id="filtro-gruppo" value={filter.group} onChange={(v) => setFilter('gruppo', v)} />
+        <OrganSelect id="filtro-commissione" value={filter.organ} onChange={(v) => setFilter('commissione', v)} />
+        {withEnded && (
+          <label class="check">
+            <input type="checkbox" name="cessati" checked={filter.ended} onChange={(e) => setFilter('cessati', e.currentTarget.checked ? 'si' : '')} />
+            Includi i cessati
+          </label>
+        )}
+      </form>
+    </search>
+  );
+}
+
+const Empty = () => (
+  <p class="empty">Nessun deputato con questi filtri. Togline uno, oppure <a href={href(route.value.path)}>ricomincia da tutti</a>.</p>
+);
+
+export function Deputies() {
+  const { filter, found } = useFilters();
+  return (
+    <>
+      <h1>Deputati</h1>
+      <Filters filter={filter} withEnded />
+      <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}</p>
+      {found.length ? (
+        <ul class="people">
+          {found.map((d) => (
+            <li key={d.id}>
+              <DeputyLink deputy={d} class="person"><DeputyLine deputy={d} />{d.seat !== null && <Plate seat={d.seat} />}</DeputyLink>
+            </li>
+          ))}
+        </ul>
+      ) : <Empty />}
+    </>
+  );
+}
+
+/** Scelta a mano dei deputati da allenare. */
+export function Selection() {
+  const { filter, found } = useFilters();
+  const chosen = new Set(selection.value);
+  const toggle = (people: DeputyView[], on: boolean) => {
+    const nextSelection = new Set(selection.value);
+    for (const d of people) nextSelection[on ? 'add' : 'delete'](d.id);
+    selection.value = [...nextSelection];
+  };
+  const visibleChosen = found.filter((d) => chosen.has(d.id)).length;
+  return (
+    <>
+      <h1>Scegli chi allenare</h1>
+      <p>La selezione resta salvata su questo dispositivo finché non la cambi.</p>
+      <Filters filter={filter} />
+      <div class="found-bar">
+        <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}, {count(visibleChosen, 'scelto', 'scelti')}</p>
+        <button type="button" onClick={() => toggle(found, true)} disabled={visibleChosen === found.length}>Aggiungi tutti quelli in elenco</button>
+        <button type="button" onClick={() => toggle(found, false)} disabled={!visibleChosen}>Toglili</button>
+      </div>
+      {found.length ? (
+        <ul class="people">
+          {found.map((d) => (
+            <li key={d.id}>
+              <label class="person">
+                <input type="checkbox" name="deputato" value={d.id} checked={chosen.has(d.id)} onChange={(e) => toggle([d], e.currentTarget.checked)} />
+                <DeputyLine deputy={d} />
+              </label>
+            </li>
+          ))}
+        </ul>
+      ) : <Empty />}
+      <div class="bottom-bar">
+        <p>{count(chosen.size, 'scelto', 'scelti')} in tutto</p>
+        <button
+          type="button" class="primary"
+          onClick={() => {
+            quizSetup.value = { ...quizSetup.value, source: 'selezione' };
+            goBack('/');
+          }}
+        >
+          Usa questa selezione
+        </button>
+      </div>
+    </>
+  );
+}
