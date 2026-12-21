@@ -27,7 +27,6 @@
 .preview > :is(.checks, .change-group) { width: 100%; }
 .fixes li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
 .upload summary { cursor: pointer; }
-.upload summary h2 { display: inline; }
 .upload > div { padding-top: 1rem; }
 
 .editor { display: grid; gap: .875rem 1.25rem; align-items: start; }

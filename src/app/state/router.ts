@@ -5,7 +5,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const read = () => {
   const path = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname;
-  return { path: path.replace(/\/+$/, '') || '/', query: new URLSearchParams(location.search) };
+  return { path: path.replace(/(?:\/index)?\.html$|\/+$/, '') || '/', query: new URLSearchParams(location.search) };
 };
 
 export const route = signal(read());

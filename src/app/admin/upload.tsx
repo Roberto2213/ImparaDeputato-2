@@ -67,10 +67,11 @@ export function Upload() {
   const blocked = !!preview && isBlocked(preview.release.checks);
   return (
     <section>
+      <h2>Caricare i dati a mano</h2>
+      <p>Serve solo se la Camera non risponde alle richieste automatiche. Scarica i file con il tuo browser, poi caricali qui: vedrai che cosa cambia prima di pubblicare.</p>
       <details class="upload">
-        <summary><h2>Caricare i dati a mano</h2></summary>
+        <summary>Mostra la procedura</summary>
         <div>
-          <p>Serve solo se la Camera non risponde alle richieste automatiche. Scarica i file con il tuo browser, poi caricali qui: vedrai che cosa cambia prima di pubblicare.</p>
           <ol class="steps">
             <li>Apri <a href="https://dati.camera.it/sparql" target="_blank" rel="noopener">dati.camera.it/sparql</a>, incolla la prima interrogazione, scegli JSON o CSV e salva il risultato. <Copy text={REGISTRY_QUERY} label="Copia l'interrogazione dell'anagrafica" /></li>
             <li>Facoltativo: ripeti con la seconda, per le commissioni. <Copy text={ORGANS_QUERY} label="Copia l'interrogazione delle commissioni" /></li>
