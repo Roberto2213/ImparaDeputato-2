@@ -55,7 +55,9 @@
   .knowledge figcaption { grid-template-columns: auto 1fr; gap: 2rem; align-items: baseline; }
 }
 
-.found { margin: 1rem 0 .25rem; font-weight: 600; }
+/* Fascia colorata larga quanto lo schermo: il bordo-immagine dipinge fuori senza creare scorrimento laterale. */
+.page-band { display: grid; gap: 1rem; margin-top: calc(-1 * var(--alto)); padding-block: var(--alto) 1.5rem; border-image: conic-gradient(var(--fascia) 0 0) fill 0 / 0 / 0 50vw; }
+.found { margin: 1.25rem 0 .75rem; font-size: 1.125rem; font-weight: 600; }
 .found-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0 .5rem; }
 .found-bar .found { margin: 0 auto 0 0; }
 main > h1 { margin-bottom: 1rem; }

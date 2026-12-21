@@ -7,7 +7,7 @@ import { withQuery } from '../state/router.ts';
 import { href } from '../state/router.ts';
 import { Photo } from './photo.tsx';
 
-/** Targhetta d'ottone con il numero del seggio, come quelle sui banchi. */
+/** Targhetta con il numero del seggio. */
 export const Plate = ({ seat }: { seat: number }) => (
   <span class="plate"><span class="visually-hidden">Seggio </span>{seat}</span>
 );

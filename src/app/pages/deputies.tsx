@@ -49,13 +49,15 @@ export function Deputies() {
   const { filter, found } = useFilters();
   return (
     <>
-      <h1>Deputati</h1>
-      <Filters filter={filter} withEnded />
+      <div class="page-band">
+        <h1>Deputati</h1>
+        <Filters filter={filter} withEnded />
+      </div>
       <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}</p>
       {found.length ? (
-        <ul class="people">
+        <ul class="people gallery">
           {found.map((d) => (
-            <li key={d.id}>
+            <li key={d.id} style={{ '--c': d.color }}>
               <DeputyLink deputy={d} class="person"><DeputyLine deputy={d} />{d.seat !== null && <Plate seat={d.seat} />}</DeputyLink>
             </li>
           ))}
@@ -77,18 +79,20 @@ export function Selection() {
   const visibleChosen = found.filter((d) => chosen.has(d.id)).length;
   return (
     <>
-      <h1>Scegli chi allenare</h1>
-      <p>La selezione resta salvata su questo dispositivo finché non la cambi.</p>
-      <Filters filter={filter} />
+      <div class="page-band">
+        <h1>Scegli chi allenare</h1>
+        <p>La selezione resta salvata su questo dispositivo finché non la cambi.</p>
+        <Filters filter={filter} />
+      </div>
       <div class="found-bar">
         <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}, {count(visibleChosen, 'scelto', 'scelti')}</p>
         <button class="btn btn-outline-primary" type="button" onClick={() => toggle(found, true)} disabled={visibleChosen === found.length}>Aggiungi tutti quelli in elenco</button>
         <button class="btn btn-outline-primary" type="button" onClick={() => toggle(found, false)} disabled={!visibleChosen}>Toglili</button>
       </div>
       {found.length ? (
-        <ul class="people">
+        <ul class="people gallery">
           {found.map((d) => (
-            <li key={d.id}>
+            <li key={d.id} style={{ '--c': d.color }}>
               <label class="person">
                 <input class="form-check-input" type="checkbox" name="deputato" value={d.id} checked={chosen.has(d.id)} onChange={(e) => toggle([d], e.currentTarget.checked)} />
                 <DeputyLine deputy={d} />

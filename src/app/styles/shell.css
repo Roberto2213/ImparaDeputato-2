@@ -25,7 +25,7 @@
 .navbar-nav .nav-link:hover { text-decoration: underline; }
 .navbar-nav .nav-link.active { border-bottom-color: #fff; }
 
-main { flex: 1; width: 100%; max-width: 82rem; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem) var(--margine) 3.5rem; }
+main { --alto: clamp(1.25rem, 3vw, 2.5rem); flex: 1; width: 100%; max-width: 82rem; margin: 0 auto; padding: var(--alto) var(--margine) 3.5rem; }
 main:focus { outline: none; }
 .loading { padding: 4rem 0; text-align: center; margin: auto; }
 

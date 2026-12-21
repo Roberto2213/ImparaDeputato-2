@@ -6,8 +6,10 @@
 .board [data-dim] { stroke: color-mix(in srgb, var(--c) 80%, var(--piano)); }
 .board [data-dim]:not([data-hollow]) { fill: color-mix(in srgb, var(--c) 80%, var(--piano)); }
 .board [data-off] { fill: light-dark(#e6ebf1, #283c53); stroke: none; }
-/* Nelle mappe piccole un contorno sottile sparirebbe. */
-.card .board circle:not([data-off]) { stroke-width: 9; }
+/* Nella scheda: i posti del gruppo più chiari, il suo pieno e cerchiato. */
+.card .board { background: none; }
+.card .board [data-dim] { stroke: none; fill: color-mix(in srgb, var(--c) 55%, var(--piano)); }
+.card .board [data-mark] { stroke-width: 9; }
 .board [data-mark] { stroke: var(--testo); stroke-width: 7; }
 .board [data-mark='sbagliato'] { stroke-dasharray: 14 8; }
 .board[data-interactive] svg { cursor: pointer; }

@@ -8,6 +8,7 @@
 .group-name::before { content: ''; flex: none; width: .7em; height: .7em; border-radius: 50%; background: var(--c); }
 
 .badge { margin-left: .5em; vertical-align: .15em; }
+h2 .badge { font-size: .9375rem; vertical-align: .4em; }
 .badge-cessato { border: 1px solid var(--bordo); color: var(--tenue); }
 
 .photo { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; background: light-dark(#e3eaf1, #21364d); }
@@ -56,37 +57,79 @@ label.person:has(:checked) { background: var(--scelta); }
 .field-search input { padding-left: 2.75rem; }
 @media (width >= 48rem) {
   .filters { grid-template-columns: 2fr 1fr 1.4fr auto; }
+  .filters:not(:has(> .check)) { grid-template-columns: 2fr 1fr 1.4fr; }
   .field-search { grid-column: auto; }
 }
 
+/* Elenco a volti grandi: per imparare le facce la foto conta più di tutto il resto. */
+.people.gallery { grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: .75rem; }
+/* Il riquadro è la voce dell'elenco, non il collegamento: `content-visibility` taglierebbe ombra e contorno. */
+.gallery li { border: 1px solid var(--linea); border-radius: 4px; background: var(--piano); box-shadow: var(--ombra); }
+.gallery li:nth-child(n + 25) { contain-intrinsic-size: auto 20rem; }
+.gallery .person { position: relative; flex-direction: column; align-items: stretch; gap: 0; height: 100%; padding: 0; }
+.gallery .person .photo { width: 100%; border-radius: 3px 3px 0 0; border-bottom: .25rem solid var(--c); }
+.gallery .person-text { flex: 1; align-content: start; gap: .125rem; margin: 0; padding: .625rem .75rem .75rem; }
+.gallery .person-name { font-size: 1.0625rem; overflow-wrap: break-word; }
+.gallery .badge { display: table; margin: .125rem 0; }
+.gallery .group-name { font-size: .9375rem; line-height: 1.3; }
+.gallery .plate, .gallery .form-check-input { position: absolute; z-index: 1; top: .5rem; right: .5rem; }
+.gallery .plate { background: light-dark(rgb(255 255 255 / .94), rgb(12 24 38 / .9)); }
+.gallery .form-check-input { width: 1.75rem; height: 1.75rem; }
+.gallery li:hover { border-color: var(--blu); }
+.gallery .person:hover { background: none; }
+.gallery li:has(:checked) { border-color: var(--blu); background: var(--scelta); box-shadow: 0 0 0 2px var(--blu); }
+.gallery li:has(:focus-visible) { outline: 3px solid light-dark(#000, #fff); outline-offset: 2px; }
+.gallery :focus-visible { outline: none; box-shadow: none; }
+@media (width >= 48rem) {
+  .people.gallery { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: 1.25rem; }
+}
+
 /* Finestra */
-dialog { width: min(46rem, 100% - 2rem); max-height: min(100dvh - 2rem, 54rem); padding: 0; border: 0; border-radius: 4px; background: var(--piano); color: inherit; overflow: auto; }
+dialog { width: min(54rem, 100% - 2rem); max-height: min(100dvh - 2rem, 54rem); padding: 0; border: 0; border-radius: 4px; background: var(--piano); color: inherit; overflow: auto; }
 dialog:focus { outline: none; }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 20 41 / .7); overflow: hidden; overscroll-behavior: contain; }
 /* Resta in vista scorrendo e non toglie spazio al contenuto. */
-.dialog-close { position: sticky; z-index: 1; top: .5rem; display: flex; margin: .5rem .5rem -3.25rem auto; background: var(--piano); }
+.dialog-close { position: sticky; z-index: 1; top: .5rem; display: grid; margin: .5rem .5rem -3.25rem auto; border-radius: 50%; background: var(--piano); }
 @media (width < 40rem) {
   dialog { width: 100%; max-width: none; margin: auto 0 0; max-height: calc(100dvh - 2rem); border-radius: 8px 8px 0 0; }
 }
 
 .dialog-close .icon { width: 2rem; height: 2rem; }
 
-/* Scheda del deputato */
-.card { display: grid; grid-template-columns: clamp(6.5rem, 26vw, 11rem) 1fr; gap: 1rem 1.5rem; padding: 1.25rem; }
-.card > header { display: grid; align-content: start; justify-items: start; gap: .375rem; padding: .25rem 2.5rem 0 0; }
-.card h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
-.card-body, .card > form { grid-column: 1 / -1; }
-.card-body { display: grid; gap: 1.25rem; align-items: start; }
-.card-seat { display: grid; gap: .5rem; }
-.card dl { display: grid; gap: .875rem; }
-.card dt { color: var(--tenue); font-size: .9375rem; }
+/* Scheda del deputato: in alto chi è, sotto dove siede */
+.card { display: grid; grid-template-columns: 8rem 1fr; grid-template-rows: auto auto; background: var(--fascia); }
+.card > .photo { border-radius: 0; border-bottom: .375rem solid var(--c); aspect-ratio: auto; min-height: 10.75rem; }
+.card > header { display: grid; align-content: center; justify-items: start; gap: .375rem; padding: 1rem 3.25rem 1rem 1rem; border-bottom: .375rem solid var(--c); }
+.card > header .group-name { line-height: 1.3; }
+.card h2 { font-size: clamp(1.625rem, 5vw, 2.25rem); line-height: 1.15; }
+.card > dl, .card-body, .card > form, .card > footer { grid-column: 1 / -1; }
+.card > dl, .card-body, .card > form { padding: 1.25rem var(--card-gap); }
+.card { --card-gap: 1rem; }
+.card > dl { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 1rem 2.5rem; }
+.card dt { color: var(--tenue); font-size: .9375rem; font-weight: 400; line-height: 1.4; }
+.card dd { font-weight: 600; line-height: 1.35; }
+.card dd p { max-width: none; }
+.card-organs { grid-column: 1 / -1; }
 .card dd ul { display: grid; gap: .375rem; }
-.card dd li strong { display: block; font-size: .9375rem; }
-.card-source { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.card dd li strong { display: block; font-weight: 600; color: var(--blu); font-size: .9375rem; }
+.card-body, .card > form { background: var(--piano); }
+.card-body { display: grid; gap: 1.5rem; }
+.card-body h3 { margin-bottom: .75rem; }
+.card-body .people li:last-child { border: 0; }
+.card > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .875rem var(--card-gap); border-top: 1px solid var(--linea); background: var(--piano); }
 @media (width >= 40rem) {
-  .card { padding: 1.5rem; }
-  .card-body { grid-template-columns: 1fr 1fr; }
-  .card-body > dl:first-child { grid-column: 1 / -1; }
-  .card-source { grid-column: 1 / -1; }
+  .card { --card-gap: 2rem; grid-template-columns: 15rem 1fr; grid-template-rows: auto 1fr; }
+  /* La foto tiene le sue proporzioni anche accanto a un elenco lungo di commissioni. */
+  .card > .photo { grid-row: span 2; align-self: start; aspect-ratio: 3 / 4; border: 0; }
+  .card > header { padding: 1.75rem 4rem 0 var(--card-gap); border: 0; }
+  .card > dl { grid-column: 2; }
+  .card > dl + * { border-top: .375rem solid var(--c); }
+  .card dd ul:has(> :nth-child(5)) { display: block; columns: 2; column-gap: 1.5rem; }
+  .card dd li { break-inside: avoid; margin-bottom: .375rem; }
+  /* Mentre si modifica l'intestazione si riduce: lo spazio serve ai campi. */
+  .card:has(> form) { grid-template-columns: 7rem 1fr; }
+  .card:has(> form) > .photo { grid-row: auto; min-height: 0; }
+  .card > header:has(+ form) { padding-block: 0; }
+  .card-body { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; padding-block: 1.5rem; }
 }
