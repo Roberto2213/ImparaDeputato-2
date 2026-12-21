@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { modeInfo } from '../../quiz/modes.ts';
 import { summarize } from '../../quiz/session.ts';
 import type { Question, Session } from '../../quiz/session.ts';
@@ -54,7 +54,7 @@ function Round({ session: current, question }: { session: Session; question: Que
     const timer = setTimeout(next, 1400);
     return () => clearTimeout(timer);
   }, [answered]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
       const target = e.target as Element;

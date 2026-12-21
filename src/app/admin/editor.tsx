@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import type { InputHTMLAttributes } from 'preact';
 import { editFixes } from '../../core/fixes.ts';
 import { longName } from '../../core/groups.ts';
 import { KIND_LABEL, KIND_ORDER } from '../../core/organs.ts';
@@ -121,7 +122,7 @@ export default function Editor({ deputy, onDone }: { deputy: DeputyView; onDone:
   );
 }
 
-function Text({ name, label, value, ...rest }: { name: string; label: string; value: string; type?: 'url'; required?: boolean; pattern?: string; placeholder?: string }) {
+function Text({ name, label, value, ...rest }: { name: string; label: string; value: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div class="field">
       <label for={`mod-${name}`}>{label}</label>
