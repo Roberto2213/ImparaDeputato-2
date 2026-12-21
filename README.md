@@ -1,0 +1,83 @@
+# ImparaDeputato
+
+Un sito per imparare a riconoscere i deputati della XIX legislatura: il volto, il gruppo, il posto in Aula. Funziona su telefono e computer, si installa come app e va anche senza rete.
+
+Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto2213/imparadeputato). Non serve un server: sono file statici, quindi l'hosting è gratuito.
+
+## Che cosa fa
+
+- **Sei modalità di allenamento**: Classica (dalla foto al nome), Trova il volto, Manuale (scrivi cognome e gruppo), Chi siede qui?, Indovina il seggio, Clicca il seggio.
+- **Ripasso programmato**: chi sbagli torna presto, chi sai torna dopo giorni o settimane. Sul tabellone dell'Aula si accende il seggio di chi hai imparato.
+- **Filtri** per gruppo e commissione, oppure una selezione personale. Risultato finale con record e ripasso degli errori.
+- **Ricerca e schede** di tutti i deputati, **mappa dell'emiciclo** con filtri per gruppo e commissione.
+- **Novità**: chi entra, chi esce, chi cambia gruppo o posto, e i controlli fatti sui dati.
+- **Amministrazione**: aggiornamento immediato, correzioni a mano, caricamento di file.
+
+## Da dove vengono i dati
+
+Ogni giorno `pipeline/` legge le fonti ufficiali della Camera e le confronta tra loro:
+
+| Dato | Fonte principale |
+| --- | --- |
+| Chi è in carica, seggio e gruppo | pagina dell'emiciclo su camera.it |
+| Anagrafica, mandati, collegi, incarichi | dataset aperti di dati.camera.it |
+| Commissioni e altri organi | pagina di ciascun organo |
+| Controprova dei gruppi | elenco dei deputati e, se non coincide, scheda personale |
+
+Prima di pubblicare controlla che i totali coincidano con quelli dichiarati dalla Camera (deputati, donne e uomini, regioni), che non ci siano seggi doppi, che le commissioni siano complete e che i cambiamenti non siano sospetti. Se qualcosa non torna **restano online i dati precedenti** e il motivo si legge nella pagina Novità.
+
+I dati stanno in `public/dati/`. Ogni aggiornamento è un commit, quindi la cronologia di Git racconta quando è cambiato che cosa.
+
+## Mettere online il sito
+
+1. Il repository deve essere **pubblico**: così GitHub Pages e GitHub Actions sono gratuiti. Con un repository privato, nel piano gratuito, Pages non è disponibile e i minuti di Actions sono limitati.
+2. In **Settings → Pages**, alla voce Source, scegli **GitHub Actions**.
+3. In **Actions** avvia “Pubblica il sito”. Da lì in poi ogni modifica su `main` va online da sola.
+
+Il sito è una cartella di file: `npm run build` la crea in `dist/` e qualunque altro hosting statico va bene. Se non sta alla radice del dominio, indica il percorso con `BASE_PATH=/cartella/ npm run build`.
+
+## Aggiornare i dati
+
+In automatico ogni giorno, con “Aggiorna i dati”. A mano, in uno di questi modi:
+
+- dal sito: Impostazioni → Amministrazione (o Ctrl+Maiusc+G) → **Aggiorna ora**;
+- dal proprio computer, **senza GitHub Actions**:
+
+  ```bash
+  npm run aggiorna
+  ```
+
+  poi si salvano i file di `public/dati/` con un commit. `npm run aggiorna -- --prova` controlla senza scrivere, `npm run aggiorna -- --aiuto` elenca le altre opzioni.
+
+### Accesso all'amministrazione
+
+Non ci sono password nel codice né un server che le custodisca. Si entra con un token personale di GitHub (*fine-grained*) limitato a questo repository, con permessi **Contents** e **Actions** in lettura e scrittura. Il token resta nella scheda del browser aperta e viene inviato solo a GitHub.
+
+Le correzioni a mano stanno in `public/dati/correzioni.json`: si sommano ai dati ufficiali, sopravvivono agli aggiornamenti e spariscono da sole quando la Camera riporta lo stesso valore.
+
+## Lavorare sul codice
+
+Serve Node 22.18 o successivo.
+
+```bash
+npm install
+npm run dev        # sito in locale
+npm test           # prove della logica e delle fonti
+npm run test:e2e   # prove nel browser (la prima volta: npx playwright install chromium)
+npm run build      # controllo dei tipi e compilazione
+```
+
+| Cartella | Contenuto |
+| --- | --- |
+| `src/core/` | modello dei dati, lettura delle fonti, controlli: usata sia dalla pipeline sia dal sito |
+| `src/quiz/` | regole delle modalità, punteggi, ripasso programmato |
+| `src/app/` | interfaccia (Preact) |
+| `src/sw.js` | uso senza rete |
+| `pipeline/` | scaricamento e aggiornamento dei dati, senza dipendenze |
+| `tests/` | prove, con estratti reali delle pagine della Camera |
+
+## Licenze
+
+Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Realizzato da Roberto Bastevole.
+
+Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Carattere Archivo: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)).

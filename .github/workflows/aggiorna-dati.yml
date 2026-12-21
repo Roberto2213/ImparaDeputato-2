@@ -1,0 +1,66 @@
+name: Aggiorna i dati
+
+on:
+  schedule:
+    # Ogni giorno alle 5:17 UTC (6:17 o 7:17 in Italia).
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: Pubblica anche se i controlli lo sconsigliano
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-dati
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      cambiato: ${{ steps.salva.outputs.cambiato }}
+    steps:
+      - name: Prende il progetto
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Prepara Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Nessuna installazione: la pipeline usa solo Node.
+      - name: Scarica e controlla i dati
+        id: dati
+        continue-on-error: true
+        run: node pipeline/cli.ts ${{ inputs.forza && '--forza' || '' }}
+      # Anche un aggiornamento fermato dai controlli lascia scritto il motivo in verifica.json.
+      - name: Salva i dati nel repository
+        id: salva
+        run: |
+          if [ -z "$(git status --porcelain public/dati)" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/dati
+          git commit -m "Aggiorna i dati"
+          git pull --rebase
+          git push
+          echo "cambiato=true" >> "$GITHUB_OUTPUT"
+      - name: Riporta l'esito dei controlli
+        if: steps.dati.outcome == 'failure'
+        run: |
+          echo "::error::Aggiornamento non pubblicato: il motivo è nel passo 'Scarica e controlla i dati'."
+          exit 1
+
+  # I commit fatti da un flusso non ne avviano altri: la pubblicazione va chiamata da qui.
+  pubblica:
+    needs: aggiorna
+    if: ${{ !cancelled() && needs.aggiorna.outputs.cambiato == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pubblica.yml

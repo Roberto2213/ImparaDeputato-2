@@ -1,5 +1,5 @@
 {
-"checkedAt": "2026-12-21T21:32:31.641Z",
+"checkedAt": "2026-12-21T21:50:20.065Z",
 "sources": [
 {"id":"emiciclo","label":"Pagina dell'emiciclo","url":"https://www.camera.it/deputati/","ok":true,"detail":"398 deputati al loro posto, 14 gruppi e componenti"},
 {"id":"deputato","label":"Dataset deputati","url":"https://dati.camera.it/ocd/dump/deputato-19.rdf.zip","ok":true,"detail":"417 persone"},
@@ -10,16 +10,17 @@
 {"id":"incarico","label":"Dataset incarichi nei gruppi","url":"https://dati.camera.it/ocd/dump/incarico-19.rdf.zip","ok":true,"detail":"60 incarichi in corso"},
 {"id":"elenco","label":"Elenco dei deputati","url":"https://www.camera.it/deputati/ws/elenco_deputati?_format=json&leg=19","ok":true,"detail":"398 deputati in carica"},
 {"id":"commissioni","label":"Pagine delle commissioni","url":"https://www.camera.it/leg19/28","ok":true,"detail":"72 lette su 72"},
-{"id":"schede","label":"Schede personali","url":"https://www.camera.it/deputati/elenco","ok":true,"detail":"22 lette su 22"}
+{"id":"schede","label":"Schede personali","url":"https://www.camera.it/deputati/elenco","ok":true,"detail":"4 lette su 4"}
 ],
 "checks": [
 {"id":"totale","level":"ok","title":"Deputati in carica","detail":"399 in archivio, 399 secondo il conteggio della Camera."},
 {"id":"genere","level":"ok","title":"Donne e uomini","detail":"133 donne e 266 uomini; la Camera ne conta 133 e 266."},
-{"id":"regioni","level":"ok","title":"Luogo di elezione","detail":"La tabella della Camera ne colloca 395 su 399; i 4 mancanti sono in archivio (abruzzo, calabria, veneto)."},
+{"id":"regioni","level":"ok","title":"Luogo di elezione","detail":"La tabella della Camera ne colloca 395 su 399; i 4 mancanti sono in archivio (Abruzzo, Calabria, Veneto)."},
 {"id":"identita","level":"ok","title":"Identità","detail":"Ogni deputato ha un identificativo unico, un nome e un cognome."},
 {"id":"gruppi","level":"ok","title":"Gruppo di ogni deputato","detail":"Tutti i deputati in carica hanno un gruppo riconosciuto."},
 {"id":"controprova","level":"ok","title":"Controprova sui gruppi","detail":"394 gruppi su 397 coincidono con l'elenco dei deputati della Camera. Lì risultano ancora nel gruppo precedente, ma la scheda personale dà ragione all'archivio: Bicchielli Pino (Forza Italia - Berlusconi Presidente - PPE), Patriarca Annarita (Forza Italia - Berlusconi Presidente - PPE), Pisano Calogero (Fratelli d'Italia). Non presenti in quell'elenco: D'Amico Luciano, Locatelli Stefano."},
 {"id":"seggi","level":"ok","title":"Seggi","detail":"398 deputati hanno un seggio, tutti diversi. Senza seggio nella pagina della Camera: Fontana Lorenzo."},
-{"id":"commissioni","level":"ok","title":"Commissioni","detail":"14 commissioni permanenti, da 23 a 30 componenti; 69 organi in tutto."}
+{"id":"commissioni","level":"ok","title":"Commissioni","detail":"14 commissioni permanenti, da 23 a 30 componenti; 69 organi in tutto."},
+{"id":"variazioni","level":"ok","title":"Entità dei cambiamenti","detail":"Rispetto alla versione precedente: 0 cambi di gruppo, 0 tra entrati e cessati."}
 ]
 }

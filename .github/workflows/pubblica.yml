@@ -1,0 +1,58 @@
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pubblica
+
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Prende l'ultima versione
+        uses: actions/checkout@v7
+        with:
+          # Il ramo, non il commit di partenza: così comprende i dati appena salvati.
+          ref: ${{ github.ref_name }}
+      - name: Prepara Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Legge l'indirizzo del sito
+        id: pagine
+        uses: actions/configure-pages@v6
+      - name: Installa gli strumenti
+        run: npm ci
+      - name: Prova il codice
+        run: npm test
+      - name: Compila il sito
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pagine.outputs.base_path }}
+      - name: Prepara i file
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  metti-online:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - name: Mette online il sito
+        id: online
+        uses: actions/deploy-pages@v5
