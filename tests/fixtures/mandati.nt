@@ -1,0 +1,21 @@
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://purl.org/dc/elements/1.1/date>	"20221008-20251203" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/endDate>	"20251203" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/motivoTermine>	"Dimissioni per incompatibilita'" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://dati.camera.it/ocd/rif_elezione>	<http://dati.camera.it/ocd/elezione.rdf/e19_307394_20220930> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/startDate>	"20221008" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://dati.camera.it/ocd/mandatoCamera> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/rif_elezione>	<http://dati.camera.it/ocd/elezione.rdf/e19_308883_20221008> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://purl.org/dc/elements/1.1/title>	"Mandato Camera di DAVIDE AIELLO per la Legislatura XIX della Repubblica" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://www.w3.org/2000/01/rdf-schema#label>	"Mandato Camera di CHIARA LA PORTA per la Legislatura XIX della Repubblica"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://www.w3.org/2000/01/rdf-schema#label>	"Mandato Camera di DAVIDE AIELLO per la Legislatura XIX della Repubblica"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/rif_leg>	<http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://lod.xdams.org/ontologies/ods/modified>	"2025-12-04T13:15:22Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://dati.camera.it/ocd/startDate>	"20220930" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://purl.org/dc/elements/1.1/date>	"20220930" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://purl.org/dc/elements/1.1/title>	"Mandato Camera di CHIARA LA PORTA per la Legislatura XIX della Repubblica" .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://dati.camera.it/ocd/rif_deputato>	<http://dati.camera.it/ocd/deputato.rdf/d308883_19> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://lod.xdams.org/ontologies/ods/modified>	"2024-07-05T12:58:59Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://dati.camera.it/ocd/rif_deputato>	<http://dati.camera.it/ocd/deputato.rdf/d307394_19> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://dati.camera.it/ocd/convalida>	"2024-07-03"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_307394_20220930>	<http://dati.camera.it/ocd/rif_leg>	<http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> .
+<http://dati.camera.it/ocd/mandatoCamera.rdf/mc19_308883_20221008>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://dati.camera.it/ocd/mandatoCamera> .
