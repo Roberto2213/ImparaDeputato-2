@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImparaDeputato – Allenamento sui deputati della XIX Legislatura</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#0066CC">
+    <link rel="preload" href="/static/vendor/bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+    <link rel="stylesheet" href="/static/training_styles.css">
+    <link rel="stylesheet" href="/static/institutional.css">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Deputati">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192x192.png">
+    <style>
+        /* Stili dedicati per GodMode nella sezione Cerca Deputato */
+        .gm-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .gm-form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+
+    <header class="site-header" role="banner">
+        <div class="it-header-slim-wrapper">
+            <div class="header-container">
+                <div class="header-slim-wrapper-content">
+                    <p class="slim-note">Progetto didattico indipendente, non affiliato alla Camera dei deputati</p>
+                    <a href="https://dati.camera.it/" target="_blank" rel="noopener noreferrer">Dati aperti: dati.camera.it
+                        <svg class="icon icon-xs icon-white" aria-hidden="true" style="width:14px;height:14px;fill:#fff;vertical-align:-2px"><use href="/static/vendor/bootstrap-italia/svg/sprites.svg#it-external-link"></use></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="it-header-center-wrapper">
+            <div class="header-container">
+                <div class="it-header-center-content-wrapper">
+                    <a class="it-brand-wrapper" href="/" aria-label="ImparaDeputato, pagina iniziale">
+                        <svg class="icon icon-xl" aria-hidden="true"><use href="/static/vendor/bootstrap-italia/svg/sprites.svg#it-pa"></use></svg>
+                        <div>
+                            <p class="it-brand-title">ImparaDeputato</p>
+                            <p class="it-brand-tagline">Allenamento sui deputati della XIX Legislatura</p>
+                        </div>
+                    </a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambia tema chiaro/scuro" title="Cambia tema">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="main-content">
+        <h1 class="visually-hidden">ImparaDeputato: allenamento sui deputati della XIX Legislatura</h1>
+
+        <div id="setup-screen">
+            <h1>Nuovo allenamento</h1>
+
+            <section class="setup-step" aria-labelledby="step1-title">
+                <h2 class="step-title" id="step1-title"><span class="step-num">1</span> Scegli la modalità</h2>
+                <!-- il select resta la fonte di verità per training_logic.js; le schede lo pilotano -->
+                <select id="game-mode-select" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                    <option value="classic">Classica</option>
+                    <option value="manual">Manuale</option>
+                    <option value="seat">Indovina il seggio</option>
+                    <option value="click-seat">Clicca il seggio</option>
+                </select>
+                <div class="mode-cards" role="radiogroup" aria-labelledby="step1-title">
+                    <button type="button" class="mode-card" role="radio" data-mode="classic" aria-checked="true">
+                        <span class="mode-level">Facile</span>
+                        <span class="mode-name">Classica</span>
+                        <span class="mode-desc">Riconosci il deputato tra 4 opzioni.</span>
+                    </button>
+                    <button type="button" class="mode-card" role="radio" data-mode="manual" aria-checked="false">
+                        <span class="mode-level">Media</span>
+                        <span class="mode-name">Manuale</span>
+                        <span class="mode-desc">Scrivi il cognome e scegli il gruppo.</span>
+                    </button>
+                    <button type="button" class="mode-card" role="radio" data-mode="seat" aria-checked="false">
+                        <span class="mode-level">Difficile</span>
+                        <span class="mode-name">Indovina il seggio</span>
+                        <span class="mode-desc">Scrivi il numero del seggio in Aula.</span>
+                    </button>
+                    <button type="button" class="mode-card" role="radio" data-mode="click-seat" aria-checked="false">
+                        <span class="mode-level">Esperta</span>
+                        <span class="mode-name">Clicca il seggio</span>
+                        <span class="mode-desc">Individua il seggio sulla mappa dell'emiciclo.</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="setup-step" aria-labelledby="step2-title">
+                <h2 class="step-title" id="step2-title"><span class="step-num">2</span> Scegli chi allenare</h2>
+                <div class="setup-grid">
+                    <div class="form-group">
+                        <label for="deputy-source-select">Fonte dei deputati</label>
+                        <div class="custom-select">
+                            <select id="deputy-source-select">
+                                <option value="all">Tutti i deputati (con filtri)</option>
+                                <option value="manual">Selezione personalizzata</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="rounds-input-container">
+                        <label for="rounds-input">Numero di deputati</label>
+                        <input type="number" id="rounds-input" value="10" min="1" max="100" inputmode="numeric">
+                    </div>
+
+                    <div class="form-group" id="group-select-container">
+                        <label for="group-select">Gruppo parlamentare</label>
+                        <div class="custom-select">
+                            <select id="group-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="committee-select-container">
+                        <label for="committee-select">Commissione (facoltativa)</label>
+                        <div class="custom-select">
+                            <select id="committee-select"></select>
+                        </div>
+                    </div>
+
+                    <div id="manual-selection-controls" class="form-group setup-grid-full hidden">
+                        <button class="btn-secondary-full" id="open-selection-modal-btn" type="button">Seleziona i deputati…</button>
+                        <p id="selected-count-info" class="info-text">0 deputati selezionati</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="action-bar">
+                <div class="action-bar-info">
+                    <p id="deputy-count-info"></p>
+                    <p id="personal-record-display" class="hidden"></p>
+                </div>
+                <div class="action-bar-buttons">
+                    <button class="btn-secondary" id="search-btn" type="button">Cerca un deputato</button>
+                    <button class="btn-primary" id="start-btn" type="button">Inizia l'allenamento</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div id="game-header" class="game-header">
+                <div>
+                    <div id="progress-text">Domanda 1 / 10</div>
+                    <div id="score-text" class="score-text">Punteggio: 0</div>
+                </div>
+                <button id="quit-btn" class="btn-secondary">Esci</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+            <div class="play-layout">
+                <div id="image-container">
+                    <img id="deputy-image" src="" alt="Foto del deputato da riconoscere">
+                </div>
+                <div class="play-controls">
+                    <h2 class="play-question">Chi è questo deputato?</h2>
+                    <div id="answers-container" role="group" aria-label="Risposte possibili"></div>
+                    <div id="feedback-text" class="feedback-text" role="status" aria-live="polite"></div>
+                    <p class="play-hint">Da tastiera: premi 1–4 per rispondere.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="manual-game-screen" class="hidden">
+            <div id="manual-game-header" class="game-header">
+                <div>
+                    <div id="manual-progress-text">Domanda 1 / 10</div>
+                    <div id="manual-score-text" class="score-text">Punteggio: 0</div>
+                </div>
+                <button id="manual-quit-btn" class="btn-secondary">Esci</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+
+            <div class="manual-layout-grid">
+                <div id="manual-image-container">
+                    <img id="manual-deputy-image" src="" alt="Foto del deputato">
+                </div>
+                <div class="manual-controls">
+                    <h2 class="play-question">Chi è questo deputato?</h2>
+                    <div id="manual-inputs-container">
+                        <div class="form-group">
+                            <label for="lastname-input">Cognome</label>
+                            <input type="text" id="lastname-input" placeholder="Es. Rossi" autocomplete="off" autocapitalize="words">
+                        </div>
+                        <div class="form-group">
+                            <label for="group-guess-select">Gruppo parlamentare</label>
+                            <div class="custom-select" id="group-guess-wrapper">
+                                <select id="group-guess-select"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="hints-container">
+                        <button id="hint-group-btn" class="btn-secondary" type="button">Aiuto: gruppo</button>
+                        <button id="hint-initial-btn" class="btn-secondary" type="button">Aiuto: iniziale</button>
+                    </div>
+                    <div id="hints-display-area" class="hidden"></div>
+                    <button class="btn-primary" id="submit-manual-answer-btn" type="button">Conferma risposta</button>
+                    <div id="manual-feedback-text" class="feedback-text" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="seat-game-screen" class="hidden">
+            <div id="seat-game-header" class="game-header">
+                <div>
+                    <div id="seat-progress-text">Domanda 1 / 10</div>
+                    <div id="seat-score-text" class="score-text">Punteggio: 0</div>
+                </div>
+                <button id="seat-quit-btn" class="btn-secondary">Esci</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+
+            <div class="manual-layout-grid">
+                <div id="seat-image-container">
+                    <img id="seat-deputy-image" src="" alt="Foto del deputato">
+                </div>
+                <div class="seat-controls">
+                    <h2 class="play-question">In quale seggio siede?</h2>
+                    <div id="seat-inputs-container">
+                        <div class="form-group">
+                            <label for="seat-input">Numero del seggio</label>
+                            <input type="number" id="seat-input" placeholder="Es. 325" min="1" max="661" inputmode="numeric">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="submit-seat-answer-btn" type="button">Conferma seggio</button>
+                    <div id="seat-feedback-text" class="feedback-text" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="click-seat-game-screen" class="hidden">
+            <div id="click-seat-game-header" class="game-header">
+                <div>
+                    <div id="click-seat-progress-text">Domanda 1 / 10</div>
+                    <div id="click-seat-score-text" class="score-text">Punteggio: 0</div>
+                </div>
+                <button id="click-seat-quit-btn" class="btn-secondary">Esci</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+
+            <h2 id="click-seat-question-text" class="play-question play-question-center"></h2>
+            <iframe id="quiz-emiciclo-iframe" src="about:blank" title="Mappa Emiciclo Quiz"></iframe>
+            <div id="click-seat-feedback-text" class="feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div id="end-screen" class="hidden">
+            <h1>Allenamento concluso</h1>
+            <div class="kpi-grid">
+                <div class="kpi"><strong id="final-score-text">0 / 0</strong><span id="final-score-label">Risposte corrette</span></div>
+                <div class="kpi"><strong id="final-accuracy-text">0%</strong><span>Precisione</span></div>
+                <div class="kpi"><strong id="final-record-text">–</strong><span id="final-record-label">Miglior risultato</span></div>
+            </div>
+            <h2 class="section-title">Rivedi le risposte</h2>
+            <div id="results-summary-container" role="list"></div>
+            <div class="action-bar">
+                <div class="action-bar-info"><p id="review-info">Ripassa solo i deputati sbagliati per fissarli meglio.</p></div>
+                <div class="action-bar-buttons">
+                    <button class="btn-secondary" id="review-errors-btn" type="button">Ripassa gli errori</button>
+                    <button class="btn-primary" id="restart-btn" type="button">Nuovo allenamento</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RICERCA DEPUTATO -->
+        <div id="search-screen" class="hidden" role="region" aria-labelledby="search-title">
+            <div class="screen-head">
+                <div>
+                    <h2 class="section-title" id="search-title">Cerca un deputato</h2>
+                    <p class="screen-lead">Filtra per cognome, nome, gruppo o commissione e apri la scheda.</p>
+                </div>
+                <div class="screen-head-actions">
+                    <button id="view-emiciclo-btn" class="btn-secondary" type="button">Visualizza emiciclo</button>
+                    <button id="search-back-btn" class="btn-secondary" type="button">Indietro</button>
+                </div>
+            </div>
+
+            <div id="search-godmode-banner" class="notice notice-info admin-banner hidden">
+                <span>Accesso amministratore attivo: apri una scheda per modificarne i dati.</span>
+                <button type="button" id="search-gm-logout-btn" class="btn-link">Esci</button>
+            </div>
+
+            <form id="search-filters" class="filter-panel" role="search" aria-label="Filtri di ricerca" onsubmit="return false">
+                <div class="form-group">
+                    <label for="search-cognome-input">Cognome</label>
+                    <input type="search" id="search-cognome-input" placeholder="Es. Rossi" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="search-nome-input">Nome</label>
+                    <input type="search" id="search-nome-input" placeholder="Es. Mario" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="search-gruppo-select">Gruppo</label>
+                    <div class="custom-select"><select id="search-gruppo-select"></select></div>
+                </div>
+                <div class="form-group">
+                    <label for="search-committee-select">Commissione</label>
+                    <div class="custom-select"><select id="search-committee-select"></select></div>
+                </div>
+                <div class="form-group filter-wide">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="search-show-cessati" checked>
+                        Includi deputati cessati
+                    </label>
+                </div>
+            </form>
+
+            <p id="search-count" class="results-count" role="status" aria-live="polite"></p>
+            <ul id="search-results-container" class="deputy-list" aria-label="Risultati della ricerca"></ul>
+        </div>
+
+        <!-- SELEZIONE MANUALE -->
+        <div id="selection-screen" class="hidden" role="region" aria-labelledby="selection-title">
+            <div class="screen-head">
+                <div>
+                    <h2 class="section-title" id="selection-title">Seleziona i deputati</h2>
+                    <p class="screen-lead">Spunta i deputati da allenare. La selezione resta valida finché non la cambi.</p>
+                </div>
+            </div>
+
+            <form id="selection-filters" class="filter-panel" role="search" aria-label="Filtri di selezione" onsubmit="return false">
+                <div class="form-group">
+                    <label for="select-cognome-input">Cognome</label>
+                    <input type="search" id="select-cognome-input" placeholder="Es. Rossi" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="select-nome-input">Nome</label>
+                    <input type="search" id="select-nome-input" placeholder="Es. Mario" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="select-gruppo-select">Gruppo</label>
+                    <div class="custom-select"><select id="select-gruppo-select"></select></div>
+                </div>
+                <div class="form-group">
+                    <label for="select-committee-select">Commissione</label>
+                    <div class="custom-select"><select id="select-committee-select"></select></div>
+                </div>
+                <div class="form-group filter-wide">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="select-show-cessati" checked>
+                        Includi deputati cessati
+                    </label>
+                </div>
+            </form>
+
+            <div id="selection-header-actions" class="selection-bar">
+                <p id="selection-counter" class="selection-counter" role="status" aria-live="polite">Selezionati: 0</p>
+                <div class="selection-bar-actions">
+                    <button id="selection-select-all-visible-btn" class="btn-secondary" type="button">Seleziona visibili</button>
+                    <button id="selection-deselect-all-visible-btn" class="btn-secondary" type="button">Deseleziona visibili</button>
+                    <button id="selection-done-btn" class="btn-primary" type="button">Conferma</button>
+                </div>
+            </div>
+
+            <p id="selection-count" class="results-count" role="status" aria-live="polite"></p>
+            <ul id="selection-results-container" class="deputy-list" aria-label="Elenco dei deputati"></ul>
+        </div>
+
+        <!-- SEZIONE ADMIN: AGGIORNAMENTO DATABASE (Visibile solo in GodMode) -->
+        <section id="admin-panel" class="admin-panel hidden" aria-labelledby="admin-title">
+            <h2 class="section-title" id="admin-title">Area di amministrazione · Aggiornamento dei dati</h2>
+            <p class="admin-lead">Scarica i dataset aperti della Camera e rigenera deputati, gruppi, commissioni e seggi.</p>
+
+            <div class="kpi-grid kpi-grid-4">
+                <div class="kpi"><strong id="admin-kpi-deputati">–</strong><span>Deputati in carica</span></div>
+                <div class="kpi"><strong id="admin-kpi-seggi">–</strong><span>Con seggio assegnato</span></div>
+                <div class="kpi"><strong id="admin-kpi-gruppi">–</strong><span>Gruppi e componenti</span></div>
+                <div class="kpi"><strong id="admin-kpi-commissioni">–</strong><span>Commissioni e organi</span></div>
+            </div>
+
+            <div class="panel">
+                <h3 class="panel-title">Aggiornamento automatico</h3>
+                <p id="admin-last-update" class="panel-meta">Ultimo aggiornamento: –</p>
+                <ol class="update-steps" id="update-steps" aria-label="Fasi dell'aggiornamento">
+                    <li>Dataset deputati</li><li>Mandati ed elezioni</li><li>Commissioni</li><li>Gruppi</li><li>Seggi</li>
+                </ol>
+                <div id="auto-update-status" class="notice hidden" role="status" aria-live="polite"></div>
+                <button type="button" id="auto-update-btn" class="btn-primary btn-block">Aggiorna ora dai dati della Camera</button>
+            </div>
+
+            <div class="panel hidden" id="group-changes-panel">
+                <h3 class="panel-title">Cambi di gruppo rilevati</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th scope="col">Deputato</th><th scope="col">Da</th><th scope="col">A</th></tr></thead>
+                        <tbody id="group-changes-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <details class="disclosure">
+                <summary>Caricamento manuale dei file (avanzato)</summary>
+                <div class="disclosure-body">
+                    <p>Usa questa procedura solo se l'aggiornamento automatico non è disponibile.</p>
+                    <ol class="manual-steps">
+                        <li><strong>Anagrafica (obbligatoria):</strong> sull'<a href="https://dati.camera.it/sparql" target="_blank" rel="noopener noreferrer">endpoint SPARQL della Camera</a> esegui questa query e salva il risultato in JSON.
+                            <div class="code-box">
+<textarea id="sparql-query" readonly aria-label="Query SPARQL per l'anagrafica">{{ sparql_query }}</textarea>
+                                <button type="button" class="btn-secondary btn-sm" data-copy-target="sparql-query">Copia query</button>
+                            </div>
+                        </li>
+                        <li><strong>Commissioni (facoltativa):</strong> stessa procedura con questa query.
+                            <div class="code-box">
+<textarea id="sparql-query-committees" readonly aria-label="Query SPARQL per le commissioni">{{ sparql_query_committees }}</textarea>
+                                <button type="button" class="btn-secondary btn-sm" data-copy-target="sparql-query-committees">Copia query</button>
+                            </div>
+                        </li>
+                        <li><strong>Seggi (facoltativa):</strong> salva la pagina <a href="https://www.camera.it/deputati/" target="_blank" rel="noopener noreferrer">camera.it/deputati</a> come "Pagina web completa".</li>
+                    </ol>
+
+                    <form id="upload-data-form" enctype="multipart/form-data" class="upload-form">
+                        <div class="form-group">
+                            <label for="open-data-file">File anagrafica (JSON/CSV)</label>
+                            <input type="file" id="open-data-file" name="open_data" accept=".json,.csv" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="committees-file">File commissioni (JSON/CSV, facoltativo)</label>
+                            <input type="file" id="committees-file" name="committees_data" accept=".json,.csv">
+                        </div>
+                        <div class="form-group">
+                            <label for="emiciclo-file">Pagina dei seggi (HTML/SVG/JSON, facoltativa)</label>
+                            <input type="file" id="emiciclo-file" name="emiciclo_data" accept=".html,.htm,.json,.svg">
+                        </div>
+                        <button type="submit" id="submit-upload" class="btn-secondary">Carica e aggiorna</button>
+                        <div id="upload-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </details>
+        </section>
+
+        <div class="tools-bar" aria-label="Strumenti">
+            <button id="btn-download-offline" class="btn-link" type="button">Scarica le foto per l'uso offline</button>
+            <button id="btn-force-update" class="btn-link" type="button">Aggiorna l'app</button>
+            <div id="progress-container" style="display:none; margin-top: 10px;">
+                <progress id="offline-progress" value="0" max="100"></progress>
+                <span id="offline-progress-text">0%</span>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <p class="footer-title">ImparaDeputato</p>
+                <p>Strumento di studio per riconoscere i deputati, i gruppi parlamentari e i seggi della XIX Legislatura.</p>
+                <p class="footer-note">Progetto indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it/" target="_blank" rel="noopener noreferrer">dati.camera.it</a> (Dati Camera, licenza CC BY-SA). Interfaccia basata su <a href="https://italia.github.io/bootstrap-italia/" target="_blank" rel="noopener noreferrer">Bootstrap Italia</a>.</p>
+                <p class="footer-note">Realizzato da <a href="https://github.com/Roberto2213" target="_blank" rel="noopener noreferrer">Roberto Bastevole</a> · Codice rilasciato con licenza CC-BY-SA-4.0.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- SCHEDA DEPUTATO (con editor amministratore) -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-name" tabindex="-1">
+            <button id="modal-close-btn" type="button" aria-label="Chiudi la scheda">✕</button>
+
+            <div id="modal-info-col">
+                <div class="profile-head">
+                    <img id="modal-image" src="" alt="">
+                    <div class="profile-id">
+                        <h2 id="modal-name">Nome deputato</h2>
+                        <p id="modal-group">Gruppo parlamentare</p>
+                    </div>
+                </div>
+
+                <dl class="profile-facts">
+                    <div><dt>Circoscrizione</dt><dd id="modal-constituency"></dd></div>
+                    <div><dt>Genere</dt><dd id="modal-gender"></dd></div>
+                    <div><dt>Seggio</dt><dd id="modal-seat"></dd></div>
+                </dl>
+
+                <div id="modal-committees-container" class="hidden">
+                    <h3>Commissioni</h3>
+                    <div id="modal-committees"></div>
+                </div>
+
+                <!-- SEZIONE MODIFICA COMPLETA VISIBILE SOLO IN GOD MODE -->
+                <div id="modal-godmode-editor" class="hidden">
+                    <h3 class="gm-editor-title">Modifica dati del deputato</h3>
+                    <form id="modal-gm-form" class="gm-form-grid">
+                        <input type="hidden" id="modal-gm-key">
+
+                        <div>
+                            <label for="modal-gm-cognome">Cognome</label>
+                            <input type="text" id="modal-gm-cognome" required>
+                        </div>
+                        <div>
+                            <label for="modal-gm-nome">Nome</label>
+                            <input type="text" id="modal-gm-nome" required>
+                        </div>
+
+                        <div>
+                            <label for="modal-gm-gender">Genere</label>
+                            <select id="modal-gm-gender">
+                                <option value="male">Uomo (male)</option>
+                                <option value="female">Donna (female)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="modal-gm-seat">Seggio in emiciclo (1-661 o N/D)</label>
+                            <input type="text" id="modal-gm-seat" placeholder="Es. 140 o N/D">
+                        </div>
+
+                        <div>
+                            <label for="modal-gm-simple-group">Gruppo (per quiz e mappa)</label>
+                            <select id="modal-gm-simple-group">
+                                <option value="Fratelli d'Italia">Fratelli d'Italia</option>
+                                <option value="Partito Democratico">Partito Democratico</option>
+                                <option value="Movimento 5 Stelle">Movimento 5 Stelle</option>
+                                <option value="Lega - Salvini Premier">Lega - Salvini Premier</option>
+                                <option value="Forza Italia">Forza Italia</option>
+                                <option value="Azione - Italia Viva">Azione - Italia Viva</option>
+                                <option value="Alleanza Verdi e Sinistra">Alleanza Verdi e Sinistra</option>
+                                <option value="Noi Moderati">Noi Moderati</option>
+                                <option value="Gruppo Misto">Gruppo Misto</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="modal-gm-status">Stato del mandato</label>
+                            <select id="modal-gm-status">
+                                <option value="in_carica">In carica</option>
+                                <option value="cessato">Cessato dal mandato</option>
+                            </select>
+                        </div>
+
+                        <div class="full-width">
+                            <label for="modal-gm-group-full">Nome completo del gruppo</label>
+                            <input type="text" id="modal-gm-group-full" placeholder="Es. FRATELLI D'ITALIA">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="modal-gm-constituency">Circoscrizione / Collegio</label>
+                            <input type="text" id="modal-gm-constituency" placeholder="Es. LOMBARDIA 1 - P01">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="modal-gm-committees">Commissioni (separate da virgola)</label>
+                            <textarea id="modal-gm-committees" rows="2" placeholder="Es. I AFFARI COSTITUZIONALI, V BILANCIO"></textarea>
+                        </div>
+
+                        <div class="full-width">
+                            <label for="modal-gm-photo">Indirizzo della foto</label>
+                            <input type="url" id="modal-gm-photo" placeholder="https://documenti.camera.it/...">
+                        </div>
+
+                        <div class="full-width" style="margin-top: 6px;">
+                            <button type="submit" id="modal-gm-save-btn" class="btn-primary btn-block">Salva le modifiche</button>
+                            <div id="modal-gm-feedback" class="gm-feedback" role="status" aria-live="polite"></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <iframe id="modal-emiciclo" src="about:blank" title="Posizione Emiciclo" class="hidden"></iframe>
+        </div>
+    </div>
+
+    <div id="emiciclo-view-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="Mappa dell'emiciclo">
+        <button id="emiciclo-view-close-btn" type="button" aria-label="Chiudi la mappa">✕</button>
+        <div id="emiciclo-view-content">
+            <iframe id="emiciclo-view-iframe" src="about:blank" title="Mappa Emiciclo Completo"></iframe>
+            <div id="emiciclo-view-legend">
+                <div class="group-label" id="label-fdi">Fratelli d'Italia</div>
+                <div class="group-label" id="label-lega">Lega</div>
+                <div class="group-label" id="label-fi">Forza Italia</div>
+                <div class="group-label" id="label-nm">Noi Moderati</div>
+                <div class="group-label" id="label-misto">Gruppo Misto</div>
+                <div class="group-label" id="label-aziv">Azione-Italia Viva</div>
+                <div class="group-label" id="label-m5s">Movimento 5 Stelle</div>
+                <div class="group-label" id="label-pd">Partito Democratico</div>
+                <div class="group-label" id="label-avs">Alleanza Verdi e Sinistra</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PULSANTE ATTIVAZIONE GODMODE (In basso a destra o Ctrl+Shift+G) -->
+    <button id="godmode-trigger-btn" type="button" title="Area riservata (Ctrl+Shift+G)" aria-label="Area riservata">🔒</button>
+
+    <!-- MODALE LOGIN / ACCESSO RAPIDO GODMODE -->
+    <div id="godmode-overlay" class="dialog-overlay hidden">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="gm-dialog-title">
+            <button id="godmode-close-btn" class="dialog-close" type="button" aria-label="Chiudi">✕</button>
+
+            <div id="godmode-login-view">
+                <h2 class="dialog-title" id="gm-dialog-title">Accesso amministratore</h2>
+                <p class="dialog-text">Area riservata alla gestione e all'aggiornamento dei dati.</p>
+                <form id="godmode-login-form" class="dialog-form">
+                    <div class="form-group">
+                        <label for="gm-username">Nome utente</label>
+                        <input type="text" id="gm-username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="gm-password">Password</label>
+                        <input type="password" id="gm-password" required autocomplete="current-password">
+                    </div>
+                    <div id="gm-login-error" class="notice notice-error" role="alert"></div>
+                    <button type="submit" class="btn-primary btn-block">Accedi</button>
+                </form>
+            </div>
+
+            <div id="godmode-active-view" class="hidden">
+                <h2 class="dialog-title">Accesso effettuato</h2>
+                <p class="dialog-text">In <strong>Cerca un deputato</strong> puoi aprire qualsiasi scheda e modificarne i dati. L'area di aggiornamento è nella pagina iniziale, sotto il riquadro principale.</p>
+                <div class="dialog-actions">
+                    <button type="button" id="gm-goto-search-btn" class="btn-primary btn-block">Vai a Cerca e modifica</button>
+                    <button type="button" id="gm-logout-btn" class="btn-danger-outline btn-block">Esci dall'area riservata</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-correct" src="/static/audio/correct.wav" preload="auto"></audio>
+    <audio id="audio-incorrect" src="/static/audio/incorrect.wav" preload="auto"></audio>
+    <audio id="audio-start" src="/static/audio/round_start.wav" preload="auto"></audio>
+
+    <script src="/static/training_logic.js" defer></script>
+</body>
+</html>

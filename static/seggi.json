@@ -1,0 +1,5290 @@
+[
+  {
+    "id": 1,
+    "x": 672.0,
+    "y": 1617.0,
+    "title": "1",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 2,
+    "x": 672.0,
+    "y": 1575.0,
+    "title": "2",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 3,
+    "x": 672.0,
+    "y": 1533.0,
+    "title": "3",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 4,
+    "x": 609.0,
+    "y": 1659.0,
+    "title": "4 - ZARATTI FILIBERTO AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 5,
+    "x": 609.0,
+    "y": 1617.0,
+    "title": "5 - MARI FRANCESCO AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 6,
+    "x": 609.0,
+    "y": 1575.0,
+    "title": "6 - ZANELLA LUANA AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 7,
+    "x": 609.0,
+    "y": 1533.0,
+    "title": "7 - DORI DEVIS AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 8,
+    "x": 609.0,
+    "y": 1491.0,
+    "title": "8 - FRATOIANNI NICOLA AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 9,
+    "x": 539.0,
+    "y": 1659.0,
+    "title": "9 - GRIMALDI MARCO AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 10,
+    "x": 539.0,
+    "y": 1617.0,
+    "title": "10 - BORRELLI FRANCESCO EMILIO AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 11,
+    "x": 539.0,
+    "y": 1575.0,
+    "title": "11 - GHIRRA FRANCESCA AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 12,
+    "x": 539.0,
+    "y": 1533.0,
+    "title": "12 - PICCOLOTTI ELISABETTA AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 13,
+    "x": 539.0,
+    "y": 1491.0,
+    "title": "13 - BONELLI ANGELO AVS",
+    "gruppo": "AVS",
+    "vacante": false
+  },
+  {
+    "id": 14,
+    "x": 476.0,
+    "y": 1659.0,
+    "title": "14",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 15,
+    "x": 476.0,
+    "y": 1617.0,
+    "title": "15 - GRIBAUDO CHIARA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 16,
+    "x": 476.0,
+    "y": 1575.0,
+    "title": "16",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 17,
+    "x": 476.0,
+    "y": 1533.0,
+    "title": "17 - BAKKALI OUIDAD PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 18,
+    "x": 476.0,
+    "y": 1491.0,
+    "title": "18 - AMENDOLA VINCENZO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 19,
+    "x": 413.0,
+    "y": 1659.0,
+    "title": "19 - DE MICHELI PAOLA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 20,
+    "x": 413.0,
+    "y": 1617.0,
+    "title": "20 - BERRUTO MAURO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 21,
+    "x": 413.0,
+    "y": 1575.0,
+    "title": "21 - CARE' NICOLA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 22,
+    "x": 413.0,
+    "y": 1533.0,
+    "title": "22 - CURTI AUGUSTO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 23,
+    "x": 413.0,
+    "y": 1491.0,
+    "title": "23 - MORASSUT ROBERTO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 24,
+    "x": 350.0,
+    "y": 1659.0,
+    "title": "24 - CUPERLO GIOVANNI PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 25,
+    "x": 350.0,
+    "y": 1617.0,
+    "title": "25 - FILIPPIN ROSANNA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 26,
+    "x": 350.0,
+    "y": 1575.0,
+    "title": "26 - VIGGIANO FRANCESCA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 27,
+    "x": 350.0,
+    "y": 1533.0,
+    "title": "27 - D'ALFONSO LUCIANO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 28,
+    "x": 350.0,
+    "y": 1491.0,
+    "title": "28 - ORFINI MATTEO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 29,
+    "x": 280.0,
+    "y": 1659.0,
+    "title": "29 - DI BIASE MICHELA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 30,
+    "x": 280.0,
+    "y": 1617.0,
+    "title": "30 - SCOTTO ARTURO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 31,
+    "x": 280.0,
+    "y": 1575.0,
+    "title": "31 - GUERRA MARIA CECILIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 32,
+    "x": 280.0,
+    "y": 1533.0,
+    "title": "32 - SPERANZA ROBERTO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 33,
+    "x": 280.0,
+    "y": 1491.0,
+    "title": "33 - STUMPO NICOLA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 34,
+    "x": 217.0,
+    "y": 1659.0,
+    "title": "34 - DI SANZO CHRISTIAN DIEGO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 35,
+    "x": 217.0,
+    "y": 1617.0,
+    "title": "35 - EVI ELEONORA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 36,
+    "x": 217.0,
+    "y": 1575.0,
+    "title": "36 - PANDOLFO ALBERTO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 37,
+    "x": 217.0,
+    "y": 1533.0,
+    "title": "37",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 38,
+    "x": 217.0,
+    "y": 1491.0,
+    "title": "38 - FASSINO PIERO FRANCO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 39,
+    "x": 154.0,
+    "y": 1659.0,
+    "title": "39 - FOSSI EMILIANO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 40,
+    "x": 154.0,
+    "y": 1617.0,
+    "title": "40",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 41,
+    "x": 154.0,
+    "y": 1575.0,
+    "title": "41 - FURFARO MARCO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 42,
+    "x": 154.0,
+    "y": 1533.0,
+    "title": "42",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 43,
+    "x": 154.0,
+    "y": 1491.0,
+    "title": "43 - GNASSI ANDREA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 44,
+    "x": 84.0,
+    "y": 1659.0,
+    "title": "44",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 45,
+    "x": 84.0,
+    "y": 1617.0,
+    "title": "45",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 46,
+    "x": 84.0,
+    "y": 1575.0,
+    "title": "46",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 47,
+    "x": 84.0,
+    "y": 1533.0,
+    "title": "47",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 48,
+    "x": 84.0,
+    "y": 1491.0,
+    "title": "48",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 49,
+    "x": 21.0,
+    "y": 1638.0,
+    "title": "49",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 50,
+    "x": 21.0,
+    "y": 1589.0,
+    "title": "50",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 51,
+    "x": 21.0,
+    "y": 1540.0,
+    "title": "51",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 52,
+    "x": 21.0,
+    "y": 1491.0,
+    "title": "52",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 53,
+    "x": 679.0,
+    "y": 1365.0,
+    "title": "53",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 54,
+    "x": 693.0,
+    "y": 1295.0,
+    "title": "54",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 55,
+    "x": 609.0,
+    "y": 1379.0,
+    "title": "55 - BOLDRINI LAURA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 56,
+    "x": 623.0,
+    "y": 1316.0,
+    "title": "56 - QUARTAPELLE PROCOPIO LIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 57,
+    "x": 637.0,
+    "y": 1253.0,
+    "title": "57 - GUERINI LORENZO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 58,
+    "x": 546.0,
+    "y": 1386.0,
+    "title": "58",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 59,
+    "x": 553.0,
+    "y": 1330.0,
+    "title": "59 - SARRACINO MARCO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 60,
+    "x": 560.0,
+    "y": 1281.0,
+    "title": "60 - SCARPA RACHELE PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 61,
+    "x": 581.0,
+    "y": 1225.0,
+    "title": "61 - BARBAGALLO ANTHONY EMANUELE PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 62,
+    "x": 483.0,
+    "y": 1386.0,
+    "title": "62 - FORNARO FEDERICO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 63,
+    "x": 483.0,
+    "y": 1344.0,
+    "title": "63 - CASU ANDREA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 64,
+    "x": 490.0,
+    "y": 1288.0,
+    "title": "64 - ROGGIANI SILVIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 65,
+    "x": 504.0,
+    "y": 1246.0,
+    "title": "65 - ASCANI ANNA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 66,
+    "x": 518.0,
+    "y": 1197.0,
+    "title": "66 - DE MARIA ANDREA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 67,
+    "x": 413.0,
+    "y": 1386.0,
+    "title": "67 - BRAGA CHIARA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 68,
+    "x": 420.0,
+    "y": 1330.0,
+    "title": "68 - SCHLEIN ELENA ETHEL PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 69,
+    "x": 427.0,
+    "y": 1281.0,
+    "title": "69 - BONAFE' SIMONA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 70,
+    "x": 441.0,
+    "y": 1225.0,
+    "title": "70 - RICCIARDI TONI PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 71,
+    "x": 455.0,
+    "y": 1169.0,
+    "title": "71 - CIANI PAOLO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 72,
+    "x": 350.0,
+    "y": 1386.0,
+    "title": "72 - GHIO VALENTINA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 73,
+    "x": 350.0,
+    "y": 1344.0,
+    "title": "73 - FERRARI SARA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 74,
+    "x": 357.0,
+    "y": 1288.0,
+    "title": "74 - DE LUCA PIERO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 75,
+    "x": 371.0,
+    "y": 1239.0,
+    "title": "75 - SIMIANI MARCO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 76,
+    "x": 378.0,
+    "y": 1190.0,
+    "title": "76 - MANCINI CLAUDIO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 77,
+    "x": 399.0,
+    "y": 1141.0,
+    "title": "77 - MAURI MATTEO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 78,
+    "x": 280.0,
+    "y": 1386.0,
+    "title": "78 - SERRACCHIANI DEBORA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 79,
+    "x": 287.0,
+    "y": 1330.0,
+    "title": "79 - FORATTINI ANTONELLA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 80,
+    "x": 294.0,
+    "y": 1281.0,
+    "title": "80 - PELUFFO VINICIO GIUSEPPE GUIDO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 81,
+    "x": 308.0,
+    "y": 1225.0,
+    "title": "81 - PORTA FABIO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 82,
+    "x": 322.0,
+    "y": 1169.0,
+    "title": "82 - GIRELLI GIAN ANTONIO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 83,
+    "x": 336.0,
+    "y": 1120.0,
+    "title": "83 - ROSSI ANDREA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 84,
+    "x": 217.0,
+    "y": 1386.0,
+    "title": "84 - PROVENZANO GIUSEPPE LUCIANO CALOGERO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 85,
+    "x": 224.0,
+    "y": 1337.0,
+    "title": "85 - MALAVASI ILENIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 86,
+    "x": 224.0,
+    "y": 1288.0,
+    "title": "86 - LAUS MAURO ANTONIO DONATO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 87,
+    "x": 238.0,
+    "y": 1239.0,
+    "title": "87 - VACCARI STEFANO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 88,
+    "x": 245.0,
+    "y": 1190.0,
+    "title": "88 - MANZI IRENE PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 89,
+    "x": 259.0,
+    "y": 1141.0,
+    "title": "89 - MARINO MARIA STEFANIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 90,
+    "x": 273.0,
+    "y": 1092.0,
+    "title": "90 - MEROLA VIRGINIO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 91,
+    "x": 154.0,
+    "y": 1386.0,
+    "title": "91 - GRAZIANO STEFANO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 92,
+    "x": 161.0,
+    "y": 1344.0,
+    "title": "92 - ROMEO NADIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 93,
+    "x": 161.0,
+    "y": 1295.0,
+    "title": "93 - STEFANAZZI CLAUDIO MICHELE PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 94,
+    "x": 168.0,
+    "y": 1246.0,
+    "title": "94 - GIANASSI FEDERICO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 95,
+    "x": 175.0,
+    "y": 1197.0,
+    "title": "95 - IACONO GIOVANNA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 96,
+    "x": 189.0,
+    "y": 1155.0,
+    "title": "96 - PRESTIPINO PATRIZIA PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 97,
+    "x": 203.0,
+    "y": 1106.0,
+    "title": "97 - LAI BACHISIO SILVIO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 98,
+    "x": 217.0,
+    "y": 1064.0,
+    "title": "98 - LACARRA MARCO PD-IDP",
+    "gruppo": "PD-IDP",
+    "vacante": false
+  },
+  {
+    "id": 99,
+    "x": 84.0,
+    "y": 1393.0,
+    "title": "99",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 100,
+    "x": 91.0,
+    "y": 1344.0,
+    "title": "100",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 101,
+    "x": 91.0,
+    "y": 1302.0,
+    "title": "101",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 102,
+    "x": 105.0,
+    "y": 1253.0,
+    "title": "102",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 103,
+    "x": 112.0,
+    "y": 1211.0,
+    "title": "103",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 104,
+    "x": 119.0,
+    "y": 1169.0,
+    "title": "104",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 105,
+    "x": 126.0,
+    "y": 1120.0,
+    "title": "105",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 106,
+    "x": 140.0,
+    "y": 1078.0,
+    "title": "106",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 107,
+    "x": 154.0,
+    "y": 1036.0,
+    "title": "107",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 108,
+    "x": 21.0,
+    "y": 1386.0,
+    "title": "108",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 109,
+    "x": 28.0,
+    "y": 1344.0,
+    "title": "109",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 110,
+    "x": 28.0,
+    "y": 1295.0,
+    "title": "110",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 111,
+    "x": 35.0,
+    "y": 1246.0,
+    "title": "111",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 112,
+    "x": 42.0,
+    "y": 1197.0,
+    "title": "112",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 113,
+    "x": 56.0,
+    "y": 1155.0,
+    "title": "113",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 114,
+    "x": 70.0,
+    "y": 1106.0,
+    "title": "114",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 115,
+    "x": 77.0,
+    "y": 1057.0,
+    "title": "115",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 116,
+    "x": 91.0,
+    "y": 1008.0,
+    "title": "116",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 117,
+    "x": 749.0,
+    "y": 1155.0,
+    "title": "117",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 118,
+    "x": 784.0,
+    "y": 1099.0,
+    "title": "118",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 119,
+    "x": 679.0,
+    "y": 1148.0,
+    "title": "119 - SCERRA FILIPPO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 120,
+    "x": 707.0,
+    "y": 1092.0,
+    "title": "120 - SPORTIELLO GILDA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 121,
+    "x": 749.0,
+    "y": 1036.0,
+    "title": "121 - RAFFA ANGELA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 122,
+    "x": 616.0,
+    "y": 1120.0,
+    "title": "122 - LOMUTI ARNALDO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 123,
+    "x": 644.0,
+    "y": 1071.0,
+    "title": "123 - PERANTONI MARIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 124,
+    "x": 672.0,
+    "y": 1029.0,
+    "title": "124 - CHERCHI SUSANNA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 125,
+    "x": 707.0,
+    "y": 987.0,
+    "title": "125 - FEDE GIORGIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 126,
+    "x": 553.0,
+    "y": 1099.0,
+    "title": "126 - DELL'OLIO GIANMAURO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 127,
+    "x": 581.0,
+    "y": 1057.0,
+    "title": "127 - CARMINA IDA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 128,
+    "x": 602.0,
+    "y": 1008.0,
+    "title": "128 - DONNO LEONARDO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 129,
+    "x": 630.0,
+    "y": 973.0,
+    "title": "129 - TORTO DANIELA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 130,
+    "x": 658.0,
+    "y": 931.0,
+    "title": "130 - BALDINO VITTORIA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 131,
+    "x": 497.0,
+    "y": 1071.0,
+    "title": "131 - L'ABBATE PASQUA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 132,
+    "x": 518.0,
+    "y": 1022.0,
+    "title": "132 - PENZA PASQUALINO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 133,
+    "x": 546.0,
+    "y": 973.0,
+    "title": "133 - COLUCCI ALFONSO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 134,
+    "x": 581.0,
+    "y": 931.0,
+    "title": "134 - ALIFANO ENRICA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 135,
+    "x": 609.0,
+    "y": 889.0,
+    "title": "135 - QUARTINI ANDREA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 136,
+    "x": 434.0,
+    "y": 1050.0,
+    "title": "136 - MORFINO DANIELA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 137,
+    "x": 455.0,
+    "y": 1001.0,
+    "title": "137 - SANTILLO AGOSTINO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 138,
+    "x": 483.0,
+    "y": 959.0,
+    "title": "138 - FONTANA ILARIA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 139,
+    "x": 511.0,
+    "y": 917.0,
+    "title": "139 - AURIEMMA CARMELA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 140,
+    "x": 539.0,
+    "y": 875.0,
+    "title": "140 - CONTE GIUSEPPE M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 141,
+    "x": 567.0,
+    "y": 840.0,
+    "title": "141 - RICCIARDI RICCARDO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 142,
+    "x": 371.0,
+    "y": 1022.0,
+    "title": "142 - CANTONE LUCIANO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 143,
+    "x": 399.0,
+    "y": 973.0,
+    "title": "143 - IARIA ANTONINO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 144,
+    "x": 427.0,
+    "y": 924.0,
+    "title": "144 - FERRARA ANTONIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 145,
+    "x": 455.0,
+    "y": 875.0,
+    "title": "145 - APPENDINO CHIARA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 146,
+    "x": 490.0,
+    "y": 833.0,
+    "title": "146 - PAVANELLI EMMA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 147,
+    "x": 518.0,
+    "y": 791.0,
+    "title": "147 - SILVESTRI FRANCESCO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 148,
+    "x": 315.0,
+    "y": 994.0,
+    "title": "148 - AIELLO DAVIDE M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 149,
+    "x": 336.0,
+    "y": 952.0,
+    "title": "149",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 150,
+    "x": 357.0,
+    "y": 903.0,
+    "title": "150 - GUBITOSA MICHELE M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 151,
+    "x": 385.0,
+    "y": 861.0,
+    "title": "151 - D'ORSO VALENTINA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 152,
+    "x": 413.0,
+    "y": 826.0,
+    "title": "152 - GIULIANO CARLA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 153,
+    "x": 448.0,
+    "y": 777.0,
+    "title": "153 - CAFIERO DE RAHO FEDERICO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 154,
+    "x": 476.0,
+    "y": 742.0,
+    "title": "154 - ASCARI STEFANIA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 155,
+    "x": 252.0,
+    "y": 966.0,
+    "title": "155 - AMATO GAETANO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 156,
+    "x": 273.0,
+    "y": 924.0,
+    "title": "156 - ORRICO ANNA LAURA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 157,
+    "x": 294.0,
+    "y": 889.0,
+    "title": "157 - CASO ANTONIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 158,
+    "x": 322.0,
+    "y": 847.0,
+    "title": "158 - PELLEGRINI MARCO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 159,
+    "x": 343.0,
+    "y": 805.0,
+    "title": "159",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 160,
+    "x": 371.0,
+    "y": 770.0,
+    "title": "160 - DI LAURO CARMELA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 161,
+    "x": 399.0,
+    "y": 728.0,
+    "title": "161 - RICCIARDI MARIANNA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 162,
+    "x": 434.0,
+    "y": 693.0,
+    "title": "162 - CAROTENUTO DARIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 163,
+    "x": 189.0,
+    "y": 945.0,
+    "title": "163",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 164,
+    "x": 210.0,
+    "y": 903.0,
+    "title": "164 - BARZOTTI VALENTINA M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 165,
+    "x": 231.0,
+    "y": 868.0,
+    "title": "165",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 166,
+    "x": 252.0,
+    "y": 826.0,
+    "title": "166 - TUCCI RICCARDO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 167,
+    "x": 280.0,
+    "y": 791.0,
+    "title": "167",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 168,
+    "x": 301.0,
+    "y": 749.0,
+    "title": "168 - CARAMIELLO ALESSANDRO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 169,
+    "x": 329.0,
+    "y": 714.0,
+    "title": "169 - COSTA SERGIO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 170,
+    "x": 357.0,
+    "y": 679.0,
+    "title": "170 - BRUNO RAFFAELE M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 171,
+    "x": 385.0,
+    "y": 644.0,
+    "title": "171 - CAPPELLETTI ENRICO M5S",
+    "gruppo": "M5S",
+    "vacante": false
+  },
+  {
+    "id": 172,
+    "x": 133.0,
+    "y": 917.0,
+    "title": "172",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 173,
+    "x": 154.0,
+    "y": 875.0,
+    "title": "173",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 174,
+    "x": 175.0,
+    "y": 833.0,
+    "title": "174",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 175,
+    "x": 203.0,
+    "y": 791.0,
+    "title": "175",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 176,
+    "x": 224.0,
+    "y": 749.0,
+    "title": "176",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 177,
+    "x": 252.0,
+    "y": 707.0,
+    "title": "177",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 178,
+    "x": 280.0,
+    "y": 672.0,
+    "title": "178",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 179,
+    "x": 308.0,
+    "y": 637.0,
+    "title": "179",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 180,
+    "x": 343.0,
+    "y": 602.0,
+    "title": "180",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 181,
+    "x": 889.0,
+    "y": 994.0,
+    "title": "181",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 182,
+    "x": 945.0,
+    "y": 952.0,
+    "title": "182",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 183,
+    "x": 833.0,
+    "y": 952.0,
+    "title": "183 - GRIPPO VALENTINA AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 184,
+    "x": 882.0,
+    "y": 910.0,
+    "title": "184 - D'ALESSIO ANTONIO AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 185,
+    "x": 931.0,
+    "y": 882.0,
+    "title": "185 - BENZONI FABRIZIO AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 186,
+    "x": 777.0,
+    "y": 910.0,
+    "title": "186 - ROSATO ETTORE AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 187,
+    "x": 819.0,
+    "y": 875.0,
+    "title": "187 - SOTTANELLI GIULIO CESARE AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 188,
+    "x": 868.0,
+    "y": 840.0,
+    "title": "188 - BONETTI ELENA AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 189,
+    "x": 917.0,
+    "y": 812.0,
+    "title": "189 - RICHETTI MATTEO AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 190,
+    "x": 735.0,
+    "y": 861.0,
+    "title": "190",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 191,
+    "x": 770.0,
+    "y": 833.0,
+    "title": "191 - RUFFINO DANIELA AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 192,
+    "x": 812.0,
+    "y": 798.0,
+    "title": "192 - PASTORELLA GIULIA AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 193,
+    "x": 847.0,
+    "y": 777.0,
+    "title": "193 - ONORI FEDERICA AZ-PER",
+    "gruppo": "AZ-PER",
+    "vacante": false
+  },
+  {
+    "id": 194,
+    "x": 889.0,
+    "y": 756.0,
+    "title": "194",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 195,
+    "x": 686.0,
+    "y": 812.0,
+    "title": "195 - MADIA MARIA ANNA IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 196,
+    "x": 728.0,
+    "y": 777.0,
+    "title": "196 - BOSCHI MARIA ELENA IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 197,
+    "x": 770.0,
+    "y": 742.0,
+    "title": "197 - GIACHETTI ROBERTO IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 198,
+    "x": 819.0,
+    "y": 714.0,
+    "title": "198 - DEL BARBA MAURO IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 199,
+    "x": 861.0,
+    "y": 693.0,
+    "title": "199",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 200,
+    "x": 637.0,
+    "y": 763.0,
+    "title": "200 - GALLO FRANCESCO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 201,
+    "x": 679.0,
+    "y": 735.0,
+    "title": "201 - MARATTIN LUIGI Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 202,
+    "x": 714.0,
+    "y": 700.0,
+    "title": "202",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 203,
+    "x": 756.0,
+    "y": 672.0,
+    "title": "203 - BONIFAZI FRANCESCO IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 204,
+    "x": 798.0,
+    "y": 651.0,
+    "title": "204 - GADDA MARIA CHIARA IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 205,
+    "x": 840.0,
+    "y": 630.0,
+    "title": "205 - FARAONE DAVIDE IVICRE",
+    "gruppo": "IVICRE",
+    "vacante": false
+  },
+  {
+    "id": 206,
+    "x": 595.0,
+    "y": 714.0,
+    "title": "206 - TABACCI BRUNO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 207,
+    "x": 637.0,
+    "y": 679.0,
+    "title": "207",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 208,
+    "x": 679.0,
+    "y": 644.0,
+    "title": "208 - SOUMAHORO ABOUBAKAR Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 209,
+    "x": 721.0,
+    "y": 616.0,
+    "title": "209 - DELLA VEDOVA BENEDETTO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 210,
+    "x": 770.0,
+    "y": 588.0,
+    "title": "210 - MAGI RICCARDO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 211,
+    "x": 812.0,
+    "y": 567.0,
+    "title": "211 - PASTORINO LUCA Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 212,
+    "x": 546.0,
+    "y": 672.0,
+    "title": "212",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 213,
+    "x": 588.0,
+    "y": 637.0,
+    "title": "213",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 214,
+    "x": 623.0,
+    "y": 602.0,
+    "title": "214",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 215,
+    "x": 658.0,
+    "y": 574.0,
+    "title": "215",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 216,
+    "x": 700.0,
+    "y": 546.0,
+    "title": "216",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 217,
+    "x": 749.0,
+    "y": 525.0,
+    "title": "217 - MANES FRANCO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 218,
+    "x": 791.0,
+    "y": 504.0,
+    "title": "218 - STEGER DIETER Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 219,
+    "x": 497.0,
+    "y": 623.0,
+    "title": "219",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 220,
+    "x": 539.0,
+    "y": 595.0,
+    "title": "220",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 221,
+    "x": 567.0,
+    "y": 560.0,
+    "title": "221",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 222,
+    "x": 609.0,
+    "y": 532.0,
+    "title": "222",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 223,
+    "x": 644.0,
+    "y": 504.0,
+    "title": "223",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 224,
+    "x": 686.0,
+    "y": 483.0,
+    "title": "224",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 225,
+    "x": 728.0,
+    "y": 462.0,
+    "title": "225 - GEBHARD RENATE Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 226,
+    "x": 770.0,
+    "y": 441.0,
+    "title": "226 - SCHULLIAN MANFRED Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 227,
+    "x": 455.0,
+    "y": 574.0,
+    "title": "227",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 228,
+    "x": 483.0,
+    "y": 546.0,
+    "title": "228",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 229,
+    "x": 518.0,
+    "y": 518.0,
+    "title": "229",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 230,
+    "x": 553.0,
+    "y": 490.0,
+    "title": "230",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 231,
+    "x": 588.0,
+    "y": 462.0,
+    "title": "231",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 232,
+    "x": 630.0,
+    "y": 441.0,
+    "title": "232",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 233,
+    "x": 665.0,
+    "y": 413.0,
+    "title": "233",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 234,
+    "x": 700.0,
+    "y": 399.0,
+    "title": "234 - MESSINA MANLIO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 235,
+    "x": 742.0,
+    "y": 378.0,
+    "title": "235 - CESA LORENZO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 236,
+    "x": 406.0,
+    "y": 525.0,
+    "title": "236",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 237,
+    "x": 441.0,
+    "y": 497.0,
+    "title": "237",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 238,
+    "x": 483.0,
+    "y": 462.0,
+    "title": "238",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 239,
+    "x": 518.0,
+    "y": 434.0,
+    "title": "239",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 240,
+    "x": 553.0,
+    "y": 406.0,
+    "title": "240",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 241,
+    "x": 595.0,
+    "y": 378.0,
+    "title": "241",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 242,
+    "x": 630.0,
+    "y": 357.0,
+    "title": "242",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 243,
+    "x": 672.0,
+    "y": 336.0,
+    "title": "243",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 244,
+    "x": 714.0,
+    "y": 315.0,
+    "title": "244",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 245,
+    "x": 1078.0,
+    "y": 896.0,
+    "title": "245",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 246,
+    "x": 1148.0,
+    "y": 882.0,
+    "title": "246",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 247,
+    "x": 1036.0,
+    "y": 833.0,
+    "title": "247 - ROSSELLO CRISTINA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 248,
+    "x": 1099.0,
+    "y": 819.0,
+    "title": "248 - CAPPELLACCI UGO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 249,
+    "x": 1162.0,
+    "y": 812.0,
+    "title": "249 - BICCHIELLI GIUSEPPE FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 250,
+    "x": 1008.0,
+    "y": 777.0,
+    "title": "250 - PATRIARCA ANNARITA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 251,
+    "x": 1064.0,
+    "y": 763.0,
+    "title": "251 - MANGIALAVORI GIUSEPPE TOMMASO VINCENZO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 252,
+    "x": 1113.0,
+    "y": 749.0,
+    "title": "252 - RUBANO FRANCESCO MARIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 253,
+    "x": 1169.0,
+    "y": 742.0,
+    "title": "253 - BATTISTONI FRANCESCO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 254,
+    "x": 980.0,
+    "y": 714.0,
+    "title": "254 - PAGANO NAZARIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 255,
+    "x": 1029.0,
+    "y": 700.0,
+    "title": "255 - CATTANEO ALESSANDRO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 256,
+    "x": 1071.0,
+    "y": 686.0,
+    "title": "256 - MULE' GIORGIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 257,
+    "x": 1120.0,
+    "y": 679.0,
+    "title": "257 - SALA FABRIZIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 258,
+    "x": 1169.0,
+    "y": 672.0,
+    "title": "258 - BERGAMINI DEBORAH FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 259,
+    "x": 959.0,
+    "y": 651.0,
+    "title": "259 - RUSSO PAOLO EMILIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 260,
+    "x": 1008.0,
+    "y": 630.0,
+    "title": "260 - D'ATTIS MAURO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 261,
+    "x": 1064.0,
+    "y": 616.0,
+    "title": "261 - NEVI RAFFAELE FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 262,
+    "x": 1113.0,
+    "y": 609.0,
+    "title": "262 - COSTA ENRICO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 263,
+    "x": 1169.0,
+    "y": 609.0,
+    "title": "263 - BATTILOCCHIO ALESSANDRO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 264,
+    "x": 931.0,
+    "y": 588.0,
+    "title": "264 - PELLA ROBERTO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 265,
+    "x": 980.0,
+    "y": 574.0,
+    "title": "265 - PITTALIS PIETRO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 266,
+    "x": 1022.0,
+    "y": 560.0,
+    "title": "266 - MAZZETTI ERICA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 267,
+    "x": 1071.0,
+    "y": 546.0,
+    "title": "267 - TENERINI CHIARA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 268,
+    "x": 1120.0,
+    "y": 539.0,
+    "title": "268 - BENIGNI STEFANO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 269,
+    "x": 1169.0,
+    "y": 539.0,
+    "title": "269 - SORTE ALESSANDRO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 270,
+    "x": 910.0,
+    "y": 525.0,
+    "title": "270 - DALLA CHIESA RITA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 271,
+    "x": 959.0,
+    "y": 504.0,
+    "title": "271 - MARROCCO PATRIZIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 272,
+    "x": 1008.0,
+    "y": 497.0,
+    "title": "272 - TASSINARI ROSARIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 273,
+    "x": 1064.0,
+    "y": 483.0,
+    "title": "273 - FERRANTE TULLIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 274,
+    "x": 1113.0,
+    "y": 476.0,
+    "title": "274 - FASCINA MARTA ANTONIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 275,
+    "x": 1169.0,
+    "y": 469.0,
+    "title": "275 - ORSINI ANDREA GIORGIO FELICE MARIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 276,
+    "x": 882.0,
+    "y": 462.0,
+    "title": "276 - SQUERI LUCA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 277,
+    "x": 931.0,
+    "y": 448.0,
+    "title": "277 - CASASCO MAURIZIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 278,
+    "x": 973.0,
+    "y": 434.0,
+    "title": "278 - LOVECCHIO GIORGIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 279,
+    "x": 1022.0,
+    "y": 420.0,
+    "title": "279 - ARRUZZOLO GIOVANNI FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 280,
+    "x": 1071.0,
+    "y": 413.0,
+    "title": "280 - GATTA GIACOMO DIEGO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 281,
+    "x": 1120.0,
+    "y": 406.0,
+    "title": "281",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 282,
+    "x": 1169.0,
+    "y": 406.0,
+    "title": "282 - CAROPPO ANDREA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 283,
+    "x": 861.0,
+    "y": 399.0,
+    "title": "283 - BAGNASCO ROBERTO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 284,
+    "x": 896.0,
+    "y": 385.0,
+    "title": "284 - PRETTO ERIK UMBERTO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 285,
+    "x": 945.0,
+    "y": 371.0,
+    "title": "285",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 286,
+    "x": 987.0,
+    "y": 364.0,
+    "title": "286 - BELLOMO DAVIDE FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 287,
+    "x": 1029.0,
+    "y": 350.0,
+    "title": "287 - DE MONTE ISABELLA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 288,
+    "x": 1078.0,
+    "y": 343.0,
+    "title": "288 - CASTIGLIONE GIUSEPPE FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 289,
+    "x": 1127.0,
+    "y": 336.0,
+    "title": "289 - DE PALMA VITO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 290,
+    "x": 1169.0,
+    "y": 336.0,
+    "title": "290 - POLIDORI CATIA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 291,
+    "x": 833.0,
+    "y": 336.0,
+    "title": "291 - BOSCAINI MARIA PAOLA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 292,
+    "x": 868.0,
+    "y": 322.0,
+    "title": "292 - CALDERONE TOMMASO ANTONINO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 293,
+    "x": 910.0,
+    "y": 308.0,
+    "title": "293 - BARELLI PAOLO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 294,
+    "x": 959.0,
+    "y": 301.0,
+    "title": "294 - GENTILE ANDREA FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 295,
+    "x": 1001.0,
+    "y": 287.0,
+    "title": "295 - TAJANI ANTONIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 296,
+    "x": 1043.0,
+    "y": 280.0,
+    "title": "296 - SIRACUSANO MATILDE FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 297,
+    "x": 1085.0,
+    "y": 273.0,
+    "title": "297 - PICHETTO FRATIN GILBERTO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 298,
+    "x": 1127.0,
+    "y": 273.0,
+    "title": "298",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 299,
+    "x": 1169.0,
+    "y": 266.0,
+    "title": "299 - MINARDO ANTONINO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 300,
+    "x": 805.0,
+    "y": 273.0,
+    "title": "300",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 301,
+    "x": 847.0,
+    "y": 259.0,
+    "title": "301",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 302,
+    "x": 896.0,
+    "y": 245.0,
+    "title": "302",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 303,
+    "x": 938.0,
+    "y": 231.0,
+    "title": "303",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 304,
+    "x": 987.0,
+    "y": 224.0,
+    "title": "304",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 305,
+    "x": 1029.0,
+    "y": 217.0,
+    "title": "305",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 306,
+    "x": 1078.0,
+    "y": 210.0,
+    "title": "306",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 307,
+    "x": 1120.0,
+    "y": 203.0,
+    "title": "307",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 308,
+    "x": 1169.0,
+    "y": 203.0,
+    "title": "308",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 309,
+    "x": 1295.0,
+    "y": 882.0,
+    "title": "309",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 310,
+    "x": 1358.0,
+    "y": 896.0,
+    "title": "310",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 311,
+    "x": 1274.0,
+    "y": 812.0,
+    "title": "311 - CARRA' ANASTASIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 312,
+    "x": 1337.0,
+    "y": 819.0,
+    "title": "312",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 313,
+    "x": 1400.0,
+    "y": 833.0,
+    "title": "313 - ZOFFILI EUGENIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 314,
+    "x": 1267.0,
+    "y": 742.0,
+    "title": "314",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 315,
+    "x": 1323.0,
+    "y": 749.0,
+    "title": "315 - FRENI FEDERICO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 316,
+    "x": 1379.0,
+    "y": 763.0,
+    "title": "316 - MONTEMAGNI ELISA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 317,
+    "x": 1428.0,
+    "y": 777.0,
+    "title": "317 - PIZZIMENTI GRAZIANO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 318,
+    "x": 1267.0,
+    "y": 672.0,
+    "title": "318 - BENVENUTO ALESSANDRO MANUEL LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 319,
+    "x": 1316.0,
+    "y": 679.0,
+    "title": "319",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 320,
+    "x": 1365.0,
+    "y": 686.0,
+    "title": "320 - GIAGONI DARIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 321,
+    "x": 1407.0,
+    "y": 700.0,
+    "title": "321",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 322,
+    "x": 1456.0,
+    "y": 714.0,
+    "title": "322 - PANIZZUT MASSIMILIANO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 323,
+    "x": 1267.0,
+    "y": 609.0,
+    "title": "323 - ZINZI GIANPIERO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 324,
+    "x": 1323.0,
+    "y": 609.0,
+    "title": "324 - CARLONI MIRCO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 325,
+    "x": 1379.0,
+    "y": 616.0,
+    "title": "325 - MATONE SIMONETTA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 326,
+    "x": 1428.0,
+    "y": 630.0,
+    "title": "326 - BISA INGRID LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 327,
+    "x": 1477.0,
+    "y": 651.0,
+    "title": "327 - MORRONE JACOPO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 328,
+    "x": 1267.0,
+    "y": 539.0,
+    "title": "328",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 329,
+    "x": 1316.0,
+    "y": 539.0,
+    "title": "329 - ANDREUZZA GIORGIA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 330,
+    "x": 1365.0,
+    "y": 546.0,
+    "title": "330 - BARABOTTI ANDREA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 331,
+    "x": 1414.0,
+    "y": 560.0,
+    "title": "331 - DI MATTINA SALVATORE MARCELLO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 332,
+    "x": 1456.0,
+    "y": 574.0,
+    "title": "332 - GUSMEROLI ALBERTO LUIGI LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 333,
+    "x": 1505.0,
+    "y": 588.0,
+    "title": "333 - TOCCALINI LUCA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 334,
+    "x": 1267.0,
+    "y": 469.0,
+    "title": "334",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 335,
+    "x": 1323.0,
+    "y": 476.0,
+    "title": "335",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 336,
+    "x": 1379.0,
+    "y": 483.0,
+    "title": "336",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 337,
+    "x": 1428.0,
+    "y": 497.0,
+    "title": "337",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 338,
+    "x": 1477.0,
+    "y": 504.0,
+    "title": "338 - CAVO ILARIA NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 339,
+    "x": 1526.0,
+    "y": 525.0,
+    "title": "339 - CARFAGNA MARIA ROSARIA NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 340,
+    "x": 1267.0,
+    "y": 406.0,
+    "title": "340",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 341,
+    "x": 1316.0,
+    "y": 406.0,
+    "title": "341",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 342,
+    "x": 1365.0,
+    "y": 413.0,
+    "title": "342",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 343,
+    "x": 1414.0,
+    "y": 420.0,
+    "title": "343",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 344,
+    "x": 1463.0,
+    "y": 434.0,
+    "title": "344 - COLUCCI ALESSANDRO NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 345,
+    "x": 1505.0,
+    "y": 448.0,
+    "title": "345 - SEMENZATO MARTINA NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 346,
+    "x": 1554.0,
+    "y": 462.0,
+    "title": "346 - LUPI MAURIZIO ENZO NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 347,
+    "x": 1267.0,
+    "y": 336.0,
+    "title": "347 - RAVETTO LAURA Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 348,
+    "x": 1316.0,
+    "y": 336.0,
+    "title": "348 - ZIELLO EDOARDO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 349,
+    "x": 1358.0,
+    "y": 343.0,
+    "title": "349 - SASSO ROSSANO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 350,
+    "x": 1407.0,
+    "y": 350.0,
+    "title": "350 - FURGIUELE DOMENICO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 351,
+    "x": 1449.0,
+    "y": 364.0,
+    "title": "351",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 352,
+    "x": 1491.0,
+    "y": 371.0,
+    "title": "352 - TIRELLI FRANCO NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 353,
+    "x": 1540.0,
+    "y": 385.0,
+    "title": "353",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 354,
+    "x": 1582.0,
+    "y": 399.0,
+    "title": "354 - ROMANO FRANCESCO SAVERIO NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 355,
+    "x": 1267.0,
+    "y": 266.0,
+    "title": "355 - BOF GIANANGELO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 356,
+    "x": 1309.0,
+    "y": 273.0,
+    "title": "356 - PIERRO ATTILIO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 357,
+    "x": 1351.0,
+    "y": 273.0,
+    "title": "357 - BERGAMINI DAVIDE Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 358,
+    "x": 1393.0,
+    "y": 280.0,
+    "title": "358 - POZZOLO EMANUELE Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 359,
+    "x": 1442.0,
+    "y": 287.0,
+    "title": "359",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 360,
+    "x": 1484.0,
+    "y": 301.0,
+    "title": "360",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 361,
+    "x": 1526.0,
+    "y": 308.0,
+    "title": "361",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 362,
+    "x": 1568.0,
+    "y": 322.0,
+    "title": "362",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 363,
+    "x": 1603.0,
+    "y": 336.0,
+    "title": "363 - BRAMBILLA MICHELA VITTORIA NM-M-C",
+    "gruppo": "NM-M-C",
+    "vacante": false
+  },
+  {
+    "id": 364,
+    "x": 1267.0,
+    "y": 203.0,
+    "title": "364",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 365,
+    "x": 1316.0,
+    "y": 203.0,
+    "title": "365",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 366,
+    "x": 1358.0,
+    "y": 210.0,
+    "title": "366",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 367,
+    "x": 1407.0,
+    "y": 217.0,
+    "title": "367",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 368,
+    "x": 1449.0,
+    "y": 224.0,
+    "title": "368",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 369,
+    "x": 1498.0,
+    "y": 231.0,
+    "title": "369",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 370,
+    "x": 1540.0,
+    "y": 245.0,
+    "title": "370",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 371,
+    "x": 1589.0,
+    "y": 259.0,
+    "title": "371",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 372,
+    "x": 1631.0,
+    "y": 273.0,
+    "title": "372",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 373,
+    "x": 1491.0,
+    "y": 952.0,
+    "title": "373",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 374,
+    "x": 1547.0,
+    "y": 994.0,
+    "title": "374",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 375,
+    "x": 1505.0,
+    "y": 882.0,
+    "title": "375 - CRIPPA ANDREA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 376,
+    "x": 1554.0,
+    "y": 910.0,
+    "title": "376 - BILLI SIMONE LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 377,
+    "x": 1603.0,
+    "y": 952.0,
+    "title": "377 - FORMENTINI PAOLO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 378,
+    "x": 1526.0,
+    "y": 812.0,
+    "title": "378 - CANDIANI STEFANO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 379,
+    "x": 1575.0,
+    "y": 840.0,
+    "title": "379 - CECCHETTI FABRIZIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 380,
+    "x": 1617.0,
+    "y": 875.0,
+    "title": "380 - GIGLIO VIGNA ALESSANDRO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 381,
+    "x": 1659.0,
+    "y": 910.0,
+    "title": "381 - GIORGETTI GIANCARLO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 382,
+    "x": 1547.0,
+    "y": 756.0,
+    "title": "382 - LATINI GIORGIA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 383,
+    "x": 1589.0,
+    "y": 777.0,
+    "title": "383 - MIELE GIOVANNA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 384,
+    "x": 1631.0,
+    "y": 798.0,
+    "title": "384 - RIXI EDOARDO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 385,
+    "x": 1673.0,
+    "y": 833.0,
+    "title": "385 - LOIZZO SIMONA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 386,
+    "x": 1708.0,
+    "y": 861.0,
+    "title": "386",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 387,
+    "x": 1575.0,
+    "y": 693.0,
+    "title": "387 - CAPARVI VIRGINIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 388,
+    "x": 1624.0,
+    "y": 714.0,
+    "title": "388 - GAVA VANNIA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 389,
+    "x": 1666.0,
+    "y": 742.0,
+    "title": "389",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 390,
+    "x": 1708.0,
+    "y": 777.0,
+    "title": "390 - NISINI TIZIANA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 391,
+    "x": 1750.0,
+    "y": 812.0,
+    "title": "391 - GIACCONE ANDREA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 392,
+    "x": 1596.0,
+    "y": 630.0,
+    "title": "392 - MOLINARI RICCARDO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 393,
+    "x": 1638.0,
+    "y": 651.0,
+    "title": "393 - IEZZI IGOR GIANCARLO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 394,
+    "x": 1680.0,
+    "y": 672.0,
+    "title": "394 - BRUZZONE FRANCESCO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 395,
+    "x": 1722.0,
+    "y": 700.0,
+    "title": "395 - BAGNAI ALBERTO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 396,
+    "x": 1764.0,
+    "y": 735.0,
+    "title": "396 - COIN DIMITRI LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 397,
+    "x": 1799.0,
+    "y": 763.0,
+    "title": "397 - CATTOI VANESSA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 398,
+    "x": 1624.0,
+    "y": 567.0,
+    "title": "398 - BORDONALI SIMONA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 399,
+    "x": 1673.0,
+    "y": 588.0,
+    "title": "399 - DI RUBBA ALBERTO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 400,
+    "x": 1715.0,
+    "y": 616.0,
+    "title": "400 - OTTAVIANI NICOLA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 401,
+    "x": 1764.0,
+    "y": 644.0,
+    "title": "401",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 402,
+    "x": 1806.0,
+    "y": 679.0,
+    "title": "402 - FRASSINI REBECCA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 403,
+    "x": 1841.0,
+    "y": 714.0,
+    "title": "403 - COMAROLI SILVANA ANDREINA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 404,
+    "x": 1645.0,
+    "y": 504.0,
+    "title": "404 - MACCANTI ELENA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 405,
+    "x": 1694.0,
+    "y": 525.0,
+    "title": "405 - MAFFIOLI MANUELA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 406,
+    "x": 1736.0,
+    "y": 546.0,
+    "title": "406 - DARA ANDREA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 407,
+    "x": 1778.0,
+    "y": 574.0,
+    "title": "407",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 408,
+    "x": 1813.0,
+    "y": 602.0,
+    "title": "408 - MOLTENI NICOLA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 409,
+    "x": 1855.0,
+    "y": 637.0,
+    "title": "409 - ANGELUCCI ANTONIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 410,
+    "x": 1890.0,
+    "y": 672.0,
+    "title": "410 - MARCHETTI RICCARDO AUGUSTO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 411,
+    "x": 1673.0,
+    "y": 441.0,
+    "title": "411 - CAVANDOLI LAURA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 412,
+    "x": 1715.0,
+    "y": 462.0,
+    "title": "412 - CENTEMERO GIULIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 413,
+    "x": 1757.0,
+    "y": 483.0,
+    "title": "413 - DE BERTOLDI ANDREA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 414,
+    "x": 1792.0,
+    "y": 504.0,
+    "title": "414",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 415,
+    "x": 1827.0,
+    "y": 532.0,
+    "title": "415",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 416,
+    "x": 1869.0,
+    "y": 560.0,
+    "title": "416",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 417,
+    "x": 1904.0,
+    "y": 595.0,
+    "title": "417 - CENTENARO GIULIO LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 418,
+    "x": 1939.0,
+    "y": 623.0,
+    "title": "418 - LAZZARINI ARIANNA LEGA",
+    "gruppo": "LEGA",
+    "vacante": false
+  },
+  {
+    "id": 419,
+    "x": 1694.0,
+    "y": 378.0,
+    "title": "419",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 420,
+    "x": 1736.0,
+    "y": 399.0,
+    "title": "420",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 421,
+    "x": 1771.0,
+    "y": 413.0,
+    "title": "421",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 422,
+    "x": 1813.0,
+    "y": 441.0,
+    "title": "422",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 423,
+    "x": 1848.0,
+    "y": 462.0,
+    "title": "423",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 424,
+    "x": 1883.0,
+    "y": 490.0,
+    "title": "424",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 425,
+    "x": 1918.0,
+    "y": 518.0,
+    "title": "425",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 426,
+    "x": 1953.0,
+    "y": 546.0,
+    "title": "426",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 427,
+    "x": 1981.0,
+    "y": 574.0,
+    "title": "427",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 428,
+    "x": 1722.0,
+    "y": 315.0,
+    "title": "428",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 429,
+    "x": 1764.0,
+    "y": 336.0,
+    "title": "429",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 430,
+    "x": 1806.0,
+    "y": 357.0,
+    "title": "430",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 431,
+    "x": 1841.0,
+    "y": 378.0,
+    "title": "431",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 432,
+    "x": 1883.0,
+    "y": 406.0,
+    "title": "432",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 433,
+    "x": 1925.0,
+    "y": 434.0,
+    "title": "433",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 434,
+    "x": 1960.0,
+    "y": 462.0,
+    "title": "434",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 435,
+    "x": 1995.0,
+    "y": 497.0,
+    "title": "435",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 436,
+    "x": 2030.0,
+    "y": 525.0,
+    "title": "436",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 437,
+    "x": 1652.0,
+    "y": 1099.0,
+    "title": "437",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 438,
+    "x": 1687.0,
+    "y": 1155.0,
+    "title": "438",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 439,
+    "x": 1687.0,
+    "y": 1036.0,
+    "title": "439 - IAIA DARIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 440,
+    "x": 1729.0,
+    "y": 1092.0,
+    "title": "440 - PIETRELLA FABIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 441,
+    "x": 1757.0,
+    "y": 1148.0,
+    "title": "441 - MILANI MASSIMO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 442,
+    "x": 1729.0,
+    "y": 987.0,
+    "title": "442 - MOLLICONE FEDERICO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 443,
+    "x": 1764.0,
+    "y": 1029.0,
+    "title": "443 - PERISSA MARCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 444,
+    "x": 1792.0,
+    "y": 1071.0,
+    "title": "444 - ROSCANI FABIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 445,
+    "x": 1820.0,
+    "y": 1120.0,
+    "title": "445 - VOLPI ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 446,
+    "x": 1778.0,
+    "y": 931.0,
+    "title": "446 - CANGIANO GEROLAMO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 447,
+    "x": 1806.0,
+    "y": 973.0,
+    "title": "447 - LOPERFIDO EMANUELE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 448,
+    "x": 1834.0,
+    "y": 1008.0,
+    "title": "448 - PADOVANI MARCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 449,
+    "x": 1862.0,
+    "y": 1057.0,
+    "title": "449 - MAIORANO LUIGI GIOVANNI FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 450,
+    "x": 1883.0,
+    "y": 1099.0,
+    "title": "450 - MARCHETTO MARINA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 451,
+    "x": 1827.0,
+    "y": 889.0,
+    "title": "451 - CIANCITTO FRANCESCO MARIA SALVATORE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 452,
+    "x": 1862.0,
+    "y": 931.0,
+    "title": "452 - ROSSO MATTEO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 453,
+    "x": 1890.0,
+    "y": 973.0,
+    "title": "453 - MORGANTE MADDALENA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 454,
+    "x": 1918.0,
+    "y": 1022.0,
+    "title": "454 - MACCARI CARLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 455,
+    "x": 1946.0,
+    "y": 1071.0,
+    "title": "455 - GIORDANO ANTONIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 456,
+    "x": 1869.0,
+    "y": 840.0,
+    "title": "456 - LONGI ELIANA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 457,
+    "x": 1904.0,
+    "y": 875.0,
+    "title": "457 - AMICH VINCENZO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 458,
+    "x": 1932.0,
+    "y": 917.0,
+    "title": "458 - DEIDDA SALVATORE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 459,
+    "x": 1960.0,
+    "y": 959.0,
+    "title": "459 - LEO MAURIZIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 460,
+    "x": 1981.0,
+    "y": 1001.0,
+    "title": "460 - DI GIUSEPPE ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 461,
+    "x": 2002.0,
+    "y": 1050.0,
+    "title": "461 - LANCELLOTTA ELISABETTA CHRISTIANA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 462,
+    "x": 1918.0,
+    "y": 791.0,
+    "title": "462 - BALDELLI ANTONIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 463,
+    "x": 1953.0,
+    "y": 833.0,
+    "title": "463 - FRIJIA MARIA GRAZIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 464,
+    "x": 1981.0,
+    "y": 875.0,
+    "title": "464 - BENVENUTI GOSTOLI STEFANO MARIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 465,
+    "x": 2009.0,
+    "y": 924.0,
+    "title": "465 - POLO BARBARA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 466,
+    "x": 2037.0,
+    "y": 973.0,
+    "title": "466 - LAMPIS GIANNI FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 467,
+    "x": 2065.0,
+    "y": 1022.0,
+    "title": "467 - MURA FRANCESCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 468,
+    "x": 1960.0,
+    "y": 742.0,
+    "title": "468 - GORI IRENE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 469,
+    "x": 1995.0,
+    "y": 777.0,
+    "title": "469 - ALMICI CRISTINA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 470,
+    "x": 2023.0,
+    "y": 826.0,
+    "title": "470 - MALAGUTI MAURO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 471,
+    "x": 2051.0,
+    "y": 861.0,
+    "title": "471",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 472,
+    "x": 2079.0,
+    "y": 903.0,
+    "title": "472 - PELLICINI ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 473,
+    "x": 2100.0,
+    "y": 952.0,
+    "title": "473 - MALAGOLA LORENZO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 474,
+    "x": 2121.0,
+    "y": 994.0,
+    "title": "474 - DI MAGGIO GRAZIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 475,
+    "x": 2009.0,
+    "y": 693.0,
+    "title": "475 - SCHIANO DI VISCONTI MICHELE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 476,
+    "x": 2037.0,
+    "y": 728.0,
+    "title": "476 - GIOVINE SILVIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 477,
+    "x": 2065.0,
+    "y": 770.0,
+    "title": "477",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 478,
+    "x": 2093.0,
+    "y": 805.0,
+    "title": "478 - AMBROSI ALESSIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 479,
+    "x": 2121.0,
+    "y": 847.0,
+    "title": "479 - ROCCELLA EUGENIA MARIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 480,
+    "x": 2142.0,
+    "y": 889.0,
+    "title": "480",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 481,
+    "x": 2163.0,
+    "y": 924.0,
+    "title": "481 - MAZZI GIANMARCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 482,
+    "x": 2184.0,
+    "y": 966.0,
+    "title": "482 - COPPO MARCELLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 483,
+    "x": 2051.0,
+    "y": 644.0,
+    "title": "483",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 484,
+    "x": 2079.0,
+    "y": 679.0,
+    "title": "484",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 485,
+    "x": 2107.0,
+    "y": 714.0,
+    "title": "485",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 486,
+    "x": 2135.0,
+    "y": 749.0,
+    "title": "486",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 487,
+    "x": 2163.0,
+    "y": 791.0,
+    "title": "487",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 488,
+    "x": 2184.0,
+    "y": 826.0,
+    "title": "488",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 489,
+    "x": 2205.0,
+    "y": 868.0,
+    "title": "489",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 490,
+    "x": 2226.0,
+    "y": 903.0,
+    "title": "490",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 491,
+    "x": 2247.0,
+    "y": 945.0,
+    "title": "491",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 492,
+    "x": 2100.0,
+    "y": 602.0,
+    "title": "492",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 493,
+    "x": 2135.0,
+    "y": 637.0,
+    "title": "493",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 494,
+    "x": 2163.0,
+    "y": 672.0,
+    "title": "494",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 495,
+    "x": 2191.0,
+    "y": 707.0,
+    "title": "495",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 496,
+    "x": 2212.0,
+    "y": 749.0,
+    "title": "496",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 497,
+    "x": 2240.0,
+    "y": 791.0,
+    "title": "497",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 498,
+    "x": 2261.0,
+    "y": 833.0,
+    "title": "498",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 499,
+    "x": 2289.0,
+    "y": 875.0,
+    "title": "499",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 500,
+    "x": 2303.0,
+    "y": 917.0,
+    "title": "500",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 501,
+    "x": 1743.0,
+    "y": 1295.0,
+    "title": "501",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 502,
+    "x": 1757.0,
+    "y": 1365.0,
+    "title": "502",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 503,
+    "x": 1806.0,
+    "y": 1253.0,
+    "title": "503 - CONGEDO SAVERIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 504,
+    "x": 1820.0,
+    "y": 1316.0,
+    "title": "504 - GIORGIANNI CARMEN LETIZIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 505,
+    "x": 1827.0,
+    "y": 1379.0,
+    "title": "505 - CANNATA GIOVANNI LUCA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 506,
+    "x": 1862.0,
+    "y": 1225.0,
+    "title": "506 - KELANY SARA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 507,
+    "x": 1876.0,
+    "y": 1281.0,
+    "title": "507 - FILINI FRANCESCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 508,
+    "x": 1883.0,
+    "y": 1330.0,
+    "title": "508 - COLOSIMO CHIARA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 509,
+    "x": 1890.0,
+    "y": 1386.0,
+    "title": "509 - ANTONIOZZI ALFREDO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 510,
+    "x": 1918.0,
+    "y": 1197.0,
+    "title": "510 - DONDI DANIELA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 511,
+    "x": 1932.0,
+    "y": 1246.0,
+    "title": "511 - BUONGUERRIERI ALICE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 512,
+    "x": 1946.0,
+    "y": 1288.0,
+    "title": "512 - RUSSO GAETANA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 513,
+    "x": 1953.0,
+    "y": 1344.0,
+    "title": "513 - CERRETO MARCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 514,
+    "x": 1960.0,
+    "y": 1386.0,
+    "title": "514 - URZI' ALESSANDRO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 515,
+    "x": 1981.0,
+    "y": 1169.0,
+    "title": "515 - GABELLONE ANTONIO MARIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 516,
+    "x": 2002.0,
+    "y": 1225.0,
+    "title": "516 - TESTA GUERINO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 517,
+    "x": 2009.0,
+    "y": 1281.0,
+    "title": "517 - MATERA MARIANGELA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 518,
+    "x": 2016.0,
+    "y": 1330.0,
+    "title": "518 - MATTEONI NICOLE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 519,
+    "x": 2023.0,
+    "y": 1386.0,
+    "title": "519 - VINCI GIANLUCA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 520,
+    "x": 2044.0,
+    "y": 1141.0,
+    "title": "520 - RUSPANDINI MASSIMO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 521,
+    "x": 2058.0,
+    "y": 1190.0,
+    "title": "521 - PULCIANI PAOLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 522,
+    "x": 2065.0,
+    "y": 1239.0,
+    "title": "522 - CALOVINI GIANGIACOMO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 523,
+    "x": 2079.0,
+    "y": 1288.0,
+    "title": "523 - RAIMONDO CARMINE FABIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 524,
+    "x": 2086.0,
+    "y": 1344.0,
+    "title": "524 - CHIESA PAOLA MARIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 525,
+    "x": 2093.0,
+    "y": 1386.0,
+    "title": "525 - VIETRI MARIA IMMACOLATA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 526,
+    "x": 2100.0,
+    "y": 1120.0,
+    "title": "526 - MAERNA NOVO UMBERTO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 527,
+    "x": 2121.0,
+    "y": 1169.0,
+    "title": "527 - MASCARETTI ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 528,
+    "x": 2135.0,
+    "y": 1225.0,
+    "title": "528 - MICHELOTTI FRANCESCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 529,
+    "x": 2142.0,
+    "y": 1281.0,
+    "title": "529 - ROSSI FABRIZIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 530,
+    "x": 2149.0,
+    "y": 1330.0,
+    "title": "530 - LA SALANDRA GIANDONATO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 531,
+    "x": 2156.0,
+    "y": 1386.0,
+    "title": "531 - AMORESE ALESSANDRO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 532,
+    "x": 2163.0,
+    "y": 1092.0,
+    "title": "532 - MAULLU STEFANO GIOVANNI FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 533,
+    "x": 2177.0,
+    "y": 1141.0,
+    "title": "533 - TREMAGLIA ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 534,
+    "x": 2191.0,
+    "y": 1190.0,
+    "title": "534 - COMBA FABRIZIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 535,
+    "x": 2198.0,
+    "y": 1239.0,
+    "title": "535 - PISANO CALOGERO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 536,
+    "x": 2212.0,
+    "y": 1288.0,
+    "title": "536 - ZURZOLO IMMACOLATA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 537,
+    "x": 2212.0,
+    "y": 1337.0,
+    "title": "537",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 538,
+    "x": 2219.0,
+    "y": 1386.0,
+    "title": "538 - MATTIA ALDO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 539,
+    "x": 2219.0,
+    "y": 1064.0,
+    "title": "539 - GARDINI ELISABETTA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 540,
+    "x": 2240.0,
+    "y": 1106.0,
+    "title": "540 - NORDIO CARLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 541,
+    "x": 2247.0,
+    "y": 1155.0,
+    "title": "541",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 542,
+    "x": 2261.0,
+    "y": 1197.0,
+    "title": "542 - BELLUCCI MARIA TERESA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 543,
+    "x": 2268.0,
+    "y": 1246.0,
+    "title": "543 - FERRO WANDA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 544,
+    "x": 2275.0,
+    "y": 1295.0,
+    "title": "544",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 545,
+    "x": 2282.0,
+    "y": 1344.0,
+    "title": "545 - PRISCO EMANUELE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 546,
+    "x": 2282.0,
+    "y": 1386.0,
+    "title": "546 - CIRIELLI EDMONDO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 547,
+    "x": 2282.0,
+    "y": 1036.0,
+    "title": "547",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 548,
+    "x": 2296.0,
+    "y": 1078.0,
+    "title": "548",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 549,
+    "x": 2310.0,
+    "y": 1120.0,
+    "title": "549",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 550,
+    "x": 2324.0,
+    "y": 1169.0,
+    "title": "550",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 551,
+    "x": 2331.0,
+    "y": 1211.0,
+    "title": "551",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 552,
+    "x": 2338.0,
+    "y": 1253.0,
+    "title": "552",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 553,
+    "x": 2345.0,
+    "y": 1302.0,
+    "title": "553",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 554,
+    "x": 2345.0,
+    "y": 1344.0,
+    "title": "554",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 555,
+    "x": 2352.0,
+    "y": 1393.0,
+    "title": "555",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 556,
+    "x": 2345.0,
+    "y": 1008.0,
+    "title": "556",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 557,
+    "x": 2359.0,
+    "y": 1057.0,
+    "title": "557",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 558,
+    "x": 2373.0,
+    "y": 1106.0,
+    "title": "558",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 559,
+    "x": 2387.0,
+    "y": 1155.0,
+    "title": "559",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 560,
+    "x": 2394.0,
+    "y": 1197.0,
+    "title": "560",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 561,
+    "x": 2401.0,
+    "y": 1246.0,
+    "title": "561",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 562,
+    "x": 2408.0,
+    "y": 1295.0,
+    "title": "562",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 563,
+    "x": 2408.0,
+    "y": 1344.0,
+    "title": "563",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 564,
+    "x": 2415.0,
+    "y": 1386.0,
+    "title": "564",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 565,
+    "x": 1764.0,
+    "y": 1533.0,
+    "title": "565",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 566,
+    "x": 1764.0,
+    "y": 1575.0,
+    "title": "566",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 567,
+    "x": 1764.0,
+    "y": 1617.0,
+    "title": "567",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 568,
+    "x": 1827.0,
+    "y": 1491.0,
+    "title": "568 - TRANCASSINI PAOLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 569,
+    "x": 1827.0,
+    "y": 1533.0,
+    "title": "569 - DE CORATO RICCARDO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 570,
+    "x": 1827.0,
+    "y": 1575.0,
+    "title": "570 - ROTONDI GIANFRANCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 571,
+    "x": 1827.0,
+    "y": 1617.0,
+    "title": "571 - CIOCCHETTI LUCIANO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 572,
+    "x": 1827.0,
+    "y": 1659.0,
+    "title": "572 - CAIATA SALVATORE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 573,
+    "x": 1897.0,
+    "y": 1491.0,
+    "title": "573 - CARETTA MARIA CRISTINA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 574,
+    "x": 1897.0,
+    "y": 1533.0,
+    "title": "574 - CIABURRO MONICA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 575,
+    "x": 1897.0,
+    "y": 1575.0,
+    "title": "575 - GRUPPIONI NAIKE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 576,
+    "x": 1897.0,
+    "y": 1617.0,
+    "title": "576 - LUCASELLI YLENJA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 577,
+    "x": 1897.0,
+    "y": 1659.0,
+    "title": "577 - RIZZETTO WALTER FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 578,
+    "x": 1960.0,
+    "y": 1491.0,
+    "title": "578 - MASCHIO CIRO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 579,
+    "x": 1960.0,
+    "y": 1533.0,
+    "title": "579 - TREMONTI GIULIO CARLO DANILO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 580,
+    "x": 1960.0,
+    "y": 1575.0,
+    "title": "580 - VARCHI MARIA CAROLINA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 581,
+    "x": 1960.0,
+    "y": 1617.0,
+    "title": "581 - ROTELLI MAURO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 582,
+    "x": 1960.0,
+    "y": 1659.0,
+    "title": "582 - OSNATO MARCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 583,
+    "x": 2023.0,
+    "y": 1491.0,
+    "title": "583 - MELONI GIORGIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 584,
+    "x": 2023.0,
+    "y": 1533.0,
+    "title": "584 - RAMPELLI FABIO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 585,
+    "x": 2023.0,
+    "y": 1575.0,
+    "title": "585 - DELMASTRO DELLE VEDOVE ANDREA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 586,
+    "x": 2023.0,
+    "y": 1617.0,
+    "title": "586 - SCHIFONE MARTA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 587,
+    "x": 2023.0,
+    "y": 1659.0,
+    "title": "587 - CARAMANNA GIANLUCA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 588,
+    "x": 2093.0,
+    "y": 1491.0,
+    "title": "588 - DONZELLI GIOVANNI FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 589,
+    "x": 2093.0,
+    "y": 1533.0,
+    "title": "589 - BIGNAMI GALEAZZO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 590,
+    "x": 2093.0,
+    "y": 1575.0,
+    "title": "590 - MONTARULI AUGUSTA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 591,
+    "x": 2093.0,
+    "y": 1617.0,
+    "title": "591 - PALOMBI ALESSANDRO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 592,
+    "x": 2093.0,
+    "y": 1659.0,
+    "title": "592 - ROSSI ANGELO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 593,
+    "x": 2156.0,
+    "y": 1491.0,
+    "title": "593 - ZUCCONI RICCARDO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 594,
+    "x": 2156.0,
+    "y": 1533.0,
+    "title": "594 - LOLLOBRIGIDA FRANCESCO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 595,
+    "x": 2156.0,
+    "y": 1575.0,
+    "title": "595 - MANTOVANI LUCREZIA MARIA BENEDETTA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 596,
+    "x": 2156.0,
+    "y": 1617.0,
+    "title": "596 - SILVESTRI RACHELE FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 597,
+    "x": 2156.0,
+    "y": 1659.0,
+    "title": "597 - SBARDELLA LUCA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 598,
+    "x": 2219.0,
+    "y": 1491.0,
+    "title": "598 - COLOMBO BEATRIZ FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 599,
+    "x": 2219.0,
+    "y": 1533.0,
+    "title": "599 - TRAVERSI ROBERTO Misto",
+    "gruppo": "Misto",
+    "vacante": false
+  },
+  {
+    "id": 600,
+    "x": 2219.0,
+    "y": 1575.0,
+    "title": "600 - GEMMATO MARCELLO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 601,
+    "x": 2219.0,
+    "y": 1617.0,
+    "title": "601",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 602,
+    "x": 2219.0,
+    "y": 1659.0,
+    "title": "602 - FOTI TOMMASO FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 603,
+    "x": 2289.0,
+    "y": 1491.0,
+    "title": "603",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 604,
+    "x": 2289.0,
+    "y": 1533.0,
+    "title": "604",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 605,
+    "x": 2289.0,
+    "y": 1575.0,
+    "title": "605 - FRASSINETTI PAOLA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 606,
+    "x": 2289.0,
+    "y": 1617.0,
+    "title": "606",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 607,
+    "x": 2289.0,
+    "y": 1659.0,
+    "title": "607 - ALBANO LUCIA FDI",
+    "gruppo": "FDI",
+    "vacante": false
+  },
+  {
+    "id": 608,
+    "x": 2352.0,
+    "y": 1491.0,
+    "title": "608",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 609,
+    "x": 2352.0,
+    "y": 1533.0,
+    "title": "609",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 610,
+    "x": 2352.0,
+    "y": 1575.0,
+    "title": "610",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 611,
+    "x": 2352.0,
+    "y": 1617.0,
+    "title": "611",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 612,
+    "x": 2352.0,
+    "y": 1659.0,
+    "title": "612",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 613,
+    "x": 2415.0,
+    "y": 1491.0,
+    "title": "613",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 614,
+    "x": 2415.0,
+    "y": 1533.0,
+    "title": "614",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 615,
+    "x": 2415.0,
+    "y": 1575.0,
+    "title": "615",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 616,
+    "x": 2415.0,
+    "y": 1617.0,
+    "title": "616",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 617,
+    "x": 973.0,
+    "y": 1085.0,
+    "title": "617",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 618,
+    "x": 1029.0,
+    "y": 1050.0,
+    "title": "618",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 619,
+    "x": 1085.0,
+    "y": 1022.0,
+    "title": "619",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 620,
+    "x": 1155.0,
+    "y": 1008.0,
+    "title": "620",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 621,
+    "x": 1218.0,
+    "y": 1001.0,
+    "title": "621",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 622,
+    "x": 1288.0,
+    "y": 1008.0,
+    "title": "622",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 623,
+    "x": 1351.0,
+    "y": 1022.0,
+    "title": "623",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 624,
+    "x": 1407.0,
+    "y": 1050.0,
+    "title": "624",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 625,
+    "x": 1463.0,
+    "y": 1085.0,
+    "title": "625",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 626,
+    "x": 959.0,
+    "y": 1659.0,
+    "title": "626",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 627,
+    "x": 1008.0,
+    "y": 1659.0,
+    "title": "627",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 628,
+    "x": 1064.0,
+    "y": 1659.0,
+    "title": "628",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 629,
+    "x": 1379.0,
+    "y": 1659.0,
+    "title": "629",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 630,
+    "x": 1428.0,
+    "y": 1659.0,
+    "title": "630",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 631,
+    "x": 1477.0,
+    "y": 1659.0,
+    "title": "631",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 632,
+    "x": 1008.0,
+    "y": 1729.0,
+    "title": "632",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 633,
+    "x": 1064.0,
+    "y": 1729.0,
+    "title": "633",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 634,
+    "x": 1169.0,
+    "y": 1729.0,
+    "title": "634",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 635,
+    "x": 1218.0,
+    "y": 1729.0,
+    "title": "635",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 636,
+    "x": 1267.0,
+    "y": 1729.0,
+    "title": "636",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 637,
+    "x": 1379.0,
+    "y": 1729.0,
+    "title": "637",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 638,
+    "x": 1477.0,
+    "y": 1729.0,
+    "title": "638",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 639,
+    "x": 959.0,
+    "y": 1841.0,
+    "title": "639",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 640,
+    "x": 1008.0,
+    "y": 1841.0,
+    "title": "640",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 641,
+    "x": 1491.0,
+    "y": 1904.0,
+    "title": "641",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 642,
+    "x": 1211.0,
+    "y": 1841.0,
+    "title": "642",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 643,
+    "x": 1267.0,
+    "y": 1841.0,
+    "title": "643",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 644,
+    "x": 1554.0,
+    "y": 1904.0,
+    "title": "644",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 645,
+    "x": 882.0,
+    "y": 1232.0,
+    "title": "645",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 646,
+    "x": 1554.0,
+    "y": 1253.0,
+    "title": "646",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 647,
+    "x": 1589.0,
+    "y": 1288.0,
+    "title": "647 - CORTELAZZO PIERGIORGIO FI-PPE",
+    "gruppo": "FI-PPE",
+    "vacante": false
+  },
+  {
+    "id": 648,
+    "x": 1113.0,
+    "y": 1659.0,
+    "title": "648",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 649,
+    "x": 1169.0,
+    "y": 1659.0,
+    "title": "649",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 650,
+    "x": 1218.0,
+    "y": 1659.0,
+    "title": "650",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 651,
+    "x": 1267.0,
+    "y": 1659.0,
+    "title": "651",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 652,
+    "x": 1323.0,
+    "y": 1659.0,
+    "title": "652",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 653,
+    "x": 959.0,
+    "y": 1729.0,
+    "title": "653",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 654,
+    "x": 1113.0,
+    "y": 1729.0,
+    "title": "654",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 655,
+    "x": 1323.0,
+    "y": 1729.0,
+    "title": "655",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 656,
+    "x": 1428.0,
+    "y": 1729.0,
+    "title": "656",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 657,
+    "x": 1435.0,
+    "y": 1904.0,
+    "title": "657",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 658,
+    "x": 2415.0,
+    "y": 1659.0,
+    "title": "658",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 659,
+    "x": 1764.0,
+    "y": 1659.0,
+    "title": "659",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 660,
+    "x": 672.0,
+    "y": 1659.0,
+    "title": "660",
+    "gruppo": "vacante",
+    "vacante": true
+  },
+  {
+    "id": 661,
+    "x": 21.0,
+    "y": 1680.0,
+    "title": "661",
+    "gruppo": "vacante",
+    "vacante": true
+  }
+]
