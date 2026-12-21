@@ -53,6 +53,7 @@ export async function resumeUpdate(): Promise<void> {
 async function follow(run: Run): Promise<void> {
   const user = adminUser.value!;
   const previous = archive.value?.history ?? [];
+  const stoppedBefore = archive.value?.verification?.stopped?.at;
   let current = run;
   let misses = 0;
   while (true) {
@@ -75,7 +76,7 @@ async function follow(run: Run): Promise<void> {
   const added = history.slice(0, Math.max(0, history.length - previous.length)).flatMap((e) => e.changes);
   const base = { steps, url: run.html_url };
   if (current.conclusion === 'success') update.value = { ...base, phase: 'riuscito', changes: added };
-  else if (verification?.stopped) update.value = { ...base, phase: 'bloccato', changes: verification.stopped.changes };
+  else if (verification?.stopped && verification.stopped.at !== stoppedBefore) update.value = { ...base, phase: 'bloccato', changes: verification.stopped.changes };
   else update.value = { ...base, phase: 'errore', changes: added, message: "L'aggiornamento non è riuscito: online restano i dati precedenti. Il registro su GitHub dice a che punto si è fermato." };
 }
 

@@ -74,6 +74,8 @@ select { text-overflow: ellipsis; }
 input:user-invalid, select:user-invalid { border-color: var(--sbagliato); outline-color: var(--sbagliato); }
 input[type='checkbox'], input[type='radio'] { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
 input[type='number'] { appearance: textfield; }
+input[type='file'] { max-width: 100%; }
+::file-selector-button { min-height: 2.75rem; margin-right: .75rem; padding: .5rem 1rem; border: 1px solid var(--bordo); border-radius: .5rem; background: var(--piano); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 progress { display: block; width: min(100%, 24rem); height: .75rem; }
 
 .icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

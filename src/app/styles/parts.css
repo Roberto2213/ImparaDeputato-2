@@ -63,14 +63,15 @@ dialog { width: min(46rem, 100% - 2rem); max-height: min(100dvh - 2rem, 54rem); 
 dialog:focus { outline: none; }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(6 20 24 / .6); overflow: hidden; overscroll-behavior: contain; }
-.dialog-close { position: sticky; z-index: 1; top: .5rem; float: right; margin: .5rem; background: var(--piano); }
+/* Resta in vista scorrendo e non toglie spazio al contenuto. */
+.dialog-close { position: sticky; z-index: 1; top: .5rem; display: flex; margin: .5rem .5rem -3.25rem auto; background: var(--piano); }
 @media (width < 40rem) {
   dialog { width: 100%; max-width: none; margin: auto 0 0; max-height: calc(100dvh - 2rem); border-radius: .75rem .75rem 0 0; }
 }
 
 /* Scheda del deputato */
 .card { display: grid; grid-template-columns: clamp(6.5rem, 26vw, 11rem) 1fr; gap: 1rem 1.5rem; padding: 1.25rem; }
-.card > header { display: grid; align-content: start; justify-items: start; gap: .375rem; padding-top: .25rem; }
+.card > header { display: grid; align-content: start; justify-items: start; gap: .375rem; padding: .25rem 2.5rem 0 0; }
 .card h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
 .card-body, .card > form { grid-column: 1 / -1; }
 .card-body { display: grid; gap: 1.25rem; align-items: start; }

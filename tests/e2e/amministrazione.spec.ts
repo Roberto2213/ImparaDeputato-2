@@ -72,6 +72,7 @@ async function fakeGitHub(context: BrowserContext): Promise<Repository> {
 
 async function signIn(page: Page): Promise<void> {
   await page.goto('./');
+  await expect(page.locator('h1')).toBeVisible();
   await page.keyboard.press('Control+Shift+G');
   await page.getByLabel('Repository', { exact: true }).fill(REPO);
   await page.getByLabel('Token', { exact: true }).fill('buono');

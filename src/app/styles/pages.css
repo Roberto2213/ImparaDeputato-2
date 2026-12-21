@@ -94,7 +94,7 @@ main > h1 + p { margin: -.5rem 0 1rem; }
 @media (width >= 60rem) {
   .progress { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
   .progress-head { grid-column: 1 / -1; }
-  .progress > .knowledge { grid-row: span 3; }
+  .progress > .knowledge { grid-row: span 3; align-content: start; }
   .progress > section:has(.people), .progress > section:last-child { grid-column: 1 / -1; }
 }
 

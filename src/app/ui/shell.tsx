@@ -1,6 +1,7 @@
 /** Cornice comune: intestazione, navigazione, avvisi, piè di pagina. */
 import type { ComponentChildren } from 'preact';
 import { useEffect } from 'preact/hooks';
+import { dataset, loadError } from '../state/data.ts';
 import { applyUpdate, updateReady } from '../state/offline.ts';
 import { href, navigate, path } from '../state/router.ts';
 import { settings } from '../state/store.ts';
@@ -55,7 +56,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
         </div>
       </header>
       <main id="contenuto" tabIndex={-1}>{children}</main>
-      {!playing && (
+      {!playing && (dataset.value || loadError.value) && (
         <footer>
           <Freshness />
           <p>

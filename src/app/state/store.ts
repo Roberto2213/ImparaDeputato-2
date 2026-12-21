@@ -89,7 +89,7 @@ export function noteAnswer(id: string, skill: Skill, correct: boolean): void {
 /** Salva il record se la precisione è migliore; restituisce quello precedente. */
 export function noteRecord(mode: Mode, accuracy: number): number | null {
   const best = progress.value.records[mode] ?? null;
-  if (best === null || accuracy > best) progress.value = { ...progress.value, records: { ...progress.value.records, [mode]: accuracy } };
+  if (accuracy > (best ?? 0)) progress.value = { ...progress.value, records: { ...progress.value.records, [mode]: accuracy } };
   return best;
 }
 

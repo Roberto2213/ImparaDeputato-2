@@ -48,7 +48,7 @@ export function Home() {
             {problem ? 'Inizia' : `Inizia con ${count(rounds, 'domanda', 'domande')}`}
           </button>
           <p role="status">
-            {problem ?? `${count(available.length, 'deputato disponibile', 'deputati disponibili')}${due ? `, ${due} da ripassare oggi` : ''}`}
+            {problem ?? `${count(available.length, 'deputato', 'deputati')}${due ? `, ${due} da ripassare` : ''}`}
           </p>
         </div>
       </form>
@@ -135,7 +135,7 @@ export function KnowledgeBoard({ skill }: { skill: 'volto' | 'seggio' }) {
         <p class="knowledge-count">
           {skill === 'volto' ? 'Ne riconosci ' : 'Sai dove siedono in '}<strong>{learned}</strong> su {total}
         </p>
-        <p>{studying ? `${count(studying, 'altro è', 'altri sono')} in studio. ` : ''}Un seggio si accende quando indovini chi lo occupa in tre giorni diversi.</p>
+        <p>{studying ? `${count(studying, 'altro è', 'altri sono')} in studio.` : ''} {learned === 0 && 'Un seggio si accende quando indovini chi lo occupa in tre giorni diversi.'}</p>
       </figcaption>
     </figure>
   );

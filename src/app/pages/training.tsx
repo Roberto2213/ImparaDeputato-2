@@ -263,7 +263,7 @@ function Results({ session: s }: { session: Session }) {
   const summary = summarize(s);
   const info = modeInfo(s.mode);
   const best = previousRecord.value;
-  const isRecord = summary.countsForRecord && (best === null || summary.accuracy > best);
+  const isRecord = summary.countsForRecord && (best === null || summary.accuracy > best) && summary.accuracy > 0;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
