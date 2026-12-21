@@ -1,57 +1,78 @@
 .shell { display: flex; flex-direction: column; min-height: 100dvh; }
-.skip { position: fixed; z-index: 5; top: .5rem; left: .5rem; padding: .75rem 1rem; border-radius: .5rem; background: var(--piano); translate: 0 -200%; }
-.skip:focus { translate: none; }
+.skiplinks { position: fixed; z-index: 5; inset: 0 0 auto; translate: 0 -110%; }
+.skiplinks:focus-within { translate: none; }
+.wrap { width: 100%; max-width: 82rem; margin: 0 auto; padding-inline: var(--margine); }
 
-.top {
-  display: flex; align-items: center; gap: 1rem 2rem; min-height: 3.5rem;
-  padding: 0 calc(var(--margine) - .5rem) 0 var(--margine);
-  background: var(--petrolio); color: #fff; color-scheme: dark;
-}
-.brand { color: inherit; font-size: 1.5rem; font-weight: 800; font-stretch: 75%; text-decoration: none; }
-.tools { display: flex; margin-left: auto; }
-.top .icon-button { display: inline-grid; place-items: center; min-height: 2.75rem; color: inherit; border-radius: .5rem; }
-.top .icon-button:hover { background: rgb(255 255 255 / .12); }
+/* Testata: le tre fasce di Bootstrap Italia */
+.it-header-wrapper { color: #fff; }
+.it-header-slim-wrapper { height: auto; padding: 0; background: var(--testata-alta); font-size: .875rem; }
+.it-header-slim-wrapper .wrap { display: flex; align-items: center; min-height: 2.5rem; }
+.it-header-slim-wrapper p { max-width: none; font-size: inherit; }
+.it-header-center-wrapper { height: auto; padding: 0; background: var(--testata); }
+.it-header-center-wrapper .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.it-brand-wrapper a { display: flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+.it-brand-wrapper .icon { width: 2.5rem; height: 2.5rem; }
+.it-brand-text { display: grid; }
+.it-brand-title { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.it-brand-tagline { display: none; font-size: 1rem; line-height: 1.3; }
+.tools { display: flex; gap: .25rem; margin-right: -.625rem; }
+.tools .btn-icona:hover, .tools .btn-icona[aria-current] { background: rgb(255 255 255 / .16); }
+.it-header-wrapper a { color: #fff; }
+.it-header-wrapper :focus-visible, .it-footer :focus-visible { outline-color: #fff; box-shadow: 0 0 0 2px #000; }
+.it-header-navbar-wrapper { display: none; background: var(--testata); }
+.navbar-nav { display: flex; gap: .25rem; margin-left: -1rem; }
+.navbar-nav .nav-link { display: flex; align-items: center; min-height: 3.25rem; padding: 0 1rem; font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-block: 3px solid transparent; }
+.navbar-nav .nav-link:hover { text-decoration: underline; }
+.navbar-nav .nav-link.active { border-bottom-color: #fff; }
 
-.top nav { display: flex; }
-.top nav a { display: flex; align-items: center; text-decoration: none; font-weight: 600; }
-
-main { flex: 1; width: 100%; max-width: 84rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2rem) var(--margine) 3rem; }
+main { flex: 1; width: 100%; max-width: 82rem; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem) var(--margine) 3.5rem; }
 main:focus { outline: none; }
 .loading { padding: 4rem 0; text-align: center; margin: auto; }
 
-footer { padding: 1.5rem var(--margine); border-top: 1px solid var(--linea); color: var(--tenue); font-size: .9375rem; }
-footer > * { max-width: 84rem; margin: 0 auto; }
-footer > * + * { margin-top: .5rem; }
+.it-footer { background: light-dark(#004d99, #081420); }
+.it-footer-main { background: none; }
+.it-footer .wrap { display: grid; gap: .75rem; padding-block: 2rem; font-size: 1rem; }
+.it-footer strong { font-size: 1.25rem; }
+.it-footer a { color: #fff; }
 
-.toast, .bottom-bar { background: var(--piano); border: 1px solid var(--bordo); border-radius: .75rem; box-shadow: 0 .5rem 1.5rem rgb(9 32 38 / .28); }
-.toast {
+/* Avviso di nuova versione e barra delle azioni in fondo allo schermo */
+.avviso-versione, .bottom-bar { background: var(--piano); border: 1px solid var(--linea); border-radius: 4px; box-shadow: 0 .5rem 1.5rem rgb(0 30 60 / .25); }
+.avviso-versione {
   position: fixed; z-index: 3; right: var(--margine); bottom: calc(var(--tab) + 1rem);
-  display: flex; align-items: center; gap: 1rem; padding: .75rem .75rem .75rem 1.25rem; margin-left: var(--margine);
+  display: flex; align-items: center; gap: 1rem; padding: .75rem .75rem .75rem 1.25rem; margin-left: var(--margine); border-left: 4px solid var(--blu);
 }
-
-/* Barra delle azioni che resta in vista in fondo allo schermo */
 .bottom-bar {
   position: sticky; z-index: 2; bottom: calc(var(--tab) + .5rem);
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; padding: .75rem;
 }
-.bottom-bar p { margin-right: auto; padding: 0 .5rem; }
+.bottom-bar p { margin-right: auto; padding: 0 .5rem; font-weight: 600; }
 
-@media (width >= 60rem) {
-  .top nav { gap: .25rem; }
-  .top nav a { min-height: 3.5rem; padding: 0 .875rem; color: #dbe8e8; border-block: 3px solid transparent; }
-  .top nav a:hover { color: #fff; }
-  .top nav a[aria-current] { color: #fff; border-bottom-color: var(--ottone); }
-  .top nav .icon { display: none; }
+.bottom-nav { display: none; }
+@media (width >= 62rem) {
+  .it-header-center-wrapper .wrap { min-height: 5.5rem; }
+  .it-brand-wrapper .icon { width: 3.5rem; height: 3.5rem; }
+  .it-brand-title { font-size: 2rem; }
+  .it-brand-tagline { display: block; }
+  .it-header-navbar-wrapper { display: block; }
+  /* Mentre si gioca la testata si riduce, così la domanda sta tutta nello schermo. */
+  .shell[data-playing] :is(.it-header-slim-wrapper, .it-header-navbar-wrapper, .it-brand-tagline) { display: none; }
+  .shell[data-playing] .it-header-center-wrapper .wrap { min-height: 4rem; }
+  .shell[data-playing] .it-brand-wrapper .icon { width: 2.5rem; height: 2.5rem; }
+  .shell[data-playing] .it-brand-title { font-size: 1.5rem; }
 }
-
-/* Telefono: le sezioni passano in una barra in fondo, a portata di pollice */
-@media (width < 60rem) {
-  .shell:not([data-playing]) { --tab: calc(3.75rem + env(safe-area-inset-bottom)); padding-bottom: var(--tab); }
-  .top nav {
-    position: fixed; z-index: 4; inset: auto 0 0; height: var(--tab); padding-bottom: env(safe-area-inset-bottom);
-    background: var(--petrolio); border-top: 1px solid #2c5058;
-  }
-  .top nav a { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: .125rem; font-size: .8125rem; font-stretch: 85%; color: #c3d6d7; border-top: 3px solid transparent; }
-  .top nav a[aria-current] { color: #fff; border-top-color: var(--ottone); }
-  .shell[data-playing] .top { display: none; }
+/* Telefono: le sezioni passano nella barra in basso di Bootstrap Italia. */
+@media (width < 62rem) {
+  .it-header-slim-wrapper { font-size: .8125rem; }
+  .it-header-slim-wrapper .wrap { min-height: 1.875rem; }
+  .shell:not([data-playing]) { --tab: calc(4rem + env(safe-area-inset-bottom)); padding-bottom: var(--tab); }
+  .shell[data-playing] .it-header-wrapper { display: none; }
+  .bottom-nav { display: block; z-index: 4; height: var(--tab); overflow: visible; }
+  .bottom-nav::before { content: none; }
+  .bottom-nav ul { height: 100%; align-items: stretch; padding-bottom: env(safe-area-inset-bottom); background: var(--piano); border-top: 1px solid var(--linea); box-shadow: 0 -.125rem .75rem rgb(0 43 85 / .1); }
+  .bottom-nav ul li { flex: 1 1 0; min-width: 0; margin: 0; }
+  .bottom-nav a { display: grid; align-content: center; justify-items: center; gap: .125rem; height: 100%; color: var(--tenue); border-top: 3px solid transparent; }
+  .bottom-nav a.active { color: var(--blu); border-top-color: var(--blu); }
+  .bottom-nav a :is(.icon, .icon:hover), .bottom-nav a.active .icon, .bottom-nav a:hover .icon { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+  .bottom-nav a:hover { color: var(--blu); }
+  .bottom-nav .bottom-nav-label { margin: 0; font-size: .8125rem; line-height: 1.2; }
 }

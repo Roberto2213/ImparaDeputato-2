@@ -23,7 +23,7 @@ function Filters({ filter, withEnded = false }: { filter: ReturnType<typeof useF
         <div class="field field-search">
           <label for="cerca">Cerca per nome, gruppo, commissione o seggio</label>
           <Icon name="cerca" />
-          <input
+          <input class="form-control"
             id="cerca" name="cerca" type="search" value={filter.text} autocomplete="off" spellcheck={false} enterkeyhint="search" {...{ autocorrect: 'off' }}
             onInput={(e) => setFilter('cerca', e.currentTarget.value)}
           />
@@ -32,7 +32,7 @@ function Filters({ filter, withEnded = false }: { filter: ReturnType<typeof useF
         <OrganSelect id="filtro-commissione" value={filter.organ} onChange={(v) => setFilter('commissione', v)} />
         {withEnded && (
           <label class="check">
-            <input type="checkbox" name="cessati" checked={filter.ended} onChange={(e) => setFilter('cessati', e.currentTarget.checked ? 'si' : '')} />
+            <input class="form-check-input" type="checkbox" name="cessati" checked={filter.ended} onChange={(e) => setFilter('cessati', e.currentTarget.checked ? 'si' : '')} />
             Includi i cessati
           </label>
         )}
@@ -82,15 +82,15 @@ export function Selection() {
       <Filters filter={filter} />
       <div class="found-bar">
         <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}, {count(visibleChosen, 'scelto', 'scelti')}</p>
-        <button type="button" onClick={() => toggle(found, true)} disabled={visibleChosen === found.length}>Aggiungi tutti quelli in elenco</button>
-        <button type="button" onClick={() => toggle(found, false)} disabled={!visibleChosen}>Toglili</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => toggle(found, true)} disabled={visibleChosen === found.length}>Aggiungi tutti quelli in elenco</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => toggle(found, false)} disabled={!visibleChosen}>Toglili</button>
       </div>
       {found.length ? (
         <ul class="people">
           {found.map((d) => (
             <li key={d.id}>
               <label class="person">
-                <input type="checkbox" name="deputato" value={d.id} checked={chosen.has(d.id)} onChange={(e) => toggle([d], e.currentTarget.checked)} />
+                <input class="form-check-input" type="checkbox" name="deputato" value={d.id} checked={chosen.has(d.id)} onChange={(e) => toggle([d], e.currentTarget.checked)} />
                 <DeputyLine deputy={d} />
               </label>
             </li>
@@ -100,7 +100,7 @@ export function Selection() {
       <div class="bottom-bar">
         <p>{count(chosen.size, 'scelto', 'scelti')} in tutto</p>
         <button
-          type="button" class="primary"
+          type="button" class="btn btn-primary"
           onClick={() => {
             quizSetup.value = { ...quizSetup.value, source: 'selezione' };
             goBack('/');

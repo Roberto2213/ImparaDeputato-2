@@ -28,12 +28,10 @@ test('i dati nuovi arrivano senza reinstallare nulla', async ({ page, context })
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   // Il service worker mostra la copia salvata, poi avvisa la pagina che ce n'è una diversa.
-  await context.route('**/dati/deputati.json', async (route) => {
-    const data = await (await route.fetch()).json();
-    data.deputies[0].surname = 'Zzprova';
-    data.updatedAt = '2030-01-01T00:00:00.000Z';
-    await route.fulfill({ json: data });
-  });
+  const data = await page.evaluate(async () => (await fetch('dati/deputati.json')).json());
+  data.deputies[0].surname = 'Zzprova';
+  data.updatedAt = '2030-01-01T00:00:00.000Z';
+  await context.route('**/dati/deputati.json', (route) => route.fulfill({ json: data }));
   await page.goto('./deputati?cerca=zzprova');
   await expect(page.locator('.people li')).toHaveCount(1);
 });

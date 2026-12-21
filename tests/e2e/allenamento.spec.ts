@@ -12,7 +12,7 @@ test('classica: quattro opzioni dello stesso genere, risultato, record e ripasso
     await options.filter({ hasText: i === 0 ? wrong : nameOf(right) }).first().click();
     await expect(page.locator('.verdict')).toContainText(i === 0 ? 'Sbagliato' : 'Giusto');
     await expect(page.locator('.feedback')).toContainText(nameOf(right));
-    await page.locator('.feedback .primary').click();
+    await page.locator('.feedback .btn-primary').click();
   }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('4 giuste su 5');
   await expect(page.locator('.results-line')).toContainText('80%');
@@ -33,7 +33,7 @@ test('si gioca tutta con la tastiera', async ({ page, isMobile }) => {
   for (let i = 0; i < 3; i++) {
     await expect(page.locator('.round-bar')).toContainText(`Domanda ${i + 1} di 3`);
     await page.keyboard.press(String(i + 1));
-    await expect(page.locator('.feedback .primary')).toBeFocused();
+    await expect(page.locator('.feedback .btn-primary')).toBeFocused();
     await page.keyboard.press('Enter');
   }
   await expect(page.locator('.results')).toBeVisible();
@@ -57,7 +57,7 @@ test('manuale: cognome con un errore di battitura, gruppo e aiuti', async ({ pag
   await page.getByLabel('Gruppo parlamentare').selectOption({ label: group });
   await page.getByLabel('Cognome').press('Enter');
   await expect(page.locator('.verdict')).toContainText('Giusto');
-  await page.locator('.feedback .primary').click();
+  await page.locator('.feedback .btn-primary').click();
   right = await deputyInPhoto(page);
   await page.getByLabel('Cognome').fill('Qwerty');
   await page.getByLabel('Gruppo parlamentare').selectOption({ index: 1 });
@@ -106,7 +106,7 @@ test('clicca il seggio: punti pieni sul posto giusto, parziali da vicino', async
   await press(right.seat!);
   await expect(page.locator('.verdict')).toContainText('Giusto');
   await expect(page.locator('.round-bar')).toContainText('100 punti');
-  await page.locator('.feedback .primary').click();
+  await page.locator('.feedback .btn-primary').click();
   const other = byName.get((await page.locator('h1 strong').textContent())!)!;
   await press(other.seat! + 1);
   await expect(page.locator('.verdict')).toContainText(/Non è quello: \d+ punt/);

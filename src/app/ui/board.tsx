@@ -172,7 +172,7 @@ export function Board({ map, look, label, onPick, zoomable = false, focus = null
           const { color, hollow, dim, mark, label: name } = look(number);
           return (
             <circle
-              key={number} cx={x} cy={y} r={mark ? map.radius * 1.35 : map.radius} data-mark={mark} data-dim={dim && color ? '' : undefined}
+              key={number} cx={x} cy={y} r={mark ? map.radius * (zoomable ? 1.35 : 2) : map.radius} data-mark={mark} data-dim={dim && color ? '' : undefined}
               data-hollow={hollow ? '' : undefined} data-off={color ? undefined : ''} data-hover={tip === number ? '' : undefined}
               {...(color && { style: { '--c': color } })}
               {...(onPick && { id: `${id}-${number}`, role: 'button', tabIndex: number === active ? 0 : -1, 'aria-label': name, onFocus: () => setCurrent(number) })}
@@ -193,9 +193,9 @@ export function Board({ map, look, label, onPick, zoomable = false, focus = null
       )}
       {zoomable && (
         <div class="board-zoom">
-          <button type="button" aria-label="Ingrandisci la mappa" onClick={() => zoomAt(1.6)} disabled={zoom >= MAX_ZOOM}><Icon name="piu" /></button>
-          <button type="button" aria-label="Rimpicciolisci la mappa" onClick={() => zoomAt(1 / 1.6)} disabled={zoom <= 1}><Icon name="meno" /></button>
-          <button type="button" aria-label="Mostra tutta la mappa" onClick={() => setBox(map.box)} disabled={zoom <= 1}><Icon name="intero" /></button>
+          <button class="btn btn-outline-primary" type="button" aria-label="Ingrandisci la mappa" onClick={() => zoomAt(1.6)} disabled={zoom >= MAX_ZOOM}><Icon name="piu" /></button>
+          <button class="btn btn-outline-primary" type="button" aria-label="Rimpicciolisci la mappa" onClick={() => zoomAt(1 / 1.6)} disabled={zoom <= 1}><Icon name="meno" /></button>
+          <button class="btn btn-outline-primary" type="button" aria-label="Mostra tutta la mappa" onClick={() => setBox(map.box)} disabled={zoom <= 1}><Icon name="intero" /></button>
         </div>
       )}
     </div>

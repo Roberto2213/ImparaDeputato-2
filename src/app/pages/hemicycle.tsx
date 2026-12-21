@@ -37,7 +37,7 @@ export function Hemicycle() {
           <div class="field field-search">
             <label for="cerca-mappa">Trova un deputato</label>
             <Icon name="cerca" />
-            <input id="cerca-mappa" name="cerca-mappa" type="search" value={text} onInput={(e) => setText(e.currentTarget.value)} autocomplete="off" spellcheck={false} {...{ autocorrect: 'off' }} />
+            <input class="form-control" id="cerca-mappa" name="cerca-mappa" type="search" value={text} onInput={(e) => setText(e.currentTarget.value)} autocomplete="off" spellcheck={false} {...{ autocorrect: 'off' }} />
           </div>
           <OrganSelect id="mappa-commissione" value={organ} onChange={(v) => set({ commissione: v || null })} />
         </search>

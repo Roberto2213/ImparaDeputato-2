@@ -55,17 +55,17 @@ function SignIn() {
       >
         <div class="field">
           <label for="repository">Repository</label>
-          <input id="repository" name="repository" type="text" required pattern="[\w.\-]+/[\w.\-]+" placeholder="nome-utente/nome-repository" defaultValue={guessRepository()} autocomplete="off" autocapitalize="none" spellcheck={false} />
+          <input class="form-control" id="repository" name="repository" type="text" required pattern="[\w.\-]+/[\w.\-]+" placeholder="nome-utente/nome-repository" defaultValue={guessRepository()} autocomplete="off" autocapitalize="none" spellcheck={false} />
         </div>
         <div class="field">
           <label for="token">Token</label>
-          <input id="token" name="token" type="password" required autocomplete="current-password" aria-describedby="token-nota" />
+          <input class="form-control" id="token" name="token" type="password" required autocomplete="current-password" aria-describedby="token-nota" />
           <p id="token-nota" class="hint">Resta solo in questa scheda del browser e viene inviato solo a GitHub. Chiudendo la scheda esci.</p>
         </div>
-        {error && <p role="alert" class="notice" data-level="blocco">{error}</p>}
-        <button type="submit" class="primary" disabled={busy}>{busy ? 'Controllo…' : 'Accedi'}</button>
+        {error && <p role="alert" class="alert alert-danger">{error}</p>}
+        <button type="submit" class="btn btn-primary" disabled={busy}>{busy ? 'Controllo…' : 'Accedi'}</button>
       </form>
-      <section>
+      <section class="panel">
         <h2>Come ottenere il token</h2>
         <ol class="steps">
           <li>Apri <a href={tokenPage} target="_blank" rel="noopener">la pagina di GitHub già compilata</a>.</li>
@@ -93,9 +93,9 @@ function Panel() {
           <h1>Amministrazione</h1>
           <p>Dati nel repository <a href={`https://github.com/${adminUser.value!.repo}`} target="_blank" rel="noopener">{adminUser.value!.repo}</a></p>
         </div>
-        <button type="button" onClick={() => { setAdminUser(null); archive.value = null; }}>Esci</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => { setAdminUser(null); archive.value = null; }}>Esci</button>
       </header>
-      {error && <p role="alert" class="notice" data-level="blocco">{error} <button type="button" onClick={load}>Riprova</button></p>}
+      {error && <p role="alert" class="alert alert-danger">{error} <button class="btn btn-outline-primary" type="button" onClick={load}>Riprova</button></p>}
       {!current && !error && <p role="status">Leggo i dati dal repository…</p>}
       {current && (
         <>
@@ -128,10 +128,10 @@ function Update() {
   const stopped = archive.value?.verification?.stopped;
   const warnings = archive.value?.verification?.checks.filter((c) => c.level !== 'ok') ?? [];
   return (
-    <section>
+    <section class="panel">
       <h2>Aggiornamento dal sito della Camera</h2>
-      <p>Parte da solo ogni giorno. Puoi anche avviarlo ora: scarica i dati, li controlla e pubblica solo se tornano. Ci vogliono alcuni minuti.</p>
-      <button type="button" class="primary" disabled={running} onClick={() => void runUpdate()}>{running ? 'Aggiornamento in corso…' : 'Aggiorna ora'}</button>
+      <p>Parte da solo il 1° e il 15 di ogni mese. Puoi anche avviarlo ora: scarica i dati, li controlla e pubblica solo se tornano. Ci vogliono alcuni minuti.</p>
+      <button type="button" class="btn btn-primary" disabled={running} onClick={() => void runUpdate()}>{running ? 'Aggiornamento in corso…' : 'Aggiorna ora'}</button>
       {steps.length > 0 && (
         <ol class="run-steps">
           {steps.map((s, i) => (
@@ -143,8 +143,8 @@ function Update() {
       )}
       <div role="status" class="run-outcome">
         {phase === 'avvio' && <p>Chiedo a GitHub di partire…</p>}
-        {phase === 'riuscito' && <p class="notice">{changes.length ? `Pubblicati ${count(changes.length, 'cambiamento', 'cambiamenti')}.` : 'Tutto controllato: i dati erano già aggiornati.'}</p>}
-        {phase === 'errore' && <p class="notice" data-level="blocco">{message}</p>}
+        {phase === 'riuscito' && <p class="alert alert-success">{changes.length ? `Pubblicati ${count(changes.length, 'cambiamento', 'cambiamenti')}.` : 'Tutto controllato: i dati erano già aggiornati.'}</p>}
+        {phase === 'errore' && <p class="alert alert-danger">{message}</p>}
         {url && phase !== 'fermo' && <p><a href={url} target="_blank" rel="noopener">Registro completo su GitHub</a></p>}
       </div>
       {!running && stopped && (
@@ -153,7 +153,7 @@ function Update() {
           <CheckList checks={stopped.checks.filter((c) => c.level === 'blocco')} />
           <Changes changes={stopped.changes} open />
           <p>Se hai verificato che questi cambiamenti sono reali, puoi pubblicarli lo stesso.</p>
-          <button type="button" onClick={() => { if (confirm('Pubblicare i dati anche se i controlli lo sconsigliano?')) void runUpdate(true); }}>Pubblica comunque</button>
+          <button class="btn btn-outline-primary" type="button" onClick={() => { if (confirm('Pubblicare i dati anche se i controlli lo sconsigliano?')) void runUpdate(true); }}>Pubblica comunque</button>
         </div>
       )}
       {!running && phase === 'riuscito' && changes.length > 0 && <Changes changes={changes} open />}
@@ -198,7 +198,7 @@ function Fixes() {
     setBusy(false);
   };
   return (
-    <section>
+    <section class="panel">
       <h2>Correzioni a mano</h2>
       <p>Si sommano ai dati ufficiali e restano dopo ogni aggiornamento, finché la Camera non riporta lo stesso valore. Per correggere un deputato <a href={href('/deputati')}>cercalo</a>, apri la scheda e scegli “Modifica i dati”.</p>
       {entries.length === 0 && <p>Nessuna correzione attiva.</p>}
@@ -214,12 +214,12 @@ function Fixes() {
                   <p key={field}>{FIELD_LABEL[field as EditableField]}: <strong>{describe(field as EditableField, fix.value, data)}</strong>, per la Camera {describe(field as EditableField, fix.official, data)}. Corretto il {formatDate(fix.at)}.</p>
                 ))}
               </div>
-              <button type="button" disabled={busy} onClick={() => void undo(id, name)}>Annulla</button>
+              <button class="btn btn-outline-primary" type="button" disabled={busy} onClick={() => void undo(id, name)}>Annulla</button>
             </li>
           );
         })}
       </ul>
-      <p role="status" {...(message.text && { class: 'notice' })} data-level={message.failed ? 'blocco' : undefined}>{message.text}</p>
+      <p role="status" {...(message.text && { class: `alert alert-${message.failed ? 'danger' : 'success'}` })}>{message.text}</p>
     </section>
   );
 }

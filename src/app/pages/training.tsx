@@ -77,7 +77,7 @@ function Round({ session: current, question }: { session: Session; question: Que
         <p>Domanda {position.value + 1} di {current.questions.length}</p>
         <Track session={current} />
         <p>{current.mode === 'mappa' ? `${points} punti` : count(points, 'giusta', 'giuste')}</p>
-        <button type="button" onClick={quit}>Esci</button>
+        <button class="btn btn-outline-primary" type="button" onClick={quit}>Esci</button>
       </header>
       {showPhoto && <div class="round-photo"><Photo deputy={deputy} alt="Foto del deputato da riconoscere" priority /></div>}
       <div class="round-main">
@@ -145,12 +145,12 @@ function SurnameForm({ deputy, askGroup }: { deputy: DeputyView; askGroup: boole
     >
       <div class="field">
         <label for="cognome">Cognome</label>
-        <input ref={input} id="cognome" name="cognome" type="text" required autocomplete="off" autocapitalize="words" spellcheck={false} enterkeyhint="done" {...{ autocorrect: 'off' }} />
+        <input class="form-control" ref={input} id="cognome" name="cognome" type="text" required autocomplete="off" autocapitalize="words" spellcheck={false} enterkeyhint="done" {...{ autocorrect: 'off' }} />
       </div>
       {askGroup && (
         <div class="field">
           <label for="gruppo-risposta">Gruppo parlamentare</label>
-          <select id="gruppo-risposta" name="gruppo-risposta" required>
+          <select class="form-select" id="gruppo-risposta" name="gruppo-risposta" required>
             <option value="">Scegli il gruppo</option>
             {familyList.value.map((f) => <option key={f.key} value={f.key}>{f.short}</option>)}
           </select>
@@ -158,11 +158,11 @@ function SurnameForm({ deputy, askGroup }: { deputy: DeputyView; askGroup: boole
       )}
       <div class="hints" aria-live="polite">
         {hints.initial ? <p>Il cognome inizia per <strong>{deputy.surname[0]}</strong></p>
-          : <button type="button" onClick={() => setHints({ ...hints, initial: true })}>Aiuto: iniziale</button>}
+          : <button class="btn btn-outline-primary" type="button" onClick={() => setHints({ ...hints, initial: true })}>Aiuto: iniziale</button>}
         {hints.group ? <p>Gruppo: <GroupName deputy={deputy} /></p>
-          : <button type="button" onClick={() => setHints({ ...hints, group: true })}>Aiuto: gruppo</button>}
+          : <button class="btn btn-outline-primary" type="button" onClick={() => setHints({ ...hints, group: true })}>Aiuto: gruppo</button>}
       </div>
-      <button type="submit" class="primary">Conferma</button>
+      <button type="submit" class="btn btn-primary">Conferma</button>
     </form>
   );
 }
@@ -181,9 +181,9 @@ function SeatForm() {
     >
       <div class="field">
         <label for="numero-seggio">Numero del seggio (da {numbers[0]} a {numbers.at(-1)})</label>
-        <input ref={input} id="numero-seggio" name="numero-seggio" type="number" inputMode="numeric" min={numbers[0]} max={numbers.at(-1)} step={1} required autocomplete="off" enterkeyhint="done" />
+        <input class="form-control" ref={input} id="numero-seggio" name="numero-seggio" type="number" inputMode="numeric" min={numbers[0]} max={numbers.at(-1)} step={1} required autocomplete="off" enterkeyhint="done" />
       </div>
-      <button type="submit" class="primary">Conferma</button>
+      <button type="submit" class="btn btn-primary">Conferma</button>
     </form>
   );
 }
@@ -199,10 +199,10 @@ function SeatQuestion({ session: s, deputy }: { session: Session; deputy: Deputy
   const look = (n: number): SeatLook => {
     const label = `Seggio ${n}`;
     if (answered || !onMap) {
-      if (n === deputy.seat) return { color: answered ? 'var(--giusto)' : 'var(--ottone)', mark: answered ? 'giusto' : 'scelto', label };
+      if (n === deputy.seat) return { color: answered ? 'var(--giusto)' : 'var(--evidenza)', mark: answered ? 'giusto' : 'scelto', label };
       if (answered && n === guess) return { color: 'var(--sbagliato)', mark: 'sbagliato', label };
     }
-    if (n === picked && !answered) return { color: 'var(--ottone)', mark: 'scelto', label };
+    if (n === picked && !answered) return { color: 'var(--evidenza)', mark: 'scelto', label };
     return { ...(deputiesBySeat.value.has(n) && { color: 'var(--neutro)', dim: !onMap }), label };
   };
   return (
@@ -218,7 +218,7 @@ function SeatQuestion({ session: s, deputy }: { session: Session; deputy: Deputy
         })}
       />
       {onMap && !answered && needsConfirm && (
-        <button type="button" class="primary" disabled={picked === null} onClick={() => reply({ kind: 'seggio', seat: picked! })}>
+        <button type="button" class="btn btn-primary" disabled={picked === null} onClick={() => reply({ kind: 'seggio', seat: picked! })}>
           {picked === null ? 'Tocca un seggio' : `Conferma il seggio ${picked}`}
         </button>
       )}
@@ -252,7 +252,7 @@ function Feedback({ deputy, hidePhoto }: { deputy: DeputyView; hidePhoto: boolea
           {deputy.seat !== null && <p>Seggio <Plate seat={deputy.seat} />{beside.length > 0 && ` accanto a ${beside.map((d) => d.fullName).join(' e ')}`}</p>}
         </div>
       </div>
-      <button ref={button} type="button" class="primary" onClick={next}>
+      <button ref={button} type="button" class="btn btn-primary" onClick={next}>
         {position.value + 1 < session.value!.questions.length ? 'Avanti' : 'Vedi il risultato'}
       </button>
     </section>
@@ -279,11 +279,11 @@ function Results({ session: s }: { session: Session }) {
       </p>
       <div class="actions">
         {summary.mistakes.length > 0 && (
-          <button type="button" class="primary" onClick={() => startReview(summary.mistakes.map((d) => d.id))}>
+          <button type="button" class="btn btn-primary" onClick={() => startReview(summary.mistakes.map((d) => d.id))}>
             Ripassa {count(summary.mistakes.length, 'errore', 'errori')}
           </button>
         )}
-        <button type="button" class={summary.mistakes.length ? '' : 'primary'} onClick={quit}>Nuovo allenamento</button>
+        <button type="button" class={`btn btn-${summary.mistakes.length ? 'outline-primary' : 'primary'}`} onClick={quit}>Nuovo allenamento</button>
       </div>
       <h2>Le tue risposte</h2>
       <ul class="people">

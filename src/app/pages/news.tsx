@@ -27,17 +27,17 @@ export function News() {
       )}
       {failed && <p role="alert">Le novità non si sono caricate. Controlla la connessione e ricarica la pagina.</p>}
       <div class="news-columns">
-        <section>
+        <section class="panel">
           <h2>Che cosa è cambiato</h2>
           {changes?.length === 0 && <p>Nessun cambiamento registrato finora.</p>}
           {changes?.map((entry, i) => <Entry key={entry.date + i} entry={entry} open={i === 0} />)}
         </section>
         {verification && (
-          <section>
+          <section class="panel">
             <h2>I controlli</h2>
             <p>Ogni aggiornamento viene pubblicato solo se questi controlli passano. Altrimenti restano i dati precedenti.</p>
             {verification.stopped && (
-              <p class="notice" data-level="avviso">
+              <p class="alert alert-warning">
                 L'aggiornamento del {formatDate(verification.stopped.at)} è stato fermato: {verification.stopped.checks.filter((c) => c.level === 'blocco').map((c) => c.detail).join(' ')} Finché non viene verificato, qui restano i dati precedenti.
               </p>
             )}
@@ -58,7 +58,7 @@ export function News() {
 export const CheckList = ({ checks }: { checks: Check[] }) => (
   <ul class="checks">
     {checks.map((c) => (
-      <li key={c.id} data-level={c.level}><h3>{c.title} <span>{LEVELS[c.level]}</span></h3><p>{c.detail}</p></li>
+      <li key={c.id} data-level={c.level}><h3>{c.title} <span class="badge">{LEVELS[c.level]}</span></h3><p>{c.detail}</p></li>
     ))}
   </ul>
 );
@@ -81,8 +81,8 @@ export function Changes({ changes, open }: { changes: Change[]; open: boolean })
       {types.map((type) => {
         const list = changes.filter((c) => c.type === type);
         return (
-          <details key={type} class="change-group" open={open && (type === 'entra' || type === 'cessa' || type === 'gruppo')}>
-            <summary>{TITLES[type]} <span>{count(list.length, 'deputato', 'deputati')}</span></summary>
+          <details key={type} class="accordion change-group" open={open && (type === 'entra' || type === 'cessa' || type === 'gruppo')}>
+            <summary class="accordion-button">{TITLES[type]} <span>{count(list.length, 'deputato', 'deputati')}</span></summary>
             <ul>{list.map((c) => <li key={c.id}><Who change={c} /><Detail change={c} /></li>)}</ul>
           </details>
         );

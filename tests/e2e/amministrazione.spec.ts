@@ -164,7 +164,7 @@ test('caricamento a mano: errore chiaro, anteprima, pubblicazione', async ({ pag
   const upload = (text: string) => registry.setInputFiles({ name: 'anagrafica.csv', mimeType: 'text/csv', buffer: Buffer.from(text) });
   await upload('questo non è un archivio');
   await page.getByRole('button', { name: 'Controlla i file' }).click();
-  await expect(page.locator('.upload .notice')).toBeVisible();
+  await expect(page.locator('.upload .alert')).toBeVisible();
 
   const { groups } = github.json<Dataset>('deputati');
   const moved = active[0]!;

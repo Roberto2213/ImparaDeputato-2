@@ -38,7 +38,7 @@ Il sito è una cartella di file: `npm run build` la crea in `dist/` e qualunque 
 
 ## Aggiornare i dati
 
-In automatico ogni giorno, con “Aggiorna i dati”. A mano, in uno di questi modi:
+In automatico il 1° e il 15 di ogni mese, con “Aggiorna i dati”. A mano, in uno di questi modi:
 
 - dal sito: Impostazioni → Amministrazione (o Ctrl+Maiusc+G) → **Aggiorna ora**;
 - dal proprio computer, **senza GitHub Actions**:
@@ -80,4 +80,4 @@ npm run build      # controllo dei tipi e compilazione
 
 Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Realizzato da Roberto Bastevole.
 
-Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Carattere Archivo: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)).
+Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Grafica: [Bootstrap Italia](https://github.com/italia/bootstrap-italia), BSD 3-Clause. Carattere Titillium Web: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)).

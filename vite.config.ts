@@ -55,6 +55,8 @@ export default defineConfig({
   // Su GitHub Actions è "proprietario/nome": l'area di amministrazione lo propone già compilato.
   define: { __REPOSITORY__: JSON.stringify(process.env['GITHUB_REPOSITORY'] ?? '') },
   // light-dark() resta com'è: la conversione per i browser vecchi non segue il tema scelto a mano.
+  // Bootstrap Italia usa ancora @import: gli avvisi di Sass riguardano i suoi sorgenti, non i nostri.
+  css: { preprocessorOptions: { scss: { loadPaths: ['node_modules/bootstrap-italia/src/scss'], quietDeps: true, silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'] } } },
   build: { target: 'es2022', cssTarget: ['chrome123', 'firefox120', 'safari17.5'], modulePreload: { polyfill: false } },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

@@ -34,7 +34,7 @@ export function Dialog({ labelledBy, onClose, children }: Props) {
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClose={() => { if (ref.current?.isConnected) onClose(); }}
     >
-      <button type="button" class="icon-button dialog-close" aria-label="Chiudi" onClick={onClose}><Icon name="chiudi" /></button>
+      <button type="button" class="btn-icona dialog-close" aria-label="Chiudi" onClick={onClose}><Icon name="chiudi" /></button>
       {children}
     </dialog>
   );

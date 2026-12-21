@@ -27,7 +27,7 @@ interface SelectProps {
 export const GroupSelect = ({ id, value, onChange, all = 'Tutti i gruppi' }: SelectProps & { all?: string }) => (
   <div class="field">
     <label for={id}>Gruppo parlamentare</label>
-    <select id={id} name={id} value={value} onChange={(e) => onChange(e.currentTarget.value)}>
+    <select class="form-select" id={id} name={id} value={value} onChange={(e) => onChange(e.currentTarget.value)}>
       <option value="">{all}</option>
       {familyList.value.map((f) => <option key={f.key} value={f.key}>{f.short}</option>)}
     </select>
@@ -37,7 +37,7 @@ export const GroupSelect = ({ id, value, onChange, all = 'Tutti i gruppi' }: Sel
 export const OrganSelect = ({ id, value, onChange }: SelectProps) => (
   <div class="field">
     <label for={id}>Commissione o organo</label>
-    <select id={id} name={id} value={value} onChange={(e) => onChange(e.currentTarget.value)}>
+    <select class="form-select" id={id} name={id} value={value} onChange={(e) => onChange(e.currentTarget.value)}>
       <option value="">Tutte le commissioni</option>
       {KIND_ORDER.map((kind) => {
         const organs = organList.value.filter((o) => o.kind === kind);
@@ -60,7 +60,7 @@ export const DeputyLine = ({ deputy }: { deputy: DeputyView }) => (
   <>
     <Photo deputy={deputy} lazy />
     <span class="person-text">
-      <span class="person-name">{deputy.fullName}{!deputy.active && <span class="tag">Cessato</span>}</span>
+      <span class="person-name">{deputy.fullName}{!deputy.active && <span class="badge badge-cessato">Cessato</span>}</span>
       <GroupName deputy={deputy} />
     </span>
   </>

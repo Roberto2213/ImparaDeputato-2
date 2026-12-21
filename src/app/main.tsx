@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { useEffect } from 'preact/hooks';
+import './styles/bootstrap-italia.scss';
 import './styles/main.css';
 import { dataset, loadData, loadError, seatMap } from './state/data.ts';
 import { startOffline } from './state/offline.ts';

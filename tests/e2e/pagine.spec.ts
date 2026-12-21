@@ -75,7 +75,7 @@ test('tema: la scelta resta dopo il ricaricamento', async ({ page }) => {
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(13, 28, 32)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(12, 24, 38)');
 });
 
 test('novità: cambiamenti, controlli e fonti', async ({ page }) => {

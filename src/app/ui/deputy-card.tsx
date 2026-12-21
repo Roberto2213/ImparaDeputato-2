@@ -31,12 +31,12 @@ function Card({ deputy }: { deputy: DeputyView }) {
     <article class="card">
       <Photo deputy={deputy} alt={`Foto di ${deputy.fullName}`} priority />
       <header>
-        <h2 id="scheda-nome">{deputy.fullName}{!deputy.active && <span class="tag">Cessato</span>}</h2>
+        <h2 id="scheda-nome">{deputy.fullName}{!deputy.active && <span class="badge badge-cessato">Cessato</span>}</h2>
         <GroupName deputy={deputy} full />
         {deputy.groupRole && <p>{deputy.groupRole} del gruppo</p>}
         {!deputy.active && deputy.endedOn && <p>Mandato terminato il {formatDate(deputy.endedOn)}</p>}
         {adminUser.value && !editing && (
-          <button type="button" onClick={() => setEditing(true)}><Icon name="modifica" /> Modifica i dati</button>
+          <button class="btn btn-outline-primary" type="button" onClick={() => setEditing(true)}><Icon name="modifica" /> Modifica i dati</button>
         )}
       </header>
       {editing ? (
@@ -48,7 +48,7 @@ function Card({ deputy }: { deputy: DeputyView }) {
               <h3>Seggio <Plate seat={seat} /></h3>
               <Board
                 map={seatMap.value} label={`Mappa dell'Aula con il seggio ${seat} acceso`}
-                look={(n) => (n === seat ? { color: 'var(--ottone)', mark: 'scelto', label: '' } : { ...(deputiesBySeat.value.has(n) && { color: deputiesBySeat.value.get(n)!.color, hollow: true }), dim: true, label: '' })}
+                look={(n) => (n === seat ? { color: 'var(--evidenza)', mark: 'scelto', label: '' } : { ...(deputiesBySeat.value.has(n) && { color: deputiesBySeat.value.get(n)!.color, hollow: true }), dim: true, label: '' })}
               />
               {beside.length > 0 && (
                 <p>Accanto a {beside.map((d, i) => <span key={d.id}>{i > 0 && ' e '}<DeputyLink deputy={d}>{d.fullName}</DeputyLink></span>)}</p>

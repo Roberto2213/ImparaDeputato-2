@@ -36,40 +36,71 @@ export function Shell({ children }: { children: ComponentChildren }) {
   const isCurrent = (to: string) => path.value === to || (to === '/' && (path.value === '/allenamento' || path.value === '/selezione'));
   return (
     <div class="shell" data-playing={playing ? '' : undefined}>
-      <a class="skip" href="#contenuto">Vai al contenuto</a>
-      <header class="top">
-        <a class="brand" href={href('/')}>ImparaDeputato</a>
-        <nav aria-label="Principale">
-          {PAGES.map(([to, label, icon]) => (
-            <a key={to} href={href(to)} aria-current={isCurrent(to) ? 'page' : undefined}><Icon name={icon} />{label}</a>
-          ))}
-        </nav>
-        <div class="tools">
-          <button
-            type="button" class="icon-button" aria-label={sounds ? 'Togli i suoni' : 'Attiva i suoni'}
-            onClick={() => (settings.value = { ...settings.value, sounds: !sounds })}
-          >
-            <Icon name={sounds ? 'suono' : 'muto'} />
-          </button>
-          <a class="icon-button" href={href('/impostazioni')} aria-label="Impostazioni" aria-current={path.value === '/impostazioni' ? 'page' : undefined}><Icon name="impostazioni" /></a>
-          {adminUser.value && <a class="icon-button" href={href('/amministrazione')} aria-label="Amministrazione"><Icon name="lucchetto" /></a>}
+      <div class="skiplinks"><a href="#contenuto">Vai al contenuto</a></div>
+      <header class="it-header-wrapper">
+        <div class="it-header-slim-wrapper">
+          <div class="wrap"><p>Progetto indipendente, non è un sito della Camera</p></div>
+        </div>
+        <div class="it-header-center-wrapper">
+          <div class="wrap">
+            <div class="it-brand-wrapper">
+              <a href={href('/')}>
+                <Icon name="emiciclo" size="lg" />
+                <span class="it-brand-text">
+                  <span class="it-brand-title">ImparaDeputato</span>
+                  <span class="it-brand-tagline">Riconosci i deputati e il loro posto in Aula</span>
+                </span>
+              </a>
+            </div>
+            <div class="tools">
+              <button
+                type="button" class="btn-icona" aria-label={sounds ? 'Togli i suoni' : 'Attiva i suoni'}
+                onClick={() => (settings.value = { ...settings.value, sounds: !sounds })}
+              >
+                <Icon name={sounds ? 'suono' : 'muto'} />
+              </button>
+              <a class="btn-icona" href={href('/impostazioni')} aria-label="Impostazioni" aria-current={path.value === '/impostazioni' ? 'page' : undefined}><Icon name="impostazioni" /></a>
+              {adminUser.value && <a class="btn-icona" href={href('/amministrazione')} aria-label="Amministrazione"><Icon name="lucchetto" /></a>}
+            </div>
+          </div>
+        </div>
+        <div class="it-header-navbar-wrapper">
+          <nav class="wrap" aria-label="Principale">
+            <ul class="navbar-nav">
+              {PAGES.map(([to, label]) => (
+                <li key={to} class="nav-item"><a class={`nav-link${isCurrent(to) ? ' active' : ''}`} href={href(to)} aria-current={isCurrent(to) ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </header>
       <main id="contenuto" tabIndex={-1}>{children}</main>
       {!playing && (dataset.value || loadError.value) && (
-        <footer>
+        <footer class="it-footer">
+          <div class="it-footer-main"><div class="wrap">
+          <p><strong>ImparaDeputato</strong></p>
           <Freshness />
           <p>
             Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>, licenza CC BY-SA.
           </p>
-          <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0.</p>
+          <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0. Interfaccia con <a href="https://italia.github.io/bootstrap-italia/">Bootstrap Italia</a>.</p>
+          </div></div>
         </footer>
+      )}
+      {!playing && (
+        <nav class="bottom-nav" aria-label="Principale">
+          <ul>
+            {PAGES.map(([to, label, icon]) => (
+              <li key={to}><a class={isCurrent(to) ? 'active' : ''} href={href(to)} aria-current={isCurrent(to) ? 'page' : undefined}><Icon name={icon} /><span class="bottom-nav-label">{label}</span></a></li>
+            ))}
+          </ul>
+        </nav>
       )}
       <DeputyCard />
       {updateReady.value && !playing && (
-        <div class="toast" role="status">
+        <div class="avviso-versione" role="status">
           <p>È pronta una nuova versione del sito.</p>
-          <button type="button" class="primary" onClick={applyUpdate}>Aggiorna</button>
+          <button type="button" class="btn btn-primary" onClick={applyUpdate}>Aggiorna</button>
         </div>
       )}
     </div>

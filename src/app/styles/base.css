@@ -1,90 +1,92 @@
-@font-face {
-  font-family: Archivo;
-  src: url('../../fonts/archivo.woff2') format('woff2');
-  font-weight: 400 800;
-  font-stretch: 75% 100%;
-  font-display: swap;
-}
+@font-face { font-family: 'Titillium Web'; src: url('../../fonts/titillium-web-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Titillium Web'; src: url('../../fonts/titillium-web-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Titillium Web'; src: url('../../fonts/titillium-web-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
+/* Colori di Bootstrap Italia. Il framework non ha un tema scuro: il secondo valore è il nostro. */
 :root {
-  --petrolio: #12343b;
-  --fondo: light-dark(#f1f4f3, #0d1c20);
-  --piano: light-dark(#fff, #15292e);
-  --linea: light-dark(#d5dddb, #294047);
-  --bordo: light-dark(#6f8287, #6d868d);
-  --testo: light-dark(#14252a, #e8efee);
-  --tenue: light-dark(#51646a, #9db1b3);
-  --ottone: light-dark(#b58a2e, #e2b95c);
-  --giusto: light-dark(#1c7c4a, #59c78a);
-  --sbagliato: light-dark(#b3261e, #ff8f83);
-  --neutro: #7fa3a8;
-  --azione: light-dark(#12343b, #cfe6e6);
-  --su-azione: light-dark(#fff, #0d1c20);
-  --scelta: light-dark(#e1ebea, #1f3b42);
-  --margine: clamp(1rem, 4vw, 2.5rem);
+  --blu: light-dark(#06c, #7fbcff);
+  --blu-pieno: light-dark(#06c, #0b66c2);
+  --blu-scuro: light-dark(#004d99, #0a549f);
+  --testata: light-dark(#06c, #0e3a68);
+  --testata-alta: light-dark(#0059b3, #0a2c50);
+  --fondo: light-dark(#fff, #0c1826);
+  --fascia: light-dark(#f0f6fc, #111f30);
+  --piano: light-dark(#fff, #16273b);
+  --linea: light-dark(#d9dadb, #2b405a);
+  --bordo: light-dark(#5d7083, #7f95ab);
+  --testo: light-dark(#17324d, #e9f0f7);
+  --tenue: light-dark(#4b6072, #a9bbcd);
+  --giusto: light-dark(#008055, #4fd1a1);
+  --sbagliato: light-dark(#c02c46, #ff94a5);
+  --attenzione: light-dark(#995c00, #ffc05c);
+  --evidenza: light-dark(#d1344b, #ffb84d);
+  --neutro: light-dark(#8ba6c1, #6f8dab);
+  --scelta: light-dark(#e1eefb, #1d3a59);
+  --ombra: 0 .125rem .5rem light-dark(rgb(0 43 85 / .1), rgb(0 0 0 / .4));
+  --margine: clamp(1rem, 4vw, 2rem);
   --tab: 0rem;
 
-  background: var(--fondo);
-  color: var(--testo);
-  font-family: Archivo, system-ui, sans-serif;
-  line-height: 1.5;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  accent-color: var(--azione);
+  --bs-body-font-family: 'Titillium Web', Geneva, Tahoma, sans-serif;
+  --bs-body-color: var(--testo);
+  --bs-body-bg: var(--fondo);
+  --bs-border-color: var(--linea);
+  --bs-link-color: var(--blu);
+  --bs-link-hover-color: var(--blu);
+  accent-color: var(--blu-pieno);
 }
 
-*, ::before, ::after { box-sizing: border-box; }
-body { margin: 0; }
-
-h1, h2, h3 { margin: 0; line-height: 1.12; font-stretch: 75%; font-weight: 700; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); }
+html { background: var(--fondo); }
+h1, h2, h3, .h1, .h2, .h3 { margin: 0; color: var(--testo); font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem); line-height: 1.15; letter-spacing: -.02em; }
 h1:focus { outline: none; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.2rem; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.1875rem; line-height: 1.3; }
 p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
-p { max-width: 68ch; text-wrap: pretty; }
+p { max-width: 70ch; text-wrap: pretty; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 legend, label, dt, summary { font-weight: 600; }
-legend { padding: 0; margin-bottom: .5rem; }
-
-a { color: light-dark(#0b5563, #9ad4dc); text-underline-offset: .18em; }
+legend { float: none; padding: 0; margin-bottom: .5rem; font-size: 1rem; line-height: 1.5; }
+a { color: var(--blu); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid light-dark(#0b7285, #ffd479); outline-offset: 2px; border-radius: 4px; }
+/* Doppio contorno di Bootstrap Italia, visibile su ogni sfondo; solo quando si usa la tastiera. */
+:focus-visible, .btn:focus-visible { outline: 3px solid light-dark(#000, #fff); outline-offset: 2px; box-shadow: 0 0 0 2px light-dark(#fff, #000); }
 
-button, input, select, textarea { font: inherit; color: inherit; }
-button, .button {
+.btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 2.75rem; padding: .5rem 1rem;
-  border: 1px solid var(--bordo); border-radius: .5rem; background: var(--piano); color: var(--testo);
-  font-weight: 600; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  min-height: 2.75rem; padding: .5rem 1.25rem; font-size: 1rem; line-height: 1.3; font-weight: 600; touch-action: manipulation;
 }
-button:hover:not(:disabled), .button:hover { background: var(--scelta); }
-button:disabled { opacity: .55; cursor: default; }
-button.primary { border-color: var(--azione); background: var(--azione); color: var(--su-azione); }
-button.primary:hover:not(:disabled) { background: light-dark(#1d4c56, #fff); }
-button.primary:disabled { opacity: 1; background: transparent; color: var(--tenue); border-style: dashed; border-color: var(--bordo); }
-.icon-button { min-width: 2.75rem; padding: 0; border-color: transparent; background: transparent; }
+.btn-primary {
+  --bs-btn-bg: var(--blu-pieno); --bs-btn-border-color: var(--blu-pieno); --bs-btn-hover-bg: var(--blu-scuro); --bs-btn-active-bg: var(--blu-scuro);
+  --bs-btn-disabled-bg: light-dark(#dfe5eb, #26384d); --bs-btn-disabled-color: var(--tenue); --bs-btn-disabled-border-color: transparent; --bs-btn-disabled-opacity: 1;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--blu); --bs-btn-hover-color: var(--blu); --bs-btn-active-color: var(--blu); --bs-btn-disabled-color: var(--tenue);
+  --bs-btn-hover-bg: var(--scelta); --bs-btn-active-bg: var(--scelta); --bs-btn-disabled-opacity: .6;
+}
+.btn-outline-primary, .btn-outline-primary:is(:hover, :active, :disabled) { border: 0; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-outline-primary:focus-visible { box-shadow: inset 0 0 0 1.5px currentColor, 0 0 0 2px light-dark(#fff, #000); }
+.btn-icona { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
 
-input:where([type='text'], [type='search'], [type='number'], [type='password'], [type='url'], [type='date']), select, textarea {
-  width: 100%; min-height: 2.75rem; padding: .5rem .75rem;
-  border: 1px solid var(--bordo); border-radius: .5rem; background: var(--piano);
+.form-control, .form-select {
+  min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--bordo); border-radius: 4px !important;
+  background-color: var(--piano); color: var(--testo); font-size: 1rem; font-weight: 400;
 }
-select { text-overflow: ellipsis; }
-input:user-invalid, select:user-invalid { border-color: var(--sbagliato); outline-color: var(--sbagliato); }
-input[type='checkbox'], input[type='radio'] { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
+.form-select { padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23478bcf' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E"); text-overflow: ellipsis; }
+.form-control:focus, .form-select:focus { background-color: var(--piano); color: var(--testo); border-color: var(--blu); box-shadow: 0 0 0 1px var(--blu); }
+:is(.form-control, .form-select):focus-visible { outline: 3px solid light-dark(#000, #fff); outline-offset: 2px; }
+:is(.form-control, .form-select):user-invalid { border-color: var(--sbagliato); box-shadow: 0 0 0 1px var(--sbagliato); }
+.form-select option, .form-select optgroup { background: var(--piano); color: var(--testo); }
 input[type='number'] { appearance: textfield; }
-input[type='file'] { max-width: 100%; }
-::file-selector-button { min-height: 2.75rem; margin-right: .75rem; padding: .5rem 1rem; border: 1px solid var(--bordo); border-radius: .5rem; background: var(--piano); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
-progress { display: block; width: min(100%, 24rem); height: .75rem; }
+.form-control::file-selector-button { background: var(--scelta); color: var(--blu); font-weight: 600; }
+.form-check-input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0; border: 2px solid var(--bordo); background-color: var(--piano); }
+.form-check-input:checked { border-color: var(--blu-pieno); background-color: var(--blu-pieno); }
+.form-check-input:focus { border-color: var(--bordo); box-shadow: none; }
+.form-check-input:focus-visible { outline: 3px solid light-dark(#000, #fff); }
 
-.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-a .icon, button:not(.icon-button) > .icon { width: 1.25rem; height: 1.25rem; vertical-align: -.25em; }
-
-.visually-hidden:not(:focus) {
-  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
+.icon { flex: none; fill: currentColor; }
+a > .icon, .btn > .icon { width: 1.25rem; height: 1.25rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  button, .button, .modes label, .person { transition: background-color .12s; }
+  .btn, .mode, .person { transition: background-color .15s, border-color .15s, box-shadow .15s; }
 }

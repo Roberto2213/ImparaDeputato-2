@@ -32,7 +32,7 @@ export function ProgressPage() {
   const started = Object.keys(data.cards).length > 0;
 
   return (
-    <div class="progress">
+    <div class="progress-page">
       <div class="progress-head">
         <h1>I tuoi progressi</h1>
         <fieldset class="switch">
@@ -42,19 +42,19 @@ export function ProgressPage() {
           ))}
         </fieldset>
       </div>
-      <KnowledgeBoard skill={skill} />
+      <section class="panel" aria-label="Quanti ne riconosci"><KnowledgeBoard skill={skill} /></section>
       {started ? (
         <>
-          <section>
+          <section class="panel">
             <h2>Oggi</h2>
             <p>{due.length ? `${count(due.length, 'deputato è', 'deputati sono')} da ripassare.` : 'Nessun ripasso in sospeso.'} {run > 1 && `Studi da ${run} giorni di fila.`}</p>
             {due.length > 0 && (
-              <button type="button" class="primary" onClick={() => review(due.sort((a, b) => card(a.id)!.due.localeCompare(card(b.id)!.due)).slice(0, 20).map((d) => d.id))}>
+              <button type="button" class="btn btn-primary" onClick={() => review(due.sort((a, b) => card(a.id)!.due.localeCompare(card(b.id)!.due)).slice(0, 20).map((d) => d.id))}>
                 Ripassa {due.length > 20 ? 'i primi 20' : 'ora'}
               </button>
             )}
           </section>
-          <section>
+          <section class="panel">
             <h2>Risposte negli ultimi {DAYS} giorni</h2>
             <ol class="days">
               {days.map((d) => {
@@ -69,9 +69,9 @@ export function ProgressPage() {
               })}
             </ol>
           </section>
-          <section>
+          <section class="panel">
             <h2>Per gruppo</h2>
-            <table class="by-group">
+            <table class="table by-group">
               <thead><tr><th scope="col">Gruppo</th><th scope="col">Imparati</th><th scope="col"><span class="visually-hidden">Avanzamento</span></th></tr></thead>
               <tbody>
                 {familyList.value.map((f) => {
@@ -90,17 +90,17 @@ export function ProgressPage() {
             </table>
           </section>
           {hardest.length > 0 && (
-            <section>
+            <section class="panel">
               <h2>Quelli che ti sfuggono</h2>
               <ul class="people">
                 {hardest.map((d) => (
                   <li key={d.id}><DeputyLink deputy={d} class="person"><DeputyLine deputy={d} /><span class="outcome">{card(d.id)!.missed} sbagliate su {card(d.id)!.seen}</span></DeputyLink></li>
                 ))}
               </ul>
-              <button type="button" onClick={() => review(hardest.map((d) => d.id))}>Allenati su questi</button>
+              <button class="btn btn-outline-primary" type="button" onClick={() => review(hardest.map((d) => d.id))}>Allenati su questi</button>
             </section>
           )}
-          <section>
+          <section class="panel">
             <h2>Record</h2>
             <ul class="records">
               {MODES.map((m) => <li key={m.id}>{m.name} <strong>{data.records[m.id] === undefined ? 'nessuno' : `${data.records[m.id]}%`}</strong></li>)}
@@ -133,14 +133,14 @@ function Backup({ started }: { started: boolean }) {
     setMessage('Progressi ripristinati.');
   };
   return (
-    <section>
+    <section class="panel">
       <h2>Copia dei progressi</h2>
       <p>I progressi stanno solo su questo dispositivo. Salvane una copia per portarli su un altro.</p>
       <div class="actions">
-        <button type="button" onClick={download} disabled={!started}>Salva una copia</button>
-        <button type="button" onClick={() => input.current?.click()}>Ripristina da una copia</button>
+        <button class="btn btn-outline-primary" type="button" onClick={download} disabled={!started}>Salva una copia</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => input.current?.click()}>Ripristina da una copia</button>
         <button
-          type="button" disabled={!started}
+          type="button" class="btn btn-outline-primary" disabled={!started}
           onClick={() => { if (confirm('Cancellare tutti i progressi e i record da questo dispositivo?')) progress.value = emptyProgress(); }}
         >
           Azzera

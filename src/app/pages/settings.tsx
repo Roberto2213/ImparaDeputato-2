@@ -17,7 +17,7 @@ export function Settings() {
   return (
     <div class="settings">
       <h1>Impostazioni</h1>
-      <section>
+      <section class="panel">
         <h2>Aspetto e gioco</h2>
         <fieldset class="switch">
           <legend>Tema</legend>
@@ -25,20 +25,20 @@ export function Settings() {
             <label key={value}><input type="radio" name="tema" value={value} checked={theme === value} onChange={() => update({ theme: value })} />{label}</label>
           ))}
         </fieldset>
-        <label class="check"><input type="checkbox" name="suoni" checked={sounds} onChange={(e) => update({ sounds: e.currentTarget.checked })} />Suoni durante l'allenamento</label>
-        <label class="check"><input type="checkbox" name="avanti" checked={autoNext} onChange={(e) => update({ autoNext: e.currentTarget.checked })} />Dopo una risposta giusta passa da solo alla domanda successiva</label>
+        <label class="check"><input class="form-check-input" type="checkbox" name="suoni" checked={sounds} onChange={(e) => update({ sounds: e.currentTarget.checked })} />Suoni durante l'allenamento</label>
+        <label class="check"><input class="form-check-input" type="checkbox" name="avanti" checked={autoNext} onChange={(e) => update({ autoNext: e.currentTarget.checked })} />Dopo una risposta giusta passa da solo alla domanda successiva</label>
       </section>
-      <section>
+      <section class="panel">
         <h2>Senza connessione</h2>
         <p>Il sito funziona anche senza rete dopo la prima visita. Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
         {download.state === 'corso' ? (
           <>
             <label for="foto-avanzamento">{download.done} foto su {download.total}</label>
             <progress id="foto-avanzamento" value={download.done} max={download.total} />
-            <button type="button" onClick={stopPhotos}>Ferma</button>
+            <button class="btn btn-outline-primary" type="button" onClick={stopPhotos}>Ferma</button>
           </>
         ) : (
-          <button type="button" onClick={() => void downloadPhotos(activeDeputies.value)} disabled={savedPhotos.value >= total}>
+          <button class="btn btn-outline-primary" type="button" onClick={() => void downloadPhotos(activeDeputies.value)} disabled={savedPhotos.value >= total}>
             {savedPhotos.value >= total ? 'Tutte le foto sono salvate' : 'Scarica tutte le foto'}
           </button>
         )}
@@ -47,15 +47,15 @@ export function Settings() {
           {download.state === 'errore' && 'Non riesco a salvare le foto: lo spazio potrebbe essere esaurito. Ricarica la pagina e riprova.'}
         </p>
       </section>
-      <section>
+      <section class="panel">
         <h2>App</h2>
         <div class="actions">
-          {installPrompt.value && <button type="button" onClick={() => void installApp()}>Installa l'app</button>}
-          <button type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti dell'app</button>
+          {installPrompt.value && <button class="btn btn-outline-primary" type="button" onClick={() => void installApp()}>Installa l'app</button>}
+          <button class="btn btn-outline-primary" type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti dell'app</button>
         </div>
         <p role="status">{updateMessage}</p>
       </section>
-      <section>
+      <section class="panel">
         <h2>Amministrazione</h2>
         <p><a href={href('/amministrazione')}><Icon name="lucchetto" /> Aggiorna e correggi i dati</a></p>
       </section>

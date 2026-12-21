@@ -66,11 +66,11 @@ export function Upload() {
   };
   const blocked = !!preview && isBlocked(preview.release.checks);
   return (
-    <section>
+    <section class="panel">
       <h2>Caricare i dati a mano</h2>
       <p>Serve solo se la Camera non risponde alle richieste automatiche. Scarica i file con il tuo browser, poi caricali qui: vedrai che cosa cambia prima di pubblicare.</p>
-      <details class="upload">
-        <summary>Mostra la procedura</summary>
+      <details class="accordion upload">
+        <summary class="accordion-button">Mostra la procedura</summary>
         <div>
           <ol class="steps">
             <li>Apri <a href="https://dati.camera.it/sparql" target="_blank" rel="noopener">dati.camera.it/sparql</a>, incolla la prima interrogazione, scegli JSON o CSV e salva il risultato. <Copy text={REGISTRY_QUERY} label="Copia l'interrogazione dell'anagrafica" /></li>
@@ -88,7 +88,7 @@ export function Upload() {
             <FileField name="anagrafica" label="Anagrafica (JSON o CSV)" accept=".json,.csv,.txt" required />
             <FileField name="commissioni" label="Commissioni (JSON o CSV)" accept=".json,.csv,.txt" />
             <FileField name="pagina" label="Pagina dei deputati (HTML)" accept=".html,.htm" />
-            <button type="submit" class="primary" disabled={busy}>Controlla i file</button>
+            <button type="submit" class="btn btn-primary" disabled={busy}>Controlla i file</button>
           </form>
           {preview && (
             <div class="preview">
@@ -96,7 +96,7 @@ export function Upload() {
               {preview.release.latest && <Changes changes={preview.release.latest.changes} open />}
               <CheckList checks={preview.release.checks} />
               <button
-                type="button" class="primary" disabled={busy || !preview.release.changed}
+                type="button" class="btn btn-primary" disabled={busy || !preview.release.changed}
                 onClick={() => {
                   if (blocked && !confirm('I controlli hanno trovato un problema. Pubblicare lo stesso?')) return;
                   void attempt(async () => {
@@ -111,7 +111,7 @@ export function Upload() {
               </button>
             </div>
           )}
-          <p role="status" {...(message.text && { class: 'notice' })} data-level={message.failed ? 'blocco' : undefined}>{busy ? 'Un momento…' : message.text}</p>
+          <p role="status" {...(message.text && { class: `alert alert-${message.failed ? 'danger' : 'success'}` })}>{busy ? 'Un momento…' : message.text}</p>
         </div>
       </details>
     </section>
@@ -119,13 +119,13 @@ export function Upload() {
 }
 
 const FileField = ({ name, label, accept, required = false }: { name: string; label: string; accept: string; required?: boolean }) => (
-  <div class="field"><label for={`file-${name}`}>{label}</label><input id={`file-${name}`} name={name} type="file" accept={accept} required={required} /></div>
+  <div class="field"><label for={`file-${name}`}>{label}</label><input class="form-control" id={`file-${name}`} name={name} type="file" accept={accept} required={required} /></div>
 );
 
 function Copy({ text, label }: { text: string; label: string }) {
   const [done, setDone] = useState(false);
   return (
-    <button type="button" onClick={() => void navigator.clipboard.writeText(text).then(() => setDone(true), () => prompt('Copia questo testo:', text))}>
+    <button class="btn btn-outline-primary" type="button" onClick={() => void navigator.clipboard.writeText(text).then(() => setDone(true), () => prompt('Copia questo testo:', text))}>
       {done ? 'Copiata' : label}
     </button>
   );

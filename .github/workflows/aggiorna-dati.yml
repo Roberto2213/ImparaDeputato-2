@@ -2,8 +2,8 @@ name: Aggiorna i dati
 
 on:
   schedule:
-    # Ogni giorno alle 5:17 UTC (6:17 o 7:17 in Italia).
-    - cron: '17 5 * * *'
+    # Il 1° e il 15 di ogni mese alle 5:17 UTC (6:17 o 7:17 in Italia).
+    - cron: '17 5 1,15 * *'
   workflow_dispatch:
     inputs:
       forza:

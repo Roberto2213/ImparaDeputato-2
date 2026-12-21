@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { MODES, modeInfo } from '../../quiz/modes.ts';
+import type { Mode } from '../../quiz/modes.ts';
 import { isDue, knowledge } from '../../quiz/progress.ts';
 import { eligible, MAX_ROUNDS, setupProblem } from '../../quiz/session.ts';
 import { activeDeputies, dataset, deputiesBySeat, familyList, formatDate, organsById, seatMap } from '../state/data.ts';
@@ -9,6 +10,12 @@ import type { QuizSetup } from '../state/store.ts';
 import { pool, startTraining } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
 import { count, GroupSelect, OrganSelect } from '../ui/bits.tsx';
+import { Icon } from '../ui/icon.tsx';
+import type { IconName } from '../ui/icon.tsx';
+
+const MODE_ICONS: Record<Mode, IconName> = {
+  classica: 'deputati', volto: 'volto', manuale: 'modifica', 'chi-siede': 'posto', seggio: 'numero', mappa: 'mappa',
+};
 
 const update = (changes: Partial<QuizSetup>) => (quizSetup.value = { ...quizSetup.value, ...changes });
 
@@ -24,16 +31,20 @@ export function Home() {
 
   return (
     <div class="home">
-      <section class="home-board" aria-label="Quanti ne riconosci">
+      <header class="home-intro">
+        <h1>Impara chi siede in Aula</h1>
+        <p class="lead">Volti, gruppi e posti dei deputati della XIX legislatura.</p>
+      </header>
+      <section class="home-board panel" aria-label="Quanti ne riconosci">
         <KnowledgeBoard skill={mode.skill} />
       </section>
       <form class="setup" onSubmit={(e) => { e.preventDefault(); if (!problem) startTraining(); }}>
-        <h1>Impara chi siede in Aula</h1>
         <fieldset class="modes">
           <legend>Come vuoi allenarti</legend>
           {MODES.map((m) => (
-            <label key={m.id}>
+            <label key={m.id} class="mode">
               <input type="radio" name="modalita" value={m.id} checked={m.id === setup.mode} onChange={() => update({ mode: m.id })} />
+              <Icon name={MODE_ICONS[m.id]} />
               <span class="mode-name">{m.name}</span>
               <span class="mode-level">{m.level}</span>
             </label>
@@ -44,7 +55,7 @@ export function Home() {
         </p>
         <Who />
         <div class="start">
-          <button type="submit" class="primary" disabled={!!problem}>
+          <button type="submit" class="btn btn-primary" disabled={!!problem}>
             {problem ? 'Inizia' : `Inizia con ${count(rounds, 'domanda', 'domande')}`}
           </button>
           <p role="status">
@@ -56,10 +67,10 @@ export function Home() {
   );
 }
 
-/** Chi allenare. Su schermi piccoli resta chiuso, con le scelte attuali nel titolo. */
+/** Chi allenare. Se non ci sta nello schermo resta chiuso, con le scelte attuali nel titolo. */
 function Who() {
   const setup = quizSetup.value;
-  const [open] = useState(() => matchMedia('(min-width: 60rem)').matches);
+  const [open] = useState(() => matchMedia('(min-width: 62rem) and (min-height: 58rem)').matches);
   const summary = setup.source === 'selezione'
     ? count(selection.value.length, 'deputato scelto', 'deputati scelti')
     : [
@@ -68,25 +79,25 @@ function Who() {
       count(setup.rounds, 'domanda', 'domande'),
     ].filter(Boolean).join(', ');
   return (
-    <details class="who" open={open}>
-      <summary><strong>Chi allenare</strong> <span>{summary}</span></summary>
+    <details class="accordion who" open={open}>
+      <summary class="accordion-button"><strong>Chi allenare</strong> <span>{summary}</span></summary>
       <div class="who-fields">
         <div class="field">
           <label for="fonte">Deputati</label>
-          <select id="fonte" name="fonte" value={setup.source} onChange={(e) => update({ source: e.currentTarget.value as QuizSetup['source'] })}>
+          <select class="form-select" id="fonte" name="fonte" value={setup.source} onChange={(e) => update({ source: e.currentTarget.value as QuizSetup['source'] })}>
             <option value="tutti">Tutti, con i filtri</option>
             <option value="selezione">Selezione personale</option>
           </select>
         </div>
         {setup.source === 'selezione' ? (
-          <p class="who-selection"><a class="button" href={href('/selezione')}>Scegli i deputati</a> {summary}</p>
+          <p class="who-selection"><a class="btn btn-outline-primary" href={href('/selezione')}>Scegli i deputati</a> {summary}</p>
         ) : (
           <>
             <GroupSelect id="gruppo" value={setup.group} onChange={(group) => update({ group })} />
             <OrganSelect id="commissione" value={setup.organ} onChange={(organ) => update({ organ })} />
             <div class="field">
               <label for="domande">Domande (da 1 a {MAX_ROUNDS})</label>
-              <input
+              <input class="form-control"
                 id="domande" name="domande" type="number" inputMode="numeric" min={1} max={MAX_ROUNDS} required value={setup.rounds}
                 onChange={(e) => {
                   const value = Math.round(e.currentTarget.valueAsNumber);
@@ -98,7 +109,7 @@ function Who() {
             </div>
             <div class="field">
               <label for="ordine">Ordine</label>
-              <select id="ordine" name="ordine" value={setup.order} onChange={(e) => update({ order: e.currentTarget.value as QuizSetup['order'] })}>
+              <select class="form-select" id="ordine" name="ordine" value={setup.order} onChange={(e) => update({ order: e.currentTarget.value as QuizSetup['order'] })}>
                 <option value="mirato">Prima chi va ripassato</option>
                 <option value="casuale">A caso</option>
               </select>

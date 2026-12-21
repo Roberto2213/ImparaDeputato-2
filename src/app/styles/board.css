@@ -1,28 +1,27 @@
-/* Il tabellone è sempre scuro, come quello dell'Aula: i colori dei gruppi si leggono come luci. */
-.board { position: relative; color-scheme: dark; border-radius: .75rem; background: #0c262c; color: #e8efee; }
+/* La mappa dell'Aula: seggi vuoti grigi, occupati con il colore del gruppo. */
+.board { position: relative; border-radius: 4px; background: var(--piano); color: var(--testo); }
 .board svg:not(.icon) { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
 .board circle { fill: var(--c); stroke: var(--c); stroke-width: 4; }
 .board [data-hollow] { fill: transparent; }
-.board [data-dim] { stroke: color-mix(in srgb, var(--c) 65%, #0c262c); }
-.board [data-dim]:not([data-hollow]) { fill: color-mix(in srgb, var(--c) 65%, #0c262c); }
-.board [data-off] { fill: #17343b; stroke: none; }
+.board [data-dim] { stroke: color-mix(in srgb, var(--c) 80%, var(--piano)); }
+.board [data-dim]:not([data-hollow]) { fill: color-mix(in srgb, var(--c) 80%, var(--piano)); }
+.board [data-off] { fill: light-dark(#e6ebf1, #283c53); stroke: none; }
 /* Nelle mappe piccole un contorno sottile sparirebbe. */
 .card .board circle:not([data-off]) { stroke-width: 9; }
-.board [data-mark] { stroke: #fff; stroke-width: 7; }
+.board [data-mark] { stroke: var(--testo); stroke-width: 7; }
 .board [data-mark='sbagliato'] { stroke-dasharray: 14 8; }
 .board[data-interactive] svg { cursor: pointer; }
-.board [data-hover] { stroke: #fff; stroke-width: 6; }
+.board [data-hover] { stroke: var(--testo); stroke-width: 6; }
 .board circle:focus { outline: none; }
-.board circle:focus-visible { stroke: #ffd479; stroke-width: 9; }
-.board text { fill: #fff; stroke: #0c262c; stroke-width: 5; paint-order: stroke; font-size: 17px; font-weight: 700; font-stretch: 75%; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.board circle:focus-visible { stroke: light-dark(#000, #fff); stroke-width: 9; }
+.board text { fill: var(--testo); stroke: var(--piano); stroke-width: 5; paint-order: stroke; font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 
 .board-tip {
-  position: absolute; z-index: 1; translate: -50% calc(-100% - .875rem); padding: .375rem .625rem; border-radius: .375rem;
-  background: #fff; color: #14252a; font-size: .9375rem; font-weight: 600; white-space: nowrap; pointer-events: none;
+  position: absolute; z-index: 1; translate: -50% calc(-100% - .875rem); padding: .375rem .625rem; border-radius: 4px;
+  background: light-dark(#17324d, #fff); color: light-dark(#fff, #17324d); font-size: .9375rem; font-weight: 600; white-space: nowrap; pointer-events: none;
 }
 .board-zoom { position: absolute; right: .5rem; bottom: .5rem; display: flex; gap: .25rem; }
-.board-zoom button { min-width: 2.75rem; padding: 0; background: #17383f; border-color: #3d6670; }
-.board-zoom button:disabled { opacity: .45; }
+.board-zoom .btn { width: 2.75rem; padding: 0; background: var(--piano); }
 
 @media (width < 60rem) {
   /* Su telefono i pulsanti coprirebbero i seggi: stanno sotto la mappa. */
