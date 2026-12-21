@@ -79,7 +79,11 @@ let abort: AbortController | null = null;
 
 export const stopPhotos = (): void => abort?.abort();
 
-/** Sei foto alla volta; riprende da dove si era fermato, perché salta quelle già salvate. */
+/**
+ * Sei foto alla volta; riprende da dove si era fermato, perché salta quelle già salvate.
+ * Il server della Camera non dice al codice se una risposta è una foto o un errore: per saperlo la si fa
+ * disegnare al browser, e intanto il service worker la salva.
+ */
 export async function downloadPhotos(deputies: DeputyView[]): Promise<void> {
   abort = new AbortController();
   const { signal: cancelled } = abort;
@@ -87,18 +91,17 @@ export async function downloadPhotos(deputies: DeputyView[]): Promise<void> {
   const show = (state: Download['state']) => (photoDownload.value = { ...progress, state });
   show('corso');
   try {
+    if (!navigator.serviceWorker.controller) throw new Error('service worker non attivo');
     void navigator.storage?.persist?.();
     const cache = await caches.open(PHOTO_CACHE);
     const queue = [...deputies];
     const worker = async () => {
       for (let d = queue.shift(); d && !cancelled.aborted; d = queue.shift()) {
         if (!(await cache.match(d.photoUrl))) {
-          try {
-            await cache.put(d.photoUrl, await fetchPhoto(d.photoUrl, cancelled));
-          } catch (error) {
-            if (error instanceof DOMException && error.name === 'QuotaExceededError') throw error;
+          if (!(await isPhoto(d.photoUrl))) {
+            await forgetPhoto(d.photoUrl);
             progress.failed++;
-          }
+          } else if (!(await cache.match(d.photoUrl))) throw new Error('spazio esaurito');
         }
         progress.done++;
         show('corso');
@@ -107,15 +110,22 @@ export async function downloadPhotos(deputies: DeputyView[]): Promise<void> {
     await Promise.all(Array.from({ length: 6 }, worker));
     show(cancelled.aborted ? 'fermo' : 'fine');
   } catch {
+    abort.abort();
     show('errore');
   }
   await countPhotos();
 }
 
-/** Se il server lo consente la risposta è leggibile e occupa poco; altrimenti si salva così com'è. */
-async function fetchPhoto(url: string, signal: AbortSignal): Promise<Response> {
-  const options = { signal, referrerPolicy: 'no-referrer' as const };
-  const response = await fetch(url, options).catch(() => fetch(url, { ...options, mode: 'no-cors' }));
-  if (!response.ok && response.type !== 'opaque') throw new Error(String(response.status));
-  return response;
+function isPhoto(url: string): Promise<boolean> {
+  const image = new Image();
+  image.referrerPolicy = 'no-referrer';
+  image.src = url;
+  return image.decode().then(() => true, () => false);
+}
+
+/** Una risposta sbagliata non deve restare salvata al posto della foto. */
+export async function forgetPhoto(url: string): Promise<void> {
+  try {
+    if (await caches.has(PHOTO_CACHE)) await (await caches.open(PHOTO_CACHE)).delete(url);
+  } catch { /* cache non disponibile */ }
 }

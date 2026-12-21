@@ -24,7 +24,7 @@ const contentPolicy = (): Plugin => ({
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${hash(m[1]!, 'base64')}'`);
       const policy = [
         "default-src 'self'", `script-src 'self' ${inline.join(' ')}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:",
-        "connect-src 'self' https://api.github.com https://documenti.camera.it", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+        "connect-src 'self' https://api.github.com", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
       ].join('; ');
       return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
     },

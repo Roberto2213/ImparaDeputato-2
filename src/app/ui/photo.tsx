@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { DeputyView } from '../state/data.ts';
+import { forgetPhoto } from '../state/offline.ts';
 
 interface Props {
   deputy: DeputyView;
@@ -23,7 +24,7 @@ export function Photo({ deputy, alt = '', lazy = false, priority = false }: Prop
         <img
           key={deputy.photoUrl} src={deputy.photoUrl} alt={alt} width="96" height="128" decoding="async" referrerpolicy="no-referrer"
           {...(lazy && { loading: 'lazy' as const })} {...(priority && { fetchpriority: 'high' as const })}
-          onError={() => setFailed(deputy.photoUrl)}
+          onError={() => { setFailed(deputy.photoUrl); void forgetPhoto(deputy.photoUrl); }}
         />
       )}
     </span>

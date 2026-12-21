@@ -18,7 +18,7 @@ export const test = base.extend<{ errors: string[] }>({
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('net::ERR') && !m.text().includes('status of 4')) errors.push(m.text()); });
     await page.context().route('https://documenti.camera.it/**', (route) => route.fulfill({
-      contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' },
+      contentType: 'image/svg+xml', // senza CORS, come il server vero
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="3" height="4"><rect width="3" height="4" fill="#789"/></svg>',
     }));
     await use(errors);

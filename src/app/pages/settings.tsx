@@ -30,7 +30,7 @@ export function Settings() {
       </section>
       <section>
         <h2>Senza connessione</h2>
-        <p>Il sito funziona anche senza rete dopo la prima visita. Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme.</p>
+        <p>Il sito funziona anche senza rete dopo la prima visita. Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
         {download.state === 'corso' ? (
           <>
             <label for="foto-avanzamento">{download.done} foto su {download.total}</label>
@@ -44,7 +44,7 @@ export function Settings() {
         )}
         <p role="status">
           {download.state === 'fine' && (download.failed ? `${download.failed} foto non si sono scaricate: riprova più tardi.` : 'Foto pronte anche senza rete.')}
-          {download.state === 'errore' && 'Il browser non permette di salvare le foto su questo dispositivo.'}
+          {download.state === 'errore' && 'Non riesco a salvare le foto: lo spazio potrebbe essere esaurito. Ricarica la pagina e riprova.'}
         </p>
       </section>
       <section>

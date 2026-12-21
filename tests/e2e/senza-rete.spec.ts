@@ -1,6 +1,12 @@
-import { active, expect, test } from './helpers.ts';
+import type { BrowserContext } from '@playwright/test';
+import { active, data, expect, test } from './helpers.ts';
+
+/** Pochi deputati: scaricare 399 foto finte misurerebbe solo la lentezza del simulatore. */
+const smallArchive = (context: BrowserContext) =>
+  context.route('**/dati/deputati.json', (route) => route.fulfill({ json: { ...data, deputies: active.slice(0, 24) } }));
 
 test('dopo la prima visita funziona senza rete, foto comprese', async ({ page, context }) => {
+  await smallArchive(context);
   await page.goto('./deputati');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -30,4 +36,18 @@ test('i dati nuovi arrivano senza reinstallare nulla', async ({ page, context })
   });
   await page.goto('./deputati?cerca=zzprova');
   await expect(page.locator('.people li')).toHaveCount(1);
+});
+
+test('una risposta sbagliata del server non resta salvata al posto della foto', async ({ page, context }) => {
+  const d = active[5]!;
+  await smallArchive(context);
+  await page.goto('./impostazioni');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.route(`https://documenti.camera.it/**/d${d.id}.jpg`, (route) => route.fulfill({ status: 403, body: 'no' }), { times: 1 });
+  await page.getByRole('button', { name: 'Scarica tutte le foto' }).click();
+  await expect(page.getByText('1 foto non si sono scaricate')).toBeVisible({ timeout: 20_000 });
+  await page.goto(`./deputati?scheda=${d.id}`);
+  const photo = page.getByRole('dialog').locator('img').first();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
