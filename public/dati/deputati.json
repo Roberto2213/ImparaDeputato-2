@@ -1,7 +1,7 @@
 {
 "schema": 1,
 "legislature": 19,
-"updatedAt": "2026-12-21T21:32:31.641Z",
+"updatedAt": "2026-12-22T20:02:28.552Z",
 "groups": [
 {"id":"4136","code":"PD-IDP","name":"Partito Democratico - Italia Democratica e Progressista","color":"#E74C3C","mixed":false},
 {"id":"4154","code":"AVS","name":"Alleanza Verdi e Sinistra","color":"#F39C12","mixed":false},
@@ -434,7 +434,7 @@
 {"id":"308927","surname":"Russo","name":"Gaetana","gender":"f","group":"4133","constituency":"Emilia-Romagna - P01","active":true,"organs":[{"o":"3509"},{"o":"4301"},{"o":"3921"}],"seat":512},
 {"id":"308899","surname":"Russo","name":"Paolo Emilio","gender":"m","group":"4134","constituency":"Sicilia 2 - P02","active":true,"organs":[{"o":"3501","r":"Capogruppo"},{"o":"4201","r":"Segretario"},{"o":"3781"}],"seat":259},
 {"id":"307659","surname":"Saccani Jotti","name":"Gloria","gender":"f","group":"4134","constituency":"Emilia-Romagna - U10","active":true,"organs":[{"o":"3504","r":"Capogruppo"},{"o":"3961","r":"Vicepresidente"}],"seat":298},
-{"id":"308882","surname":"Sala","name":"Fabrizio","gender":"m","group":"4111","constituency":"Lombardia 1 - P02","active":true,"organs":[{"o":"3506"},{"o":"4001","r":"Capogruppo"}],"seat":216},
+{"id":"308882","surname":"Sala","name":"Fabrizio","gender":"m","group":"4133","constituency":"Lombardia 1 - P02","active":true,"organs":[{"o":"3506"},{"o":"4001","r":"Capogruppo"}],"seat":216,"edited":["group"]},
 {"id":"307892","surname":"Santillo","name":"Agostino","gender":"m","group":"4131","constituency":"Campania 2 - P01","groupRole":"Tesoriere","active":true,"organs":[{"o":"3508","r":"Vicepresidente"},{"o":"4221","r":"Segretario"},{"o":"4321","r":"Capogruppo"}],"seat":137},
 {"id":"308856","surname":"Sarracino","name":"Marco","gender":"m","group":"4136","constituency":"Campania 1 - P02","active":true,"organs":[{"o":"3511","r":"Vicepresidente"}],"seat":59},
 {"id":"307360","surname":"Sasso","name":"Rossano","gender":"m","group":"4271","constituency":"Puglia - U06","active":true,"organs":[{"o":"3507","r":"Capogruppo"},{"o":"3961"}],"seat":349},
