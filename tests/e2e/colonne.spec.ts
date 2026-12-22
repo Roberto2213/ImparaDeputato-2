@@ -14,3 +14,22 @@ test('pagina iniziale sul computer: due colonne leggibili a ogni larghezza', asy
     expect(right!.right, `margine a ${width}`).toBeLessThanOrEqual(width);
   }
 });
+
+test('pagina iniziale sul computer: emiciclo e filtri si vedono insieme, senza scorrere', async ({ page }) => {
+  for (const [width, height] of [[1905, 1007], [1536, 730], [1366, 650], [1182, 880]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./');
+    await expect(page.locator('.home-board svg').first()).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.who')).toBeInViewport({ ratio: 1 });
+    const [board, who] = await Promise.all(['.home-board', '.who'].map((s) => page.locator(s).evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect)));
+    expect(who!.top, `filtri sotto l'emiciclo a ${width}`).toBeGreaterThanOrEqual(board!.bottom);
+  }
+  // I filtri agiscono anche fuori dal riquadro del pulsante, e stringendo la finestra restano com'erano.
+  await page.getByLabel('Domande (1-100)').fill('7');
+  await page.getByLabel('Domande (1-100)').press('Enter');
+  await expect(page).toHaveURL(/allenamento/);
+  await page.goto('./');
+  await page.setViewportSize({ width: 700, height: 900 });
+  await expect(page.getByLabel('Domande (1-100)')).toHaveValue('7');
+  await expect(page.locator('.setup .who')).toHaveCount(1);
+});

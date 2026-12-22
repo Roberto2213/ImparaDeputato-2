@@ -1,4 +1,4 @@
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { MODES, modeInfo } from '../../quiz/modes.ts';
 import type { Mode, Skill } from '../../quiz/modes.ts';
 import { isDue, knowledge } from '../../quiz/progress.ts';
@@ -24,7 +24,22 @@ const MODE_ICONS: Record<Mode, IconName> = {
 
 const update = (changes: Partial<QuizSetup>) => (quizSetup.value = { ...quizSetup.value, ...changes });
 
+/** Con due colonne i filtri stanno a destra, sotto l'emiciclo: così si vede tutto senza scorrere. La stessa soglia è in pages.css. */
+const twoColumns = matchMedia('(width >= 62rem)');
+
+function useTwoColumns(): boolean {
+  const [wide, setWide] = useState(twoColumns.matches);
+  useEffect(() => {
+    const change = () => setWide(twoColumns.matches);
+    change();
+    twoColumns.addEventListener('change', change);
+    return () => twoColumns.removeEventListener('change', change);
+  }, []);
+  return wide;
+}
+
 export function Home() {
+  const wide = useTwoColumns();
   const setup = quizSetup.value;
   const mode = modeInfo(setup.mode);
   const available = eligible(pool.value, setup.mode);
@@ -44,10 +59,7 @@ export function Home() {
         <Daily />
         <InstallInvite />
       </div>
-      <section class="home-board panel" aria-label="Quanti ne riconosci">
-        <KnowledgeBoard skill={mode.skill} />
-      </section>
-      <form class="setup" onSubmit={(e) => { e.preventDefault(); if (!problem) startTraining(); }}>
+      <form class="setup" id="scelte" onSubmit={(e) => { e.preventDefault(); if (!problem) startTraining(); }}>
         <fieldset class="modes">
           <legend>Oppure scegli tu come</legend>
           {MODES.map((m) => (
@@ -62,7 +74,7 @@ export function Home() {
         <p class="mode-description" aria-live="polite">
           <strong>{mode.name}</strong> ({mode.level.toLowerCase()}): {mode.description}{record !== undefined && ` Il tuo record: ${record}% di risposte esatte.`}
         </p>
-        <Who />
+        {!wide && <Who />}
         <div class="start">
           <button type="submit" class="btn btn-primary" disabled={!!problem}>
             {problem ? 'Inizia' : `Inizia con ${count(rounds, 'domanda', 'domande')}`}
@@ -72,6 +84,12 @@ export function Home() {
           </p>
         </div>
       </form>
+      <div class="home-side">
+        <section class="home-board panel" aria-label="Quanti ne riconosci">
+          <KnowledgeBoard skill={mode.skill} />
+        </section>
+        {wide && <Who />}
+      </div>
     </div>
   );
 }
@@ -163,7 +181,7 @@ function Who() {
             <div class="field">
               <label for="domande">Domande (1-{MAX_ROUNDS})</label>
               <input class="form-control"
-                id="domande" name="domande" type="number" inputMode="numeric" min={1} max={MAX_ROUNDS} required value={setup.rounds}
+                id="domande" name="domande" form="scelte" type="number" inputMode="numeric" min={1} max={MAX_ROUNDS} required value={setup.rounds}
                 onChange={(e) => {
                   const value = Math.round(e.currentTarget.valueAsNumber);
                   const rounds = Number.isFinite(value) ? Math.max(1, Math.min(MAX_ROUNDS, value)) : setup.rounds;

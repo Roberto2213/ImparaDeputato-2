@@ -45,7 +45,6 @@
   .home-board .knowledge { grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); align-items: center; gap: 1rem; }
   .home-board figcaption > :last-child { font-size: .9375rem; line-height: 1.35; }
   .home-board .board circle:not([data-off]) { stroke-width: 10; }
-  .home-board { order: 1; }
   .home-intro h1 { font-size: 1.375rem; }
   .modes legend { margin: 0 0 .25rem; }
   .home .lead { display: none; }
@@ -71,8 +70,24 @@
 @media (width >= 62rem) {
   .home { grid-template-columns: minmax(26rem, 33rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
   .home { grid-template-rows: auto auto auto 1fr; }
-  .home-board { grid-area: 1 / 2 / span 4; position: sticky; top: 2rem; }
+  /* Emiciclo sopra, filtri sotto. La mappa prende l'altezza che resta nella finestra: 38rem sono testata, didascalia e filtri. */
+  .home-side { grid-area: 1 / 2 / span 4; position: sticky; top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .home-board { padding-block: 1.25rem; }
+  .home-board .board svg:not(.icon) { max-height: max(11rem, 100dvh - 38rem); }
+  .home-side .who { border-top: 0; padding-top: 0; }
+  .home-side .who-fields { padding-bottom: 0; }
   .knowledge figcaption { grid-template-columns: auto 1fr; gap: 2rem; align-items: baseline; }
+}
+/* Colonna più stretta: i filtri vanno su più righe. */
+@media (62rem <= width < 75rem) {
+  .home-board .board svg:not(.icon) { max-height: max(11rem, 100dvh - 43rem); }
+}
+/* Finestre basse: la didascalia va accanto alla mappa. */
+@media (width >= 75rem) and (height < 52rem) {
+  .home-board { padding-block: .75rem; }
+  .home-board .knowledge { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 1.5rem; }
+  .home-board figcaption { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .home-board .board svg:not(.icon) { max-height: max(10rem, 100dvh - 32rem); }
 }
 
 /* Fascia colorata larga quanto lo schermo: il bordo-immagine dipinge fuori senza creare scorrimento laterale. */
