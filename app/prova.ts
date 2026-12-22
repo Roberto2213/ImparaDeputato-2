@@ -161,6 +161,44 @@ try {
   await wait(5000);
   expect(downloads(), 'la versione difettosa non si riscarica').toBe(before);
 
+  step('Scorciatoie sull\'icona');
+  const shortcut = (name: string) => shell(`am start -W -a android.intent.action.VIEW -d imparadeputato://apri/${name} -n ${PKG}/.MainActivity`);
+  expect(await shell(`dumpsys shortcut`)).toContain('allenati');
+  await shell(`am force-stop ${PKG}`);
+  await wait(1000);
+  await shortcut('allenati');
+  page = await (await device.webView({ pkg: PKG })).page();
+  await expect(page.locator('.options button')).toHaveCount(4, { timeout: 30_000 });
+  await page.locator('.options button').first().click();
+  await page.locator('button', { hasText: 'Esci' }).click();
+  await shortcut('cerca');
+  await expect(page.locator('#cerca')).toBeFocused({ timeout: 10_000 });
+
+  step('Promemoria di ripasso');
+  await shell(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
+  await page.locator('a[aria-label="Impostazioni"]').click();
+  await expect(page.locator('input[name="vibrazione"]')).toBeVisible();
+  // Una risposta sbagliata garantisce qualcuno da ripassare; l'ora è fra poco.
+  await page.evaluate(() => {
+    const day = new Date().toLocaleDateString('sv');
+    const stored = JSON.parse(localStorage.getItem('progressi')!);
+    Object.values(stored.cards as Record<string, { volto?: { due: string } }>).forEach((c) => c.volto && (c.volto.due = day));
+    localStorage.setItem('progressi', JSON.stringify(stored));
+  });
+  const soon = await page.evaluate(() => new Date(Date.now() + 90_000).toTimeString().slice(0, 5));
+  await page.reload();
+  await page.locator('input[name="promemoria"]').check();
+  await page.locator('#ora').fill(soon);
+  await expect.poll(() => shell(`dumpsys alarm`), { timeout: 15_000 }).toContain(`${PKG}`);
+  await picture('promemoria');
+  await shell('input keyevent 3');
+  await expect.poll(() => shell('dumpsys notification --noredact'), { timeout: 240_000, intervals: [5000] }).toContain('È ora di ripassare');
+  await shell('cmd statusbar expand-notifications');
+  await wait(2000);
+  await picture('notifica');
+  await shell('cmd statusbar collapse');
+  page = await open();
+
   step('Senza rete');
   await shell('cmd connectivity airplane-mode enable');
   execFileSync('adb', ['reverse', '--remove-all']);

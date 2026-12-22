@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { activeDeputies } from '../state/data.ts';
-import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
+import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, nativeFeatures, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
 import { href } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import type { Settings as Preferences, Theme } from '../state/store.ts';
@@ -27,7 +27,11 @@ export function Settings() {
         </fieldset>
         <label class="check"><input class="form-check-input" type="checkbox" name="suoni" checked={sounds} onChange={(e) => update({ sounds: e.currentTarget.checked })} />Suoni durante l'allenamento</label>
         <label class="check"><input class="form-check-input" type="checkbox" name="avanti" checked={autoNext} onChange={(e) => update({ autoNext: e.currentTarget.checked })} />Dopo una risposta giusta passa da solo alla domanda successiva</label>
+        {nativeFeatures.value.vibration && (
+          <label class="check"><input class="form-check-input" type="checkbox" name="vibrazione" checked={settings.value.vibration} onChange={(e) => update({ vibration: e.currentTarget.checked })} />Vibrazione quando rispondi</label>
+        )}
       </section>
+      {__APP__ && nativeFeatures.value.reminder && <Reminders />}
       <section class="panel">
         <h2>Senza connessione</h2>
         <p>{__APP__ ? "L'app funziona anche senza rete." : 'Il sito funziona anche senza rete dopo la prima visita.'} Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
@@ -61,5 +65,31 @@ export function Settings() {
         <p><a href={href('/amministrazione')}><Icon name="lucchetto" /> Aggiorna e correggi i dati</a></p>
       </section>
     </div>
+  );
+}
+
+/** Solo nell'app Android. */
+function Reminders() {
+  const { reminder, reminderTime } = settings.value;
+  const [denied, setDenied] = useState(false);
+  const toggle = async (input: HTMLInputElement) => {
+    const on = input.checked && (await (await import('../state/device.ts')).askReminderPermission());
+    setDenied(input.checked && !on);
+    input.checked = on;
+    update({ reminder: on });
+  };
+  return (
+    <section class="panel">
+      <h2>Promemoria di ripasso</h2>
+      <label class="check"><input class="form-check-input" type="checkbox" name="promemoria" checked={reminder} onChange={(e) => void toggle(e.currentTarget)} />Ricordami di ripassare</label>
+      {reminder && (
+        <div class="field">
+          <label for="ora">A che ora</label>
+          <input class="form-control" id="ora" name="ora" type="time" required value={reminderTime} onChange={(e) => e.currentTarget.value && update({ reminderTime: e.currentTarget.value })} />
+        </div>
+      )}
+      <p>La notifica arriva solo nei giorni in cui hai qualcuno da ripassare.</p>
+      <p role="status">{denied && 'Le notifiche sono bloccate: consentile nelle impostazioni di Android per questa app.'}</p>
+    </section>
   );
 }

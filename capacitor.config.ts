@@ -13,6 +13,7 @@ const config: CapacitorConfig = {
   server: { errorPath: 'errore.html' },
   android: { minWebViewVersion: 123 },
   plugins: {
+    LocalNotifications: { smallIcon: 'ic_stat', iconColor: '#0066cc' },
     SystemBars: { insetsHandling: 'css', style: 'DARK' },
     // Gli aggiornamenti arrivano solo dal nostro sito (src/app/state/native.ts): i server di Capgo restano spenti.
     CapacitorUpdater: { autoUpdate: 'off', updateUrl: '', statsUrl: '', channelUrl: '', appReadyTimeout: 15_000, autoDeleteFailed: false, httpsOnly },

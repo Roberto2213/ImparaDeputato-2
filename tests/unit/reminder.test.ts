@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { emptyProgress } from '../../src/quiz/progress.ts';
+import { REMINDER_DAYS, reminderPlan } from '../../src/quiz/reminder.ts';
+
+const card = (due: string) => ({ box: 1, due, seen: 1, missed: 0 });
+const now = new Date('2026-03-10T12:00:00');
+
+describe('promemoria di ripasso', () => {
+  it('non ne programma se non c’è nulla da ripassare', () => {
+    expect(reminderPlan(emptyProgress(), ['1'], '18:00', now)).toEqual([]);
+  });
+
+  it('parte dal giorno della scadenza e conta ogni deputato una volta sola', () => {
+    const progress = { ...emptyProgress(), cards: { '1': { volto: card('2026-03-12'), seggio: card('2026-03-12') }, '2': { volto: card('2026-03-13') } } };
+    const plan = reminderPlan(progress, ['1', '2'], '08:30', now);
+    expect(plan).toHaveLength(REMINDER_DAYS - 2);
+    expect([plan[0]!.at.getDate(), plan[0]!.at.getHours(), plan[0]!.at.getMinutes(), plan[0]!.count]).toEqual([12, 8, 30, 1]);
+    expect(plan[1]!.count).toBe(2);
+  });
+
+  it('salta l’ora di oggi già passata e chi non è più in carica', () => {
+    const progress = { ...emptyProgress(), cards: { '1': { volto: card('2026-03-10') }, '9': { volto: card('2026-03-10') } } };
+    expect(reminderPlan(progress, ['1'], '09:00', now)[0]!.at.getDate()).toBe(11);
+    expect(reminderPlan(progress, ['1'], '18:00', now)[0]).toMatchObject({ count: 1 });
+  });
+});

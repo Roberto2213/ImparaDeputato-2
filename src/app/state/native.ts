@@ -10,6 +10,7 @@ import { Share } from '@capacitor/share';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { effect } from '@preact/signals';
 import { dataset } from './data.ts';
+import { startDevice } from './device.ts';
 import { settings } from './store.ts';
 
 interface Release {
@@ -72,6 +73,7 @@ async function findRelease(): Promise<Outcome> {
 export async function startNative(onOutcome: (outcome: Outcome) => void): Promise<void> {
   // Va fatto prima di notifyAppReady, che altrimenti direbbe buona la versione nuova senza averla vista partire.
   if (await openReady()) return;
+  startDevice();
   // La versione è buona solo se è arrivata a mostrare i deputati.
   const stop = effect(() => {
     if (dataset.value) void CapacitorUpdater.notifyAppReady();

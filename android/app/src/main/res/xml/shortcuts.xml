@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="ripassa" android:enabled="true" android:icon="@drawable/sc_ripassa" android:shortcutShortLabel="@string/sc_ripassa">
+        <intent android:action="android.intent.action.VIEW" android:data="imparadeputato://apri/ripassa"
+            android:targetPackage="io.github.roberto2213.imparadeputato" android:targetClass="io.github.roberto2213.imparadeputato.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="allenati" android:enabled="true" android:icon="@drawable/sc_allenati" android:shortcutShortLabel="@string/sc_allenati">
+        <intent android:action="android.intent.action.VIEW" android:data="imparadeputato://apri/allenati"
+            android:targetPackage="io.github.roberto2213.imparadeputato" android:targetClass="io.github.roberto2213.imparadeputato.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="cerca" android:enabled="true" android:icon="@drawable/sc_cerca" android:shortcutShortLabel="@string/sc_cerca">
+        <intent android:action="android.intent.action.VIEW" android:data="imparadeputato://apri/cerca"
+            android:targetPackage="io.github.roberto2213.imparadeputato" android:targetClass="io.github.roberto2213.imparadeputato.MainActivity" />
+    </shortcut>
+</shortcuts>

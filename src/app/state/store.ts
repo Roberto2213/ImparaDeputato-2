@@ -40,6 +40,11 @@ export interface Settings {
   sounds: boolean;
   /** Dopo una risposta giusta passa da solo alla domanda successiva. */
   autoNext: boolean;
+  /** Le tre voci che seguono valgono solo nell'app Android. */
+  reminder: boolean;
+  /** Ora del promemoria, HH:MM. */
+  reminderTime: string;
+  vibration: boolean;
 }
 
 const object = (raw: unknown): Record<string, unknown> => (raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {});
@@ -50,6 +55,9 @@ export const settings = stored<Settings>('preferenze', (raw) => {
     theme: r['theme'] === 'chiaro' || r['theme'] === 'scuro' ? r['theme'] : 'sistema',
     sounds: r['sounds'] !== false,
     autoNext: r['autoNext'] === true,
+    reminder: r['reminder'] === true,
+    reminderTime: typeof r['reminderTime'] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r['reminderTime']) ? r['reminderTime'] : '18:00',
+    vibration: r['vibration'] !== false,
   };
 });
 

@@ -16,6 +16,8 @@ const noteOutcome = (outcome: Outcome): void => {
   outdatedApp.value = outcome.state === 'app-vecchia';
   updateReady.value = outcome.state === 'pronta' ? outcome.apply : null;
 };
+/** Che cosa sa fare l'app Android installata; nel sito resta tutto falso. */
+export const nativeFeatures = signal({ reminder: false, vibration: false });
 export const installPrompt = signal<InstallPromptEvent | null>(null);
 export const savedPhotos = signal(0);
 

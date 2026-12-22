@@ -8,7 +8,7 @@ import { activeDeputies, deputiesById, filterDeputies, seatMap } from './data.ts
 import type { DeputyView } from './data.ts';
 import { navigate } from './router.ts';
 import { play, preloadSounds } from './sound.ts';
-import { noteAnswer, noteRecord, progress, quizSetup, selection, today } from './store.ts';
+import { noteAnswer, noteRecord, progress, quizSetup, selection, settings, today } from './store.ts';
 
 export const session = signal<Session | null>(null);
 /** Risposta appena data, finché si guarda la correzione. */
@@ -68,6 +68,7 @@ export function reply(value: Reply): void {
   lastAnswer.value = { answer, reply: value };
   noteAnswer(answer.id, modeInfo(current.mode).skill, answer.correct);
   play(answer.correct ? 'giusto' : 'sbagliato');
+  if (__APP__ && settings.value.vibration) void import('./device.ts').then((device) => device.vibrate(answer.correct));
 }
 
 export function next(): void {
