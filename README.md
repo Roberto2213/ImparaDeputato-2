@@ -1,6 +1,6 @@
 # ImparaDeputato
 
-Un sito per imparare a riconoscere i deputati della XIX legislatura: il volto, il gruppo, il posto in Aula. Funziona su telefono e computer, si installa come app e va anche senza rete.
+[imparadeputati.it](https://imparadeputati.it) è un sito per imparare a riconoscere i deputati della XIX legislatura: il volto, il gruppo, il posto in Aula. Funziona su telefono e computer, si installa come app e va anche senza rete.
 
 Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto2213/imparadeputato). Non serve un server: sono file statici, quindi l'hosting è gratuito.
 

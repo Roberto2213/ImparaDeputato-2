@@ -8,7 +8,7 @@ Il file da caricare è `app-release.aab` (non l'APK), firmato con la chiave dell
 - **Categoria**: Istruzione. Gratuita, senza annunci né acquisti
 - **Descrizione breve** (max 80): Impara volti, gruppi e seggi dei deputati. Progetto indipendente, non ufficiale.
 - **Icona**: `icona-512.png`. **Immagine in evidenza**: `immagine-in-evidenza.png`. **Schermate**: `schermate/`
-- **Informativa sulla privacy**: https://roberto2213.github.io/ImparaDeputato-2/privacy
+- **Informativa sulla privacy**: https://imparadeputati.it/privacy
 
 **Descrizione completa** (max 4000). Avviso di indipendenza e fonti sono richiesti per le app che mostrano [informazioni pubbliche](https://support.google.com/googleplay/android-developer/answer/9514050): non vanno tolti.
 
