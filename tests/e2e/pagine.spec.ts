@@ -4,9 +4,9 @@ test('ricerca: filtri nell\'indirizzo, scheda, Indietro', async ({ page }) => {
   await page.goto('./deputati');
   await expect(page.locator('.found')).toHaveText(`${active.length} deputati`);
   await page.getByRole('searchbox').fill('mule');
-  await expect(page.locator('.people li')).toHaveCount(1);
+  await expect(page.locator('.people li:visible')).toHaveCount(1);
   await expect(page).toHaveURL(/cerca=mule/);
-  await page.locator('.people a').click();
+  await page.locator('.people a:visible').click();
   const card = page.getByRole('dialog');
   await expect(card.getByRole('heading', { level: 2 })).toHaveText('Mulè Giorgio');
   await expect(card).toContainText('Circoscrizione');

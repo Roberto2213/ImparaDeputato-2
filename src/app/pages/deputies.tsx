@@ -2,6 +2,7 @@ import { deputies, filterDeputies } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { goBack, href, navigate, route, withQuery } from '../state/router.ts';
 import { quizSetup, selection } from '../state/store.ts';
+import { useMemo } from 'preact/hooks';
 import { count, DeputyLine, DeputyLink, GroupSelect, OrganSelect, Plate, RegionSelect } from '../ui/bits.tsx';
 import { Icon } from '../ui/icon.tsx';
 
@@ -48,6 +49,11 @@ const Empty = () => (
 
 export function Deputies() {
   const { filter, found } = useFilters();
+  const shown = new Set(found);
+  // Le righe si preparano una volta sola: scrivendo nella ricerca si mostrano e si nascondono, senza rifarle.
+  const rows = useMemo(() => deputies.value.map((d) => [
+    d, <DeputyLink deputy={d} class="person"><DeputyLine deputy={d} />{d.seat !== null && <Plate seat={d.seat} />}</DeputyLink>,
+  ] as const), [deputies.value]);
   return (
     <>
       <div class="page-band">
@@ -55,15 +61,10 @@ export function Deputies() {
         <Filters filter={filter} withEnded />
       </div>
       <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}</p>
-      {found.length ? (
-        <ul class="people gallery">
-          {found.map((d) => (
-            <li key={d.id} style={{ '--c': d.color }}>
-              <DeputyLink deputy={d} class="person"><DeputyLine deputy={d} />{d.seat !== null && <Plate seat={d.seat} />}</DeputyLink>
-            </li>
-          ))}
-        </ul>
-      ) : <Empty />}
+      {!found.length && <Empty />}
+      <ul class="people gallery" hidden={!found.length}>
+        {rows.map(([d, row]) => <li key={d.id} hidden={!shown.has(d)} style={{ '--c': d.color }}>{row}</li>)}
+      </ul>
     </>
   );
 }

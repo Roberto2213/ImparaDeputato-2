@@ -150,6 +150,19 @@ export function Board({ map, look, label, onPick, zoomable = false, focus = null
   const tip = hover ?? null;
   const tipSeat = tip === null ? undefined : byNumber.get(tip);
 
+  // Trascinando o ingrandendo cambia solo l'inquadratura: i 660 seggi restano quelli già disegnati.
+  const seats = useMemo(() => map.seats.map(([number, x, y]) => {
+    const { color, hollow, dim, mark, label: name } = look(number);
+    return (
+      <circle
+        key={number} cx={x} cy={y} r={mark ? map.radius * (zoomable ? 1.35 : 2) : map.radius} data-mark={mark} data-dim={dim && color ? '' : undefined}
+        data-hollow={hollow ? '' : undefined} data-off={color ? undefined : ''}
+        {...(color && { style: { '--c': color } })}
+        {...(onPick && { id: `${id}-${number}`, role: 'button', tabIndex: number === active ? 0 : -1, 'aria-label': name, onFocus: () => setCurrent(number) })}
+      />
+    );
+  }), [map, look, active, zoomable, !!onPick]);
+
   return (
     <div class="board" data-interactive={onPick ? '' : undefined}>
       <svg
@@ -168,17 +181,8 @@ export function Board({ map, look, label, onPick, zoomable = false, focus = null
           },
         })}
       >
-        {map.seats.map(([number, x, y]) => {
-          const { color, hollow, dim, mark, label: name } = look(number);
-          return (
-            <circle
-              key={number} cx={x} cy={y} r={mark ? map.radius * (zoomable ? 1.35 : 2) : map.radius} data-mark={mark} data-dim={dim && color ? '' : undefined}
-              data-hollow={hollow ? '' : undefined} data-off={color ? undefined : ''} data-hover={tip === number ? '' : undefined}
-              {...(color && { style: { '--c': color } })}
-              {...(onPick && { id: `${id}-${number}`, role: 'button', tabIndex: number === active ? 0 : -1, 'aria-label': name, onFocus: () => setCurrent(number) })}
-            />
-          );
-        })}
+        {seats}
+        {tipSeat && <circle cx={tipSeat[1]} cy={tipSeat[2]} r={map.radius} data-hover="" aria-hidden="true" />}
         {numbers && zoom >= NUMBERS_FROM && map.seats
           .filter(([, x, y]) => x > box[0] && x < box[0] + box[2] && y > box[1] && y < box[1] + box[3])
           .map(([number, x, y]) => <text key={number} x={x} y={y} aria-hidden="true">{number}</text>)}

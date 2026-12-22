@@ -3,7 +3,7 @@ import { activeDeputies } from '../state/data.ts';
 import { MAX_LEARNED } from '../../quiz/progress.ts';
 import { appUrl, checkForUpdate, outdatedApp, installApp, installPrompt, nativeFeatures, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
 import { href } from '../state/router.ts';
-import { settings } from '../state/store.ts';
+import { NEW_PER_DAY, settings } from '../state/store.ts';
 import type { Settings as Preferences, Theme } from '../state/store.ts';
 import { tourOpen } from '../state/tour.ts';
 import { Icon } from '../ui/icon.tsx';
@@ -33,6 +33,12 @@ export function Settings() {
           <label for="soglia">Un deputato è imparato dopo</label>
           <select class="form-select" id="soglia" name="soglia" value={settings.value.learnAfter} onChange={(e) => update({ learnAfter: Number(e.currentTarget.value) })}>
             {Array.from({ length: MAX_LEARNED }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n === 1 ? '1 risposta esatta' : `${n} risposte esatte di fila`}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="nuovi">Volti nuovi nell'allenamento di oggi</label>
+          <select class="form-select" id="nuovi" name="nuovi" value={settings.value.newPerDay} onChange={(e) => update({ newPerDay: Number(e.currentTarget.value) })}>
+            {NEW_PER_DAY.map((n) => <option key={n} value={n}>{n ? `${n} al giorno` : 'Nessuno, solo ripassi'}</option>)}
           </select>
         </div>
         {nativeFeatures.value.vibration && (

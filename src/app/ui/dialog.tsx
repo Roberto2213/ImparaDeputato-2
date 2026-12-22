@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { Icon } from './icon.tsx';
 
@@ -11,7 +11,8 @@ interface Props {
 /** Finestra modale nativa: il browser trattiene il focus, gestisce Esc e restituisce il focus alla chiusura. */
 export function Dialog({ labelledBy, onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Prima del disegno: così Esc funziona dal primo istante.
+  useLayoutEffect(() => {
     const dialog = ref.current!;
     const opener = document.activeElement;
     dialog.showModal();

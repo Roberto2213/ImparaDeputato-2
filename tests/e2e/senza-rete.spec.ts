@@ -33,7 +33,7 @@ test('i dati nuovi arrivano senza reinstallare nulla', async ({ page, context })
   data.updatedAt = '2030-01-01T00:00:00.000Z';
   await context.route('**/dati/deputati.json', (route) => route.fulfill({ json: data }));
   await page.goto('./deputati?cerca=zzprova');
-  await expect(page.locator('.people li')).toHaveCount(1);
+  await expect(page.locator('.people li:visible')).toHaveCount(1);
 });
 
 test('una risposta sbagliata del server non resta salvata al posto della foto', async ({ page, context }) => {

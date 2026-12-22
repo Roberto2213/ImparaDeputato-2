@@ -116,7 +116,7 @@ test('selezione personale: si sceglie, si conta, si allena solo su quella', asyn
   await page.goto('./selezione');
   await page.getByRole('searchbox').fill('fontana');
   const found = data.deputies.filter((d) => d.active && d.surname === 'Fontana').length;
-  await expect(page.locator('.people li')).toHaveCount(found);
+  await expect(page.locator('.people li:visible')).toHaveCount(found);
   await page.getByRole('button', { name: 'Aggiungi tutti' }).click();
   await page.getByRole('searchbox').fill('boschi');
   await page.locator('.people label').first().click();

@@ -3,9 +3,10 @@ import { batch, computed, effect, signal } from '@preact/signals';
 import type { Deputy } from '../../core/types.ts';
 import { modeInfo } from '../../quiz/modes.ts';
 import { isDue, knowledge, noteConfusion } from '../../quiz/progress.ts';
-import { createSession, dailySession, evaluate, packSession, setupProblem, summarize, unpackSession } from '../../quiz/session.ts';
+import { planSession, planSize, todayPlan, withRetry } from '../../quiz/plan.ts';
+import { createSession, dailySession, evaluate, modeOf, packSession, setupProblem, summarize, unpackSession } from '../../quiz/session.ts';
 import type { Answer, Reply, Session } from '../../quiz/session.ts';
-import { activeDeputies, deputiesById, filterDeputies, seatMap } from './data.ts';
+import { activeDeputies, deputiesById, filterDeputies, prominence, seatMap } from './data.ts';
 import type { DeputyView } from './data.ts';
 import { navigate } from './router.ts';
 import { play, preloadSounds } from './sound.ts';
@@ -16,6 +17,9 @@ export const session = signal<Session | null>(null);
 export const lastAnswer = signal<{ answer: Answer; reply: Reply } | null>(null);
 export const previousRecord = signal<number | null>(null);
 export const position = computed(() => (session.value ? session.value.answers.length - (lastAnswer.value ? 1 : 0) : 0));
+/** Domanda sullo schermo e la sua modalità. */
+export const question = computed(() => session.value?.questions[position.value]);
+export const mode = computed(() => (session.value && question.value ? modeOf(session.value, question.value) : 'classica'));
 export const finished = computed(() => !!session.value && !lastAnswer.value && session.value.answers.length >= session.value.questions.length);
 
 const family = (d: Deputy): string => deputiesById.value.get(d.id)?.family ?? '';
@@ -84,6 +88,20 @@ export function startDaily(): void {
   open();
 }
 
+const planFor = (extra: number) => todayPlan({
+  everyone: activeDeputies.value, progress: progress.value, today: today(), newPerDay: settings.value.newPerDay, extra, prominence,
+});
+export const plan = computed(() => planFor(0));
+/** Volti nuovi che si possono aggiungere dopo aver finito quelli di oggi. */
+export const EXTRA = 5;
+
+export function startToday(extra = 0): void {
+  const chosen = planFor(extra);
+  if (!planSize(chosen)) return navigate('/');
+  session.value = planSession(chosen, { everyone: activeDeputies.value, familyOf: family, map: seatMap.value!, progress: progress.value });
+  open();
+}
+
 /** C'è una partita iniziata e non finita. */
 export const unfinished = computed(() => !!session.value && !finished.value);
 export const resume = (): void => navigate('/allenamento');
@@ -95,14 +113,18 @@ export function startReview(ids: string[]): void {
 
 export function reply(value: Reply): void {
   const current = session.value;
-  const question = current?.questions[position.value];
-  if (!current || !question || lastAnswer.value) return;
-  const answer = evaluate(current, question, value, { familyOf: family, map: seatMap.value! });
-  session.value = { ...current, answers: [...current.answers, answer] };
-  lastAnswer.value = { answer, reply: value };
-  noteAnswer(answer.id, modeInfo(current.mode).skill, answer.correct);
-  if (value.kind === 'scelta' && modeInfo(current.mode).skill === 'volto') {
-    progress.value = noteConfusion(progress.value, answer.id, value.id, question.options.map((o) => o.id));
+  const asked = question.value;
+  if (!current || !asked || lastAnswer.value) return;
+  const { skill } = modeInfo(mode.value);
+  const answer = evaluate(current, asked, value, { familyOf: family, map: seatMap.value! });
+  const answered = { ...current, answers: [...current.answers, answer] };
+  batch(() => {
+    session.value = answer.correct ? answered : withRetry(answered, asked);
+    lastAnswer.value = { answer, reply: value };
+  });
+  noteAnswer(answer.id, skill, answer.correct);
+  if (value.kind === 'scelta' && skill === 'volto') {
+    progress.value = noteConfusion(progress.value, answer.id, value.id, asked.options.map((o) => o.id));
   }
   play(answer.correct ? 'giusto' : 'sbagliato');
   if (__APP__ && settings.value.vibration) void import('./device.ts').then((device) => device.vibrate(answer.correct));
@@ -111,6 +133,8 @@ export function reply(value: Reply): void {
 export function next(): void {
   lastAnswer.value = null;
   if (!finished.value) return;
+  // I progressi valgono: si chiede al browser di non cancellarli quando manca spazio.
+  void navigator.storage?.persist?.();
   const summary = summarize(session.value!);
   const { mode, daily, answers } = session.value!;
   if (daily) dailyResult.value = { day: daily, answers: answers.map((a) => a.correct) };
@@ -127,6 +151,16 @@ export const replyCard = (known: boolean): void => batch(() => {
   reply({ kind: 'carta', known });
   next();
 });
+
+/** Volto nuovo appena presentato: non è una risposta, si va avanti e basta. */
+export function introduced(): void {
+  const current = session.value;
+  if (!current || question.value?.role !== 'presenta') return;
+  batch(() => {
+    session.value = { ...current, answers: [...current.answers, { id: question.value!.deputy.id, correct: true, points: 0 }] };
+    next();
+  });
+}
 
 // La partita salvata si riprende appena ci sono i dati, poi ogni risposta la aggiorna.
 let restored = false;

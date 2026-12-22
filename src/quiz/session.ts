@@ -1,7 +1,7 @@
 /** Regole dei quiz, senza interfaccia: scelta delle domande, opzioni, correzione, punteggio. */
 import type { Deputy, SeatMap } from '../core/types.ts';
 import { surnameMatches } from '../core/text.ts';
-import { modeInfo } from './modes.ts';
+import { isMode, modeInfo } from './modes.ts';
 import type { Mode, Skill } from './modes.ts';
 import { confusedWith, emptyProgress, isDue } from './progress.ts';
 import type { Progress } from './progress.ts';
@@ -10,7 +10,7 @@ import type { Random } from './random.ts';
 
 export const MAX_ROUNDS = 100;
 export const MIN_ROUNDS_FOR_RECORD = 5;
-const OPTIONS = 4;
+export const OPTIONS = 4;
 /** Oltre questa distanza sulla mappa non si prendono punti (poco meno della larghezza dell'Aula). */
 const MAX_DISTANCE = 2300;
 
@@ -19,6 +19,10 @@ export type Order = 'mirato' | 'casuale';
 export interface Question {
   deputy: Deputy;
   options: Deputy[];
+  /** Nell'allenamento di oggi ogni domanda ha la sua modalità; altrimenti vale quella della partita. */
+  mode?: Mode;
+  /** `presenta`: volto nuovo da guardare, senza domanda. `riprova`: errore che torna. Nessuna delle due fa punteggio. */
+  role?: 'presenta' | 'riprova';
 }
 
 export interface Answer {
@@ -39,7 +43,12 @@ export interface Session {
   limit: number;
   /** Giorno della sfida uguale per tutti (AAAA-MM-GG), se lo è. */
   daily?: string;
+  /** È l'allenamento di oggi: modalità miste, gli errori tornano, niente record. */
+  plan?: boolean;
 }
+
+/** Modalità di una domanda. */
+export const modeOf = (session: Session, question: Question): Mode => question.mode ?? session.mode;
 
 export interface Setup {
   mode: Mode;
@@ -193,17 +202,18 @@ export interface Summary {
 }
 
 export function summarize(session: Session): Summary {
-  const total = session.answers.length;
-  const correct = session.answers.filter((a) => a.correct).length;
-  const wrong = new Set(session.answers.filter((a) => !a.correct).map((a) => a.id));
+  const scored = session.answers.filter((_, i) => !session.questions[i]?.role);
+  const total = scored.length;
+  const correct = scored.filter((a) => a.correct).length;
+  const wrong = new Set(scored.filter((a) => !a.correct).map((a) => a.id));
   return {
     total,
     correct,
     accuracy: total ? Math.round((correct / total) * 100) : 0,
-    points: session.answers.reduce((sum, a) => sum + a.points, 0),
-    mistakes: session.questions.map((q) => q.deputy).filter((d) => wrong.has(d.id)),
+    points: scored.reduce((sum, a) => sum + a.points, 0),
+    mistakes: [...new Set(session.questions.map((q) => q.deputy))].filter((d) => wrong.has(d.id)),
     // Nelle carte ci si giudica da soli: niente record.
-    countsForRecord: !session.review && session.mode !== 'carte' && total >= MIN_ROUNDS_FOR_RECORD,
+    countsForRecord: !session.review && !session.plan && session.mode !== 'carte' && total >= MIN_ROUNDS_FOR_RECORD,
   };
 }
 
@@ -220,8 +230,8 @@ export function dailySession(everyone: Deputy[], familyOf: Setup['familyOf'], ma
 
 /** Una partita a metà come testo salvabile: solo gli identificativi, i dati si riprendono dall'archivio. */
 export const packSession = (s: Session, day: string) => ({
-  day, mode: s.mode, askGroup: s.askGroup, review: s.review, limit: s.limit, daily: s.daily,
-  questions: s.questions.map((q) => [q.deputy.id, q.options.map((o) => o.id)]), answers: s.answers,
+  day, mode: s.mode, askGroup: s.askGroup, review: s.review, limit: s.limit, daily: s.daily, plan: s.plan,
+  questions: s.questions.map((q) => ({ id: q.deputy.id, options: q.options.map((o) => o.id), mode: q.mode, role: q.role })), answers: s.answers,
 });
 
 /** Ricostruisce una partita salvata oggi; `null` se è finita, vecchia o cita deputati che non ci sono più. */
@@ -236,8 +246,11 @@ export function unpackSession(raw: unknown, find: (id: string) => Deputy | undef
     };
     return {
       mode: saved.mode, askGroup: saved.askGroup === true, review: saved.review === true, limit: Number(saved.limit) || 0,
-      ...(saved.daily && { daily: saved.daily }),
-      questions: saved.questions.map(([id, options]) => ({ deputy: need(id as string), options: (options as string[]).map(need) })),
+      ...(saved.daily && { daily: saved.daily }), ...(saved.plan && { plan: true }),
+      questions: saved.questions.map(({ id, options, mode, role }) => {
+        if (mode && !isMode(mode)) throw new Error(mode);
+        return { deputy: need(id), options: options.map(need), ...(mode && { mode }), ...(role && { role }) };
+      }),
       answers: saved.answers.map((a) => ({ id: String(a.id), correct: a.correct === true, points: Number(a.points) || 0 })),
     };
   } catch {

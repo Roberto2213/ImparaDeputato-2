@@ -3,8 +3,7 @@ import type { ComponentChildren } from 'preact';
 import { familyList, organList, regionList } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { KIND_LABEL, KIND_ORDER } from '../../core/organs.ts';
-import { withQuery } from '../state/router.ts';
-import { href } from '../state/router.ts';
+import { href, path } from '../state/router.ts';
 import { Photo } from './photo.tsx';
 
 /** Targhetta con il numero del seggio. */
@@ -61,9 +60,9 @@ export const RegionSelect = ({ id, value, onChange }: SelectProps) => (
   </div>
 );
 
-/** Collegamento che apre la scheda sopra la pagina corrente. */
+/** Apre la scheda sopra la pagina corrente. I filtri li aggiunge il router al clic: così, scrivendo nella ricerca, i collegamenti non cambiano. */
 export const DeputyLink = ({ deputy, children, class: className }: { deputy: DeputyView; children: ComponentChildren; class?: string }) => (
-  <a href={href(withQuery({ scheda: deputy.id }))} data-resta {...(className && { class: className })}>{children}</a>
+  <a href={href(`${path.value}?scheda=${deputy.id}`)} data-scheda={deputy.id} {...(className && { class: className })}>{children}</a>
 );
 
 export const DeputyLine = ({ deputy }: { deputy: DeputyView }) => (

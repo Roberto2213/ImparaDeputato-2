@@ -6,6 +6,7 @@ Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto22
 
 ## Che cosa fa
 
+- **Allenamento di oggi**: con un tocco, i ripassi in scadenza e qualche volto nuovo, prima presentato e poi chiesto. Gli errori tornano nella stessa partita e la difficoltà cresce con ciò che sai.
 - **Otto modalità di allenamento**: Carte (si gira e ci si giudica da soli), Classica (dalla foto al nome), Trova il volto, Di che gruppo è?, Manuale (scrivi cognome e gruppo), Chi siede qui?, Indovina il seggio, Clicca il seggio.
 - **Ripasso programmato**: chi sbagli torna presto, chi sai torna dopo giorni o settimane. Sul tabellone dell'Aula si accende il seggio di chi hai imparato: quante risposte esatte di fila servono si sceglie nelle impostazioni.
 - **Sfida del giorno**: dieci volti uguali per tutti, con il risultato da condividere.

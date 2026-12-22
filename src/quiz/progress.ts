@@ -32,9 +32,14 @@ export interface Progress {
   notes: Record<string, string>;
   /** Quante volte due volti sono stati scambiati: la chiave è `coppia(a, b)`. */
   confused: Record<string, number>;
+  /** Volti incontrati per la prima volta nell'ultimo giorno di studio. */
+  fresh: { day: string; count: number };
 }
 
-export const emptyProgress = (): Progress => ({ version: 1, cards: {}, records: {}, days: {}, notes: {}, confused: {} });
+export const emptyProgress = (): Progress => ({ version: 1, cards: {}, records: {}, days: {}, notes: {}, confused: {}, fresh: { day: '', count: 0 } });
+
+/** Quanti volti nuovi si sono già incontrati oggi. */
+export const learnedToday = (progress: Progress, today: string): number => (progress.fresh.day === today ? progress.fresh.count : 0);
 
 export function dayKey(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -69,9 +74,11 @@ export function recordAnswer(progress: Progress, id: string, skill: Skill, corre
   const days = { ...progress.days, [today]: [answered + 1, right + (correct ? 1 : 0)] as [number, number] };
   const oldest = addDays(today, -KEEP_DAYS);
   for (const day of Object.keys(days)) if (day < oldest) delete days[day];
+  const isNew = skill === 'volto' && !progress.cards[id]?.volto;
   return {
     ...progress,
     days,
+    ...(isNew && { fresh: { day: today, count: learnedToday(progress, today) + 1 } }),
     cards: { ...progress.cards, [id]: { ...progress.cards[id], [skill]: answerCard(progress.cards[id]?.[skill], correct, today) } },
   };
 }
@@ -159,6 +166,7 @@ export function parseProgress(value: unknown): Progress | null {
   if (isObject(raw['confused'])) {
     for (const [key, times] of Object.entries(raw['confused'])) if (/^\d+-\d+$/.test(key) && count(times)) result.confused[key] = count(times);
   }
+  if (isObject(raw['fresh']) && isDay(raw['fresh']['day'])) result.fresh = { day: raw['fresh']['day'], count: count(raw['fresh']['count']) };
   if (isObject(raw['days'])) {
     for (const [day, pair] of Object.entries(raw['days'])) if (isDay(day) && Array.isArray(pair)) result.days[day] = [count(pair[0]), count(pair[1])];
   }

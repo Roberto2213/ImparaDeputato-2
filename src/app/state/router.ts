@@ -67,6 +67,8 @@ export function startRouter(): void {
     if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin || link.hash) return;
     if (BASE && !link.pathname.startsWith(`${BASE}/`)) return;
     event.preventDefault();
+    const { scheda } = link.dataset;
+    if (scheda) return navigate(withQuery({ scheda }), { keepScroll: true });
     navigate(link.pathname.slice(BASE.length) + link.search, { keepScroll: link.hasAttribute('data-resta') });
   });
 }

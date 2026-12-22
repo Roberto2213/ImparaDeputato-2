@@ -27,12 +27,12 @@ test('una partita a metà si riprende dopo il ricaricamento, oppure si lascia', 
   await expect(page.locator('.round-bar')).toContainText('Domanda 2 di 5');
   expect((await deputyInPhoto(page)).id).toBe(second);
   await page.goto('./');
-  await expect(page.locator('.strip')).toContainText('Classica, 1 su 5');
+  await expect(page.locator('.today')).toContainText('Classica, 1 su 5');
   await page.getByRole('button', { name: 'Riprendi' }).click();
   await expect(page.locator('.round-bar')).toContainText('Domanda 2 di 5');
   await page.goto('./');
   await page.getByRole('button', { name: 'Lascia' }).click();
-  await expect(page.locator('.strip')).toContainText('Sfida del giorno');
+  await expect(page.locator('.today')).toContainText('Allenamento di oggi');
 });
 
 test('carte: si gira, ci si giudica, si passa avanti', async ({ page }) => {
@@ -106,7 +106,7 @@ test('filtri: regione e a che punto sei', async ({ page }) => {
   await page.getByLabel('A che punto sei').selectOption('da-ripassare');
   await expect(page.locator('.start')).toContainText('Oggi non hai nessuno da ripassare');
   await page.goto('./deputati?regione=Sardegna');
-  await expect(page.locator('.people li')).toHaveCount(sardi);
+  await expect(page.locator('.people li:visible')).toHaveCount(sardi);
 });
 
 test('gruppi e commissioni: elenco, dettaglio, allenamento', async ({ page }) => {
@@ -116,7 +116,7 @@ test('gruppi e commissioni: elenco, dettaglio, allenamento', async ({ page }) =>
   const organ = data.organs.find((o) => o.name.startsWith('II COMMISSIONE'))!;
   const members = active.filter((d) => d.organs.some((m) => m.o === organ.id)).length;
   await expect(page.locator('.groups-page')).toContainText(`${members} deputati`);
-  await expect(page.locator('.people li')).toHaveCount(members);
+  await expect(page.locator('.people li:visible')).toHaveCount(members);
   await expect(page.locator('.people .outcome').first()).toHaveText('Presidente');
   await page.getByRole('button', { name: 'Allenati su questi' }).click();
   await expect(page.locator('.start')).toContainText(`${members} deputati`);
@@ -127,4 +127,41 @@ test('emiciclo: i seggi liberi si accendono', async ({ page }) => {
   await page.getByRole('button', { name: /Seggi liberi/ }).click();
   await expect(page.locator('.hemicycle-legend [role=status]')).toContainText(/\d+ seggi liberi/);
   await expect(page.locator('.hemicycle-map circle[aria-label$="libero"]').first()).toBeVisible();
+});
+
+test('allenamento di oggi: presenta, chiede, riporta gli errori, poi dice che è finito', async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem('preferenze')) localStorage.setItem('preferenze', JSON.stringify({ newPerDay: 5 })); });
+  await page.goto('./');
+  await expect(page.locator('.today')).toContainText('5 volti nuovi, circa 1 minuto');
+  await page.locator('.today').getByRole('button', { name: 'Comincia' }).click();
+  await expect(page.locator('.round-bar')).toContainText('Passo 1 di 10');
+  let wrong = '';
+  let retried = false;
+  for (let step = 0; step < 11; step++) {
+    await expect(page.locator('.round-bar')).toContainText(`Passo ${step + 1} di`);
+    if (await page.getByRole('heading', { name: 'Un volto nuovo' }).isVisible()) {
+      await page.getByRole('button', { name: 'Avanti' }).click();
+      continue;
+    }
+    const right = nameOf(await deputyInPhoto(page));
+    if (await page.locator('.again').isVisible()) {
+      expect(right).toBe(wrong);
+      retried = true;
+    }
+    const options = page.locator('.options button');
+    if (!wrong) {
+      wrong = right;
+      await options.filter({ hasNotText: right }).first().click();
+      await expect(page.locator('.options button[data-state="sbagliato"] img')).toBeVisible();
+    } else await options.filter({ hasText: right }).click();
+    await page.locator('.feedback .btn-primary').click();
+  }
+  expect(retried).toBe(true);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('4 giuste su 5');
+  await expect(page.locator('.results-line')).toContainText('Hai conosciuto 5 volti nuovi');
+  await page.goto('./');
+  await expect(page.locator('.today')).toContainText('Per oggi hai finito');
+  await expect(page.locator('.today')).toContainText('Domani hai 5 deputati da ripassare');
+  await page.getByRole('button', { name: 'Altri 5 volti' }).click();
+  await expect(page.locator('.round-bar')).toContainText('Passo 1 di 10');
 });

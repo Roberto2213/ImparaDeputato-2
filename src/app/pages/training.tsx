@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { modeInfo } from '../../quiz/modes.ts';
-import { summarize } from '../../quiz/session.ts';
+import { modeOf, summarize } from '../../quiz/session.ts';
 import type { Question, Session } from '../../quiz/session.ts';
 import { deputiesById, deputiesBySeat, familyList, neighbours, organsById, seatMap } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { navigate, route } from '../state/router.ts';
 import { dailyResult, progress, settings } from '../state/store.ts';
-import { finished, lastAnswer, leave, next, position, previousRecord, reply, replyCard, session, startReview } from '../state/training.ts';
+import { finished, introduced, lastAnswer, leave, mode as currentMode, next, plan, position, previousRecord, reply, replyCard, session, startReview } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
 import type { SeatLook } from '../ui/board.tsx';
 import { count, DeputyLine, DeputyLink, GroupName, Plate } from '../ui/bits.tsx';
@@ -33,22 +33,24 @@ const quit = () => {
 };
 
 function Round({ session: current, question }: { session: Session; question: Question }) {
-  const info = modeInfo(current.mode);
+  const mode = currentMode.value;
+  const info = modeInfo(mode);
+  const isNew = question.role === 'presenta';
   const answered = lastAnswer.value;
   const deputy = view(question.deputy.id);
   const upcoming = current.questions[position.value + 1];
-  const points = current.answers.reduce((sum, a) => sum + a.points, 0);
-  const showPhoto = current.mode === 'classica' || current.mode === 'manuale' || current.mode === 'seggio' || current.mode === 'carte' || current.mode === 'gruppo';
+  const { points, correct } = summarize(current);
+  const showPhoto = mode === 'classica' || mode === 'manuale' || mode === 'seggio' || mode === 'carte' || mode === 'gruppo';
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!upcoming) return;
-    preloadPhotos((current.mode === 'volto' ? upcoming.options : [upcoming.deputy]).map((d) => view(d.id)));
+    preloadPhotos((modeOf(current, upcoming) === 'volto' ? upcoming.options : [upcoming.deputy]).map((d) => view(d.id)));
   }, [upcoming]);
   // A ogni domanda il lettore di schermo riparte dal testo della domanda; dove si scrive, il focus va nella casella.
   useEffect(() => {
     scrollTo(0, 0);
-    if (touch() || (current.mode !== 'manuale' && current.mode !== 'seggio')) heading.current?.focus({ preventScroll: true });
+    if (touch() || (mode !== 'manuale' && mode !== 'seggio')) heading.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     if (!answered?.answer.correct || !settings.value.autoNext) return;
@@ -59,7 +61,9 @@ function Round({ session: current, question }: { session: Session; question: Que
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
       const target = e.target as Element;
-      if (lastAnswer.value) {
+      if (isNew) {
+        if (e.key === 'Enter' && !target.closest('a, button')) introduced();
+      } else if (lastAnswer.value) {
         if ((e.key === 'Enter' || e.key === ' ') && !target.closest('a, button')) {
           e.preventDefault();
           next();
@@ -67,7 +71,7 @@ function Round({ session: current, question }: { session: Session; question: Que
       } else if (/^\d$/.test(e.key) && !target.closest('input, select, textarea')) {
         const index = (Number(e.key) + 9) % 10; // lo 0 vale 10
         if (question.options[index]) reply({ kind: 'scelta', id: question.options[index].id });
-        else if (current.mode === 'gruppo' && familyList.value[index]) reply({ kind: 'gruppo', group: familyList.value[index].key });
+        else if (mode === 'gruppo' && familyList.value[index]) reply({ kind: 'gruppo', group: familyList.value[index].key });
       }
     };
     addEventListener('keydown', onKey);
@@ -75,31 +79,32 @@ function Round({ session: current, question }: { session: Session; question: Que
   }, []);
 
   return (
-    <div class="round" data-mode={current.mode} data-answered={answered ? '' : undefined}>
+    <div class="round" data-mode={mode} data-answered={answered ? '' : undefined}>
       <header class="round-bar">
-        <p>Domanda {position.value + 1} di {current.questions.length}</p>
+        <p>{current.plan ? 'Passo' : 'Domanda'} {position.value + 1} di {current.questions.length}</p>
         <Track session={current} />
         {current.limit > 0 && !answered && <Countdown seconds={current.limit} />}
-        <p>{current.mode === 'mappa' ? `${points} punti` : count(points, 'giusta', 'giuste')}</p>
+        <p>{mode === 'mappa' ? `${points} punti` : count(correct, 'giusta', 'giuste')}</p>
         <button class="btn btn-outline-primary" type="button" onClick={quit}>Esci</button>
       </header>
       {showPhoto && <div class="round-photo"><Photo deputy={deputy} alt="Foto del deputato da riconoscere" priority /></div>}
       <div class="round-main">
         <h1 ref={heading} tabIndex={-1}>
-          {current.mode === 'mappa' ? <>Dove siede <strong>{deputy.fullName}</strong>?</>
-            : current.mode === 'volto' ? <>Chi di loro è <strong>{deputy.fullName}</strong>?</>
-              : current.mode === 'gruppo' ? <>Di che gruppo è <strong>{deputy.fullName}</strong>?</> : info.question}
+          {isNew ? 'Un volto nuovo' : mode === 'mappa' ? <>Dove siede <strong>{deputy.fullName}</strong>?</>
+            : mode === 'volto' ? <>Chi di loro è <strong>{deputy.fullName}</strong>?</>
+              : mode === 'gruppo' ? <>Di che gruppo è <strong>{deputy.fullName}</strong>?</> : info.question}
         </h1>
-        {current.mode === 'volto' && !answered && <GroupName deputy={deputy} />}
-        {current.mode === 'mappa' && !answered && <p>Tocca il suo posto nella mappa: 100 punti se è quello giusto, di meno se ci vai vicino.</p>}
+        {question.role === 'riprova' && !answered && <p class="again">Prima l'hai sbagliata: riprova.</p>}
+        {mode === 'volto' && !answered && <GroupName deputy={deputy} />}
+        {mode === 'mappa' && !answered && <p>Tocca il suo posto nella mappa: 100 punti se è quello giusto, di meno se ci vai vicino.</p>}
         {question.options.length > 0 && <Options question={question} />}
-        {current.mode === 'gruppo' && !answered && <GroupOptions />}
-        {current.mode === 'carte' && <FlashCard deputy={deputy} />}
-        {current.mode === 'manuale' && !answered && <SurnameForm deputy={deputy} askGroup={current.askGroup} />}
-        {current.mode === 'seggio' && !answered && <SeatForm />}
-        {answered && <Feedback deputy={deputy} hidePhoto={showPhoto || current.mode === 'volto'} />}
+        {mode === 'gruppo' && !answered && <GroupOptions />}
+        {isNew ? <Introduction deputy={deputy} /> : mode === 'carte' && <FlashCard deputy={deputy} />}
+        {mode === 'manuale' && !answered && <SurnameForm deputy={deputy} askGroup={current.askGroup} />}
+        {mode === 'seggio' && !answered && <SeatForm />}
+        {answered && <Feedback deputy={deputy} hidePhoto={showPhoto || mode === 'volto'} />}
       </div>
-      {(current.mode === 'mappa' || current.mode === 'chi-siede') && <SeatQuestion session={current} deputy={deputy} />}
+      {(mode === 'mappa' || mode === 'chi-siede') && <SeatQuestion session={current} deputy={deputy} />}
     </div>
   );
 }
@@ -125,6 +130,15 @@ const GroupOptions = () => (
   </div>
 );
 
+/** Prima si guarda, poi si viene interrogati: la domanda arriva tra poco. */
+const Introduction = ({ deputy }: { deputy: DeputyView }) => (
+  <section class="feedback flashcard" aria-label="Volto nuovo">
+    <WhoIs deputy={deputy} hidePhoto />
+    <p>{deputy.gender === 'f' ? 'Guardala bene: tra poco te la chiedo.' : 'Guardalo bene: tra poco te lo chiedo.'}</p>
+    <button type="button" class="btn btn-primary" onClick={introduced}>Avanti</button>
+  </section>
+);
+
 /** Si prova a ricordare, si gira la carta e ci si giudica da soli. */
 function FlashCard({ deputy }: { deputy: DeputyView }) {
   const [turned, setTurned] = useState(false);
@@ -145,14 +159,14 @@ function FlashCard({ deputy }: { deputy: DeputyView }) {
 /** Una tacca per domanda: verde, rossa o ancora da fare. */
 const Track = ({ session: s }: { session: Session }) => (
   <ol class="track" aria-hidden="true">
-    {s.questions.map((q, i) => <li key={q.deputy.id} data-state={s.answers[i] ? (s.answers[i].correct ? 'giusto' : 'sbagliato') : i === position.value ? 'ora' : undefined} />)}
+    {s.questions.map((q, i) => <li key={i} data-state={s.answers[i] ? (q.role === 'presenta' ? 'visto' : s.answers[i].correct ? 'giusto' : 'sbagliato') : i === position.value ? 'ora' : undefined} />)}
   </ol>
 );
 
 function Options({ question }: { question: Question }) {
   const answered = lastAnswer.value;
   const chosen = answered?.reply.kind === 'scelta' ? answered.reply.id : null;
-  const faces = session.value!.mode === 'volto';
+  const faces = currentMode.value === 'volto';
   return (
     <div class={faces ? 'options faces' : 'options'}>
       {question.options.map((option, i) => {
@@ -164,7 +178,11 @@ function Options({ question }: { question: Question }) {
             {faces ? (
               <><Photo deputy={d} alt={answered ? '' : `Volto ${i + 1}`} />{answered && <span class="option-name">{d.fullName}</span>}</>
             ) : (
-              <span class="person-text"><span class="person-name">{d.fullName}</span><GroupName deputy={d} /></span>
+              <>
+                {/* Dopo l'errore si vede anche la faccia di chi si è scelto: aiuta a distinguerli. */}
+                {state === 'sbagliato' && <Photo deputy={d} />}
+                <span class="person-text"><span class="person-name">{d.fullName}</span><GroupName deputy={d} /></span>
+              </>
             )}
             {state === 'giusto' && <span class="visually-hidden">Risposta giusta</span>}
             {state === 'sbagliato' && <span class="visually-hidden">La tua risposta, sbagliata</span>}
@@ -298,7 +316,7 @@ function Feedback({ deputy, hidePhoto }: { deputy: DeputyView; hidePhoto: boolea
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   useEffect(() => button.current?.scrollIntoView({ block: 'nearest' }), []);
-  const mode = session.value!.mode;
+  const mode = currentMode.value;
   const verdict = answer.correct ? 'Giusto!'
     : given.kind === 'scaduto' ? 'Tempo scaduto.'
     : mode === 'mappa' ? `Non è quello: ${count(answer.points, 'punto', 'punti')} per la vicinanza.`
@@ -325,13 +343,15 @@ function Results({ session: s }: { session: Session }) {
   return (
     <div class="results">
       <h1 ref={heading} tabIndex={-1}>
-        {summary.correct === summary.total ? 'Tutte giuste' : `${summary.correct} giuste su ${summary.total}`}
+        {summary.total > 0 && summary.correct === summary.total ? 'Tutte giuste' : `${summary.correct} giuste su ${summary.total}`}
       </h1>
       <p class="results-line">
-        {s.mode === 'mappa' && <>Hai fatto <strong>{summary.points} punti</strong> su {summary.total * 100}. </>}
+        {s.plan ? <PlanDone session={s} /> : <>
+                {s.mode === 'mappa' && <>Hai fatto <strong>{summary.points} punti</strong> su {summary.total * 100}. </>}
         {s.daily ? 'Sfida del giorno: precisione' : 'Precisione'} <strong>{summary.accuracy}%</strong> in modalità {info.name}.{' '}
         {isRecord ? <strong>Nuovo record!</strong> : best !== null ? `Il tuo record è ${best}%.` : ''}
         {!summary.countsForRecord && !s.review && s.mode !== 'carte' && ' Il record conta da 5 domande in su.'}
+        </>}
       </p>
       {s.daily && dailyResult.value && <div class="actions"><ShareDaily result={dailyResult.value} /></div>}
       <div class="actions">
@@ -346,8 +366,9 @@ function Results({ session: s }: { session: Session }) {
       <ul class="people">
         {s.questions.map((q, i) => {
           const answer = s.answers[i]!;
+          if (q.role) return null;
           return (
-            <li key={q.deputy.id}>
+            <li key={i}>
               <DeputyLink deputy={view(q.deputy.id)} class="person">
                 <DeputyLine deputy={view(q.deputy.id)} />
                 <span class="outcome" data-state={answer.correct ? 'giusto' : 'sbagliato'}>
@@ -359,6 +380,18 @@ function Results({ session: s }: { session: Session }) {
         })}
       </ul>
     </div>
+  );
+}
+
+function PlanDone({ session: s }: { session: Session }) {
+  const met = s.questions.filter((q) => q.role === 'presenta').length;
+  const left = plan.value.reviews.length;
+  return (
+    <>
+      <strong>Allenamento di oggi finito.</strong>{' '}
+      {met > 0 && `Hai conosciuto ${count(met, 'volto nuovo', 'volti nuovi')}. `}
+      {left > 0 ? `Restano ${count(left, 'ripasso', 'ripassi')}, se vuoi continuare.` : 'Torna domani per fissarli nella memoria.'}
+    </>
   );
 }
 

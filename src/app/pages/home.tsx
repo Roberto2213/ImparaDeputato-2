@@ -2,12 +2,15 @@ import { useMemo } from 'preact/hooks';
 import { MODES, modeInfo } from '../../quiz/modes.ts';
 import type { Mode, Skill } from '../../quiz/modes.ts';
 import { isDue, knowledge } from '../../quiz/progress.ts';
+import { planSize } from '../../quiz/plan.ts';
+import { addDays, streak } from '../../quiz/progress.ts';
+import { dueCalendar } from '../../quiz/reminder.ts';
 import { DAILY_ROUNDS, eligible, MAX_ROUNDS } from '../../quiz/session.ts';
 import { activeDeputies, dataset, deputiesBySeat, formatDate, seatMap } from '../state/data.ts';
 import { href } from '../state/router.ts';
 import { dailyResult, LIMITS, progress, quizSetup, selection, settings, today } from '../state/store.ts';
 import type { QuizSetup, Study } from '../state/store.ts';
-import { leave, pool, problem as currentProblem, resume, session, startDaily, startTraining, unfinished } from '../state/training.ts';
+import { EXTRA, leave, plan, pool, problem as currentProblem, resume, session, startDaily, startToday, startTraining, unfinished } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
 import { count, GroupSelect, OrganSelect, RegionSelect } from '../ui/bits.tsx';
 import { ShareDaily } from '../ui/share-daily.tsx';
@@ -35,13 +38,14 @@ export function Home() {
         <h1>Impara chi siede in Aula</h1>
         <p class="lead">Volti, gruppi e posti dei deputati della XIX legislatura.</p>
       </header>
-      <Strip />
+      <Today />
+      <Daily />
       <section class="home-board panel" aria-label="Quanti ne riconosci">
         <KnowledgeBoard skill={mode.skill} />
       </section>
       <form class="setup" onSubmit={(e) => { e.preventDefault(); if (!problem) startTraining(); }}>
         <fieldset class="modes">
-          <legend>Come vuoi allenarti</legend>
+          <legend>Oppure scegli tu come</legend>
           {MODES.map((m) => (
             <label key={m.id} class="mode">
               <input type="radio" name="modalita" value={m.id} checked={m.id === setup.mode} onChange={() => update({ mode: m.id })} />
@@ -68,14 +72,16 @@ export function Home() {
   );
 }
 
-/** Una cosa sola alla volta: la partita da riprendere oppure la sfida di oggi. */
-function Strip() {
+/** La cosa da fare adesso, con un tocco: riprendere la partita a metà o l'allenamento di oggi. */
+function Today() {
   const current = session.value;
   if (current && unfinished.value) {
     return (
-      <section class="strip" aria-label="Allenamento a metà">
-        <Icon name="allenati" />
-        <p><strong>Hai un allenamento a metà</strong> {modeInfo(current.mode).name}, {current.answers.length} su {current.questions.length}</p>
+      <section class="today" aria-label="Allenamento a metà">
+        <div>
+          <h2>Hai un allenamento a metà</h2>
+          <p>{current.plan ? 'Allenamento di oggi' : modeInfo(current.mode).name}, {current.answers.length} su {current.questions.length}</p>
+        </div>
         <div class="actions">
           <button type="button" class="btn btn-primary" onClick={resume}>Riprendi</button>
           <button type="button" class="btn btn-outline-primary" onClick={leave}>Lascia</button>
@@ -83,6 +89,37 @@ function Strip() {
       </section>
     );
   }
+  const { reviews, fresh } = plan.value;
+  const day = today();
+  const run = streak(progress.value, day);
+  const left = activeDeputies.value.filter((d) => !progress.value.cards[d.id]?.volto).length;
+  if (planSize(plan.value)) {
+    // Un volto nuovo sono due passi: la presentazione e la domanda.
+    const minutes = Math.max(1, Math.round(((reviews.length + fresh.length * 2) * 8) / 60));
+    const parts = [reviews.length > 0 && count(reviews.length, 'ripasso', 'ripassi'), fresh.length > 0 && count(fresh.length, 'volto nuovo', 'volti nuovi')].filter(Boolean);
+    return (
+      <section class="today" aria-label="Allenamento di oggi">
+        <div>
+          <h2>Allenamento di oggi</h2>
+          <p>{parts.join(' e ')}, circa {count(minutes, 'minuto', 'minuti')}{run > 1 && `. Studi da ${run} giorni di fila`}</p>
+        </div>
+        <button type="button" class="btn btn-primary" onClick={() => startToday()}>Comincia</button>
+      </section>
+    );
+  }
+  const tomorrow = dueCalendar(progress.value, activeDeputies.value.map((d) => d.id), addDays(day, 1)).counts[0]!;
+  return (
+    <section class="today" data-fatto="" aria-label="Allenamento di oggi">
+      <div>
+        <h2>Per oggi hai finito</h2>
+        <p>{tomorrow ? `Domani hai ${count(tomorrow, 'deputato', 'deputati')} da ripassare` : 'Domani niente ripassi'}{run > 1 && `. Studi da ${run} giorni di fila`}</p>
+      </div>
+      {left > 0 && <button type="button" class="btn btn-outline-primary" onClick={() => startToday(EXTRA)}>Altri {Math.min(EXTRA, left)} volti</button>}
+    </section>
+  );
+}
+
+function Daily() {
   const done = dailyResult.value?.day === today() ? dailyResult.value : null;
   return (
     <section class="strip" aria-label="Sfida del giorno">

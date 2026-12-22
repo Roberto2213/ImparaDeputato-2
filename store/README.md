@@ -17,6 +17,9 @@ Impara a riconoscere i deputati della Repubblica: il volto, il gruppo parlamenta
 
 ImparaDeputato è un progetto didattico INDIPENDENTE. Non è un'app della Camera dei deputati, non la rappresenta e non è collegata ad alcun ente pubblico o partito.
 
+ALLENAMENTO DI OGGI
+Pochi minuti al giorno: ti presenta volti nuovi, te li richiede poco dopo e riporta chi stai per dimenticare.
+
 OTTO MODI DI ALLENARSI
 • Carte: guarda la foto, prova a ricordare, gira la carta
 • Classica: vedi la foto, scegli il nome

@@ -75,7 +75,7 @@ function Card({ deputy }: { deputy: DeputyView }) {
               )}
             </div>
           )}
-          <Note id={deputy.id} />
+          <Note deputy={deputy} />
           <footer>
             {(__APP__ || 'share' in navigator) && <button class="btn btn-outline-primary" type="button" onClick={() => void share(deputy)}><Icon name="condividi" /> Condividi</button>}
             <a href={officialPage(deputy.id)} target="_blank" rel="noopener">Scheda sul sito della Camera <Icon name="fuori" /></a>
@@ -88,9 +88,9 @@ function Card({ deputy }: { deputy: DeputyView }) {
 }
 
 /** Un aggancio per la memoria: ricompare dopo ogni risposta e nelle carte. Si salva mentre si scrive. */
-const Note = ({ id }: { id: string }) => (
+const Note = ({ deputy: { id, gender } }: { deputy: DeputyView }) => (
   <div class="card-note field">
-    <label for="appunto">Il tuo appunto per ricordarlo</label>
+    <label for="appunto">Il tuo appunto per {gender === 'f' ? 'ricordarla' : 'ricordarlo'}</label>
     <textarea
       class="form-control" id="appunto" name="appunto" rows={2} maxLength={MAX_NOTE} defaultValue={progress.peek().notes[id] ?? ''}
       placeholder="Per esempio: occhiali tondi, siede in prima fila" onInput={(e) => (progress.value = writeNote(progress.value, id, e.currentTarget.value))}

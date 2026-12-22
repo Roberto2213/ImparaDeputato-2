@@ -12,6 +12,12 @@ const steps = (): [title: string, body: ComponentChildren][] => [
       <p>È un progetto indipendente: non rappresenta la Camera dei deputati né altri enti pubblici.</p>
     </>
   )],
+  ['Allenamento di oggi', (
+    <>
+      <p>È il modo più rapido per imparare: tocca “Comincia” in cima alla pagina, bastano pochi minuti al giorno.</p>
+      <p>Ti presenta alcuni volti nuovi e te li chiede poco dopo. Riporta chi devi ripassare e chi hai appena sbagliato. Quando conosci bene un volto, ti chiede di scriverne il cognome.</p>
+    </>
+  )],
   ['Otto modi di allenarti', (
     <dl class="tour-modes">
       {MODES.map((m) => <div key={m.id}><dt>{m.name} <span>{m.level}</span></dt><dd>{m.description}</dd></div>)}
@@ -21,7 +27,7 @@ const steps = (): [title: string, body: ComponentChildren][] => [
     <>
       <p>Sotto le modalità scegli gruppo, commissione, regione, chi non hai ancora imparato, quante domande fare e in quanto tempo.</p>
       <p>Con “Selezione personale” ti alleni solo sui deputati che scegli tu. Poi tocca “Inizia”.</p>
-      <p>In cima trovi la sfida del giorno: dieci volti, uguali per tutti.</p>
+      <p>C'è anche la sfida del giorno: dieci volti, uguali per tutti.</p>
     </>
   )],
   ['Ripasso e progressi', (

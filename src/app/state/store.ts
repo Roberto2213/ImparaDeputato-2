@@ -33,6 +33,7 @@ function stored<T>(key: string, parse: (raw: unknown) => T): Signal<T> {
   return value;
 }
 
+export const NEW_PER_DAY = [0, 5, 10, 20, 30];
 export type Theme = 'sistema' | 'chiaro' | 'scuro';
 
 export interface Settings {
@@ -42,6 +43,8 @@ export interface Settings {
   autoNext: boolean;
   /** Risposte esatte di fila perché un deputato conti come imparato. */
   learnAfter: number;
+  /** Volti nuovi nell'allenamento di oggi. */
+  newPerDay: number;
   /** Le tre voci che seguono valgono solo nell'app Android. */
   reminder: boolean;
   /** Ora del promemoria, HH:MM. */
@@ -58,6 +61,7 @@ export const settings = stored<Settings>('preferenze', (raw) => {
     sounds: r['sounds'] !== false,
     autoNext: r['autoNext'] === true,
     learnAfter: Number.isInteger(r['learnAfter']) && (r['learnAfter'] as number) >= 1 && (r['learnAfter'] as number) <= MAX_LEARNED ? (r['learnAfter'] as number) : DEFAULT_LEARNED,
+    newPerDay: NEW_PER_DAY.includes(r['newPerDay'] as number) ? (r['newPerDay'] as number) : 10,
     reminder: r['reminder'] === true,
     reminderTime: typeof r['reminderTime'] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r['reminderTime']) ? r['reminderTime'] : '18:00',
     vibration: r['vibration'] !== false,
@@ -115,7 +119,12 @@ export const dailyResult = stored<DailyResult | null>('sfida', (raw) => {
   return typeof r['day'] === 'string' && Array.isArray(r['answers']) ? { day: r['day'], answers: r['answers'].map((a) => a === true) } : null;
 });
 
-export const today = (): string => dayKey(new Date());
+const clock = signal(dayKey(new Date()));
+const checkDay = () => (clock.value = dayKey(new Date()));
+document.addEventListener('visibilitychange', checkDay);
+setInterval(checkDay, 60_000);
+/** Il giorno di oggi. Chi lo usa si aggiorna da solo a mezzanotte, o riaprendo l'app il giorno dopo. */
+export const today = (): string => (clock.value, dayKey(new Date()));
 
 export function noteAnswer(id: string, skill: Skill, correct: boolean): void {
   progress.value = recordAnswer(progress.value, id, skill, correct, today());

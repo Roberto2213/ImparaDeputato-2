@@ -16,7 +16,6 @@ export function Photo({ deputy, alt = '', lazy = false, priority = false }: Prop
   const missing = failed === deputy.photoUrl;
   return (
     <span class="photo">
-      <svg viewBox="0 0 96 128" aria-hidden="true"><circle cx="48" cy="50" r="21" /><path d="M10 128c0-27 17-42 38-42s38 15 38 42Z" /></svg>
       {missing ? (
         alt && <span class="visually-hidden">{alt} (foto non disponibile)</span>
       ) : (

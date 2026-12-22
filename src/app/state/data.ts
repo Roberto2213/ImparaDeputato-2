@@ -94,13 +94,13 @@ export interface Filter {
 
 /** Ogni parola cercata deve comparire all'inizio di una parola del deputato: "bos iv" trova Boschi, IV-CR. */
 export function filterDeputies(list: DeputyView[], { text = '', group = '', organ = '', region = '', ended = false }: Filter): DeputyView[] {
-  const words = fold(text).split(/[^a-z0-9+]+/).filter(Boolean);
+  const words = fold(text).split(/[^a-z0-9+]+/).filter(Boolean).map((w) => new RegExp(`[^a-z0-9]${w.replaceAll('+', '\\+')}`));
   return list.filter((d) =>
     (ended || d.active) &&
     (!group || d.family === group) &&
     (!region || d.region === region) &&
     (!organ || d.organs.some((m) => m.o === organ)) &&
-    words.every((w) => new RegExp(`[^a-z0-9]${w.replace('+', '\\+')}`).test(d.haystack)));
+    words.every((w) => w.test(d.haystack)));
 }
 
 /** I due posti più vicini, per ricordare chi siede accanto a chi. */
@@ -114,6 +114,15 @@ export function neighbours(d: Deputy, count = 2): DeputyView[] {
     .sort((a, b) => a.far - b.far)
     .slice(0, count)
     .map(({ seat }) => deputiesBySeat.value.get(seat)!);
+}
+
+/** Quanto è facile averlo già sentito nominare: guida la Camera o un gruppo, presiede una commissione, ha un incarico. */
+export function prominence(d: Deputy): number {
+  const roles = d.organs.filter((m) => m.r);
+  const leads = (m: { r?: string }) => m.r === 'Presidente';
+  const top = roles.some((m) => organsById.value.get(m.o)?.kind === 'presidenza' && leads(m));
+  if (top || /^Presidente/.test(d.groupRole ?? '')) return 3;
+  return roles.some(leads) ? 2 : roles.length || d.groupRole ? 1 : 0;
 }
 
 const dateFormat = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });

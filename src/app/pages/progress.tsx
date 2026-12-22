@@ -2,7 +2,7 @@ import { useRef, useState } from 'preact/hooks';
 import { MODE_FOR, MODES, SKILL_LABEL, SKILLS } from '../../quiz/modes.ts';
 import type { Skill } from '../../quiz/modes.ts';
 import { addDays, emptyProgress, isDue, knowledge, parseProgress, streak } from '../../quiz/progress.ts';
-import { activeDeputies, deputiesById, familyList } from '../state/data.ts';
+import { activeDeputies, deputiesById, familyList, formatDate } from '../state/data.ts';
 import { progress, quizSetup, today, settings } from '../state/store.ts';
 import { startReview } from '../state/training.ts';
 import { count, DeputyLine, DeputyLink } from '../ui/bits.tsx';
@@ -34,6 +34,9 @@ export function ProgressPage() {
   const days = Array.from({ length: DAYS }, (_, i) => addDays(day, i - DAYS + 1));
   const most = Math.max(10, ...days.map((d) => data.days[d]?.[0] ?? 0));
   const run = streak(data, day);
+  // A questo ritmo, quando si saranno incontrati tutti almeno una volta.
+  const unseen = people.filter((d) => !data.cards[d.id]?.volto).length;
+  const pace = settings.value.newPerDay;
   const started = Object.keys(data.cards).length > 0;
   const saved = started || Object.keys(data.notes).length > 0;
 
@@ -58,6 +61,9 @@ export function ProgressPage() {
               <button type="button" class="btn btn-primary" onClick={() => review(due.sort((a, b) => card(a.id)!.due.localeCompare(card(b.id)!.due)).slice(0, 20).map((d) => d.id))}>
                 Ripassa {due.length > 20 ? 'i primi 20' : 'ora'}
               </button>
+            )}
+            {skill === 'volto' && unseen > 0 && pace > 0 && (
+              <p>Ti mancano {count(unseen, 'volto', 'volti')} da incontrare: con {pace} al giorno li avrai visti tutti entro il {formatDate(addDays(day, Math.ceil(unseen / pace)))}.</p>
             )}
           </section>
           <section class="panel">
