@@ -2,12 +2,13 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { secure, SITE, updateSites } from './src/core/sites.ts';
 
 /** Percorso del sito: "/" su un dominio proprio, "/nome-repo/" su GitHub Pages. */
 const base = `/${(process.env['BASE_PATH'] ?? '').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
 
 /** Indirizzo pubblico del sito, da cui l'app Android prende le versioni nuove. */
-const site = (process.env['SITE_URL'] || 'https://roberto2213.github.io/ImparaDeputato-2').replace(/\/$/, '');
+const site = secure(process.env['SITE_URL'] || SITE);
 
 /** Versione dell'app Android (versionCode in android/app/build.gradle) che il sito richiede: va alzata solo aggiungendo componenti nativi. */
 const MIN_SHELL = 1;
@@ -30,7 +31,7 @@ const contentPolicy = (app: boolean): Plugin => ({
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${hash(m[1]!, 'base64')}'`);
       const policy = [
         "default-src 'self'", `script-src 'self' ${inline.join(' ')}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:",
-        `connect-src 'self' ${app ? new URL(site).origin : 'https://api.github.com'}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+        `connect-src 'self' ${app ? updateSites(site).map((s) => new URL(s).origin).join(' ') : `https://api.github.com ${SITE}`}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'",
       ].join('; ');
       return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
     },

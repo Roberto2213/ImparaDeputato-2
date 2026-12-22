@@ -1,6 +1,6 @@
 /**
  * Solo nell'app Android. L'app contiene il sito com'era quando è stata costruita; a ogni apertura guarda se
- * su GitHub Pages c'è una versione diversa (codice o dati), la scarica e la usa dall'avvio successivo.
+ * sul sito c'è una versione diversa (codice o dati), la scarica e la usa dall'avvio successivo.
  * Se una versione scaricata non riesce a partire, il componente nativo torna da solo a quella di prima.
  */
 import { App } from '@capacitor/app';
@@ -9,6 +9,7 @@ import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { effect } from '@preact/signals';
+import { updateSites } from '../../core/sites.ts';
 import { dataset } from './data.ts';
 import { startDevice } from './device.ts';
 import { settings } from './store.ts';
@@ -53,8 +54,21 @@ let running: Promise<Outcome> | null = null;
 /** Più richieste insieme (avvio, ritorno all'app, pulsante) fanno un solo controllo. */
 export const checkRelease = (): Promise<Outcome> => (running ??= findRelease().finally(() => (running = null)));
 
+/** L'ultima versione pubblicata e il sito da cui arriva: il primo che risponde. */
+async function latest(): Promise<[RemoteRelease, site: string]> {
+  let problem: unknown;
+  for (const site of updateSites(__SITE__)) {
+    try {
+      return [await getJson<RemoteRelease>(`${site}/app/versione.json`), site];
+    } catch (error) {
+      problem = error;
+    }
+  }
+  throw problem;
+}
+
 async function findRelease(): Promise<Outcome> {
-  const [installed, remote] = await Promise.all([getJson<Release>('/versione.json'), getJson<RemoteRelease>(`${__SITE__}/app/versione.json`)]);
+  const [installed, [remote, site]] = await Promise.all([getJson<Release>('/versione.json'), latest()]);
   if (installed.versione === remote.versione) return { state: 'aggiornata' };
   if (Number((await App.getInfo()).build) < remote.guscio) return { state: 'app-vecchia' };
   const { bundles } = await CapacitorUpdater.list();
@@ -63,7 +77,7 @@ async function findRelease(): Promise<Outcome> {
   let bundle = bundles.find((b) => b.version === remote.versione && (b.status === 'pending' || b.status === 'success'));
   if (!bundle) {
     try {
-      bundle = await CapacitorUpdater.download({ url: `${__SITE__}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
+      bundle = await CapacitorUpdater.download({ url: `${site}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
     } catch (error) {
       // Il sito risponde, è lo scaricamento del telefono a non andare: non va detto che manca la rete.
       return { state: 'non-scaricata', code: (error as { code?: string }).code };

@@ -4,6 +4,7 @@ import './styles/bootstrap-italia.scss';
 import './styles/main.css';
 import { dataset, loadData, loadError, seatMap } from './state/data.ts';
 import { startInstall } from './state/install.ts';
+import { moveIn, moveOut } from './state/move.ts';
 import { startOffline } from './state/offline.ts';
 import { href, path, startRouter } from './state/router.ts';
 import { Groups } from './pages/groups.tsx';
@@ -55,8 +56,12 @@ function App() {
   return <Shell>{dataset.value && seatMap.value ? <Page key={path.value} /> : <p role="status" class="loading">Carico i deputati…</p>}</Shell>;
 }
 
-startRouter();
-if (!__APP__) startInstall();
-render(<App />, document.getElementById('app')!);
-void loadData();
-startOffline();
+// Se sono appena arrivati i dati dal vecchio indirizzo la pagina riparte, e non c'è nulla da mostrare.
+if (__APP__ || !(await moveIn())) {
+  startRouter();
+  if (!__APP__) startInstall();
+  render(<App />, document.getElementById('app')!);
+  void loadData();
+  startOffline();
+  if (!__APP__) void moveOut();
+}
