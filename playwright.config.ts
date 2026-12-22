@@ -10,12 +10,12 @@ export default defineConfig({
   retries: process.env['CI'] ? 1 : 0,
   reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:4173${BASE}`, locale: 'it-IT', trace: 'on-first-retry',
-    // Le prove partono da chi il tutorial l'ha già visto; il tutorial ha la sua (tutorial.spec.ts).
+    // Le prove partono da chi la guida l'ha già vista; la guida ha le sue (guida.spec.ts).
     storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'tutorial', value: 'visto' }] }] },
   },
   projects: [
     { name: 'computer', use: { ...devices['Desktop Chrome'] } },
-    { name: 'telefono', use: { ...devices['Pixel 7'] }, testMatch: /(allenamento|aggiunte|pagine)\.spec\.ts/ },
+    { name: 'telefono', use: { ...devices['Pixel 7'] }, testMatch: /(allenamento|aggiunte|pagine|guida)\.spec\.ts/ },
   ],
   webServer: {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',

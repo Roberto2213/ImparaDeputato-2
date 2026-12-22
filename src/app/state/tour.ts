@@ -1,4 +1,4 @@
-/** Tutorial: si apre da solo la prima volta sulla pagina iniziale, poi solo su richiesta dalle impostazioni. */
+/** Guida: si apre da solo la prima volta sulla pagina iniziale, poi solo su richiesta dalle impostazioni. */
 import { signal } from '@preact/signals';
 
 const KEY = 'tutorial';

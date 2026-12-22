@@ -3,6 +3,7 @@ import { useEffect } from 'preact/hooks';
 import './styles/bootstrap-italia.scss';
 import './styles/main.css';
 import { dataset, loadData, loadError, seatMap } from './state/data.ts';
+import { startInstall } from './state/install.ts';
 import { startOffline } from './state/offline.ts';
 import { href, path, startRouter } from './state/router.ts';
 import { Groups } from './pages/groups.tsx';
@@ -55,6 +56,7 @@ function App() {
 }
 
 startRouter();
+if (!__APP__) startInstall();
 render(<App />, document.getElementById('app')!);
 void loadData();
 startOffline();

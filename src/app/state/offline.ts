@@ -1,4 +1,4 @@
-/** App installabile, uso senza rete e salvataggio delle foto. */
+/** Uso senza rete e salvataggio delle foto. */
 import { signal } from '@preact/signals';
 import type { Outcome } from './native.ts';
 import { loadData } from './data.ts';
@@ -19,20 +19,11 @@ const noteOutcome = (outcome: Outcome): void => {
 };
 /** Che cosa sa fare l'app Android installata; nel sito resta tutto falso. */
 export const nativeFeatures = signal({ reminder: false, vibration: false, widget: false });
-export const installPrompt = signal<InstallPromptEvent | null>(null);
 export const savedPhotos = signal(0);
-
-interface InstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-}
 
 let registration: ServiceWorkerRegistration | undefined;
 
 export function startOffline(): void {
-  addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    installPrompt.value = e as InstallPromptEvent;
-  });
   void countPhotos();
   if (__APP__) void import('./native.ts').then(({ startNative }) => startNative(noteOutcome));
   if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
@@ -87,11 +78,6 @@ export async function checkForUpdate(): Promise<string> {
     return 'Non riesco a controllare: sembra che non ci sia connessione.';
   }
   return updateReady.value || registration.installing ? "C'è una nuova versione: la trovi nell'avviso in basso." : "L'app è già aggiornata.";
-}
-
-export async function installApp(): Promise<void> {
-  await installPrompt.value?.prompt();
-  installPrompt.value = null;
 }
 
 async function countPhotos(): Promise<void> {

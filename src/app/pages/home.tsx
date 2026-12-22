@@ -13,6 +13,7 @@ import type { QuizSetup, Study } from '../state/store.ts';
 import { EXTRA, leave, plan, pool, problem as currentProblem, resume, session, startDaily, startToday, startTraining, unfinished } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
 import { count, GroupSelect, OrganSelect, RegionSelect } from '../ui/bits.tsx';
+import { InstallInvite } from '../ui/install.tsx';
 import { ShareDaily } from '../ui/share-daily.tsx';
 import { Icon } from '../ui/icon.tsx';
 import type { IconName } from '../ui/icon.tsx';
@@ -39,7 +40,10 @@ export function Home() {
         <p class="lead">Volti, gruppi e posti dei deputati della XIX legislatura.</p>
       </header>
       <Today />
-      <Daily />
+      <div class="home-more">
+        <Daily />
+        <InstallInvite />
+      </div>
       <section class="home-board panel" aria-label="Quanti ne riconosci">
         <KnowledgeBoard skill={mode.skill} />
       </section>

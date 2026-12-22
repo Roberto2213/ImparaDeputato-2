@@ -29,6 +29,8 @@
     dialog[open] { animation: sali .3s cubic-bezier(.2, .7, .2, 1) backwards; }
   }
 
+  dialog.guide[open] { animation: appari .25s ease-out; }
+  .guide-light { transition: inset .25s, width .25s, height .25s; }
   .tour-step { animation: entra .25s ease-out backwards; }
 
   /* Il tocco si sente */

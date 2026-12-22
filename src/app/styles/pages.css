@@ -186,3 +186,9 @@ main > h1 + p { margin: -.5rem 0 1rem; }
 .today :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .today[data-fatto] { background: light-dark(#00593b, #0f3f30); }
 .by-group :is(td, tbody th) { vertical-align: middle; }
+
+.home-more { display: grid; gap: .75rem; }
+.install img { flex: none; border-radius: 8px; }
+.install .actions { flex-wrap: nowrap; align-items: center; }
+.install > p { flex-basis: 7rem; }
+.install .btn { padding-inline: 1rem; }

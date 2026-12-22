@@ -144,20 +144,41 @@ dialog::backdrop { background: rgb(0 20 41 / .7); overflow: hidden; overscroll-b
   .card-body { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; padding-block: 1.5rem; }
 }
 
-/* Tutorial */
-dialog:has(> .tour) { width: min(30rem, 100% - 2rem); }
-.tour { display: grid; gap: 1rem; padding: 1.25rem; }
-.tour-count { color: var(--tenue); font-size: .9375rem; padding-right: 3rem; }
-.tour-step { display: grid; gap: .75rem; }
+/* Guida: la pagina si scurisce tranne la parte di cui si parla */
+dialog.guide { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: var(--sopra) 0 var(--sotto); border-radius: 0; background: none; overflow: hidden; }
+dialog.guide::backdrop { background: none; }
+.guide-light { position: absolute; border-radius: 6px; outline: 3px solid #ffd35c; box-shadow: 0 0 0 200vmax rgb(0 20 41 / .72); }
+.guide-light[data-vuoto] { inset: 50% auto auto 50%; width: 0; height: 0; outline: none; }
+.tour {
+  position: absolute; display: grid; gap: .75rem; width: min(25rem, 100% - 1.5rem); max-height: calc(100% - 1.5rem); padding: .75rem 1.125rem 1.125rem;
+  border-radius: 6px; background: var(--piano); box-shadow: 0 .5rem 2rem rgb(0 10 30 / .4); overflow: auto; overscroll-behavior: contain;
+}
+.guide-top { display: grid; grid-template-columns: 1fr auto; align-items: center; color: var(--tenue); font-size: .9375rem; }
+.guide-top .btn-icona { margin-right: -.625rem; }
+.guide-top progress { grid-column: 1 / -1; appearance: none; width: 100%; height: .25rem; border: 0; border-radius: 2px; background: var(--linea); overflow: hidden; }
+.guide-top progress::-webkit-progress-bar { background: var(--linea); }
+.guide-top progress::-webkit-progress-value { background: var(--blu); }
+.guide-top progress::-moz-progress-bar { background: var(--blu); }
+.tour-step { display: grid; gap: .625rem; }
 .tour-step h2 { font-size: 1.375rem; line-height: 1.25; }
-.tour-step h2:focus { outline: none; }
-.tour-modes { display: grid; gap: .625rem; }
-.tour-modes dt span { color: var(--tenue); font-weight: 400; font-size: .875rem; }
-.tour-modes dd { font-size: .9375rem; line-height: 1.35; }
-.tour-actions { display: flex; justify-content: space-between; gap: .75rem; }
+.tour-step h2:is(:focus, :focus-visible) { outline: none !important; box-shadow: none !important; }
+.tour-step p { line-height: 1.45; }
+.guide-modes { display: grid; gap: .375rem; }
+.guide-modes dt { line-height: 1.3; }
+.guide-modes dt span { color: var(--tenue); font-weight: 400; font-size: .875rem; }
+.guide-modes dd { font-size: .9375rem; line-height: 1.3; }
+.tour-actions { position: sticky; bottom: -1.125rem; margin-bottom: -1.125rem; padding: .25rem 0 1.125rem; display: flex; justify-content: space-between; gap: .75rem; background: var(--piano); }
 .tour-actions .btn { min-height: 3rem; min-width: 7rem; }
+
+/* Istruzioni per installare */
+dialog:has(> .install-steps) { width: min(30rem, 100% - 2rem); }
+.install-steps { display: grid; gap: 1rem; padding: 1.25rem; }
+.install-steps h2 { padding-right: 3rem; font-size: 1.375rem; }
+.install-steps ol { display: grid; gap: .625rem; padding-left: 1.5rem; list-style: decimal; }
 @media (width < 40rem) {
-  dialog:has(> .tour) { width: 100%; }
+  dialog:has(> .install-steps) { width: 100%; }
+  /* Resta spazio per vedere la parte illuminata: il testo lungo scorre. */
+  .guide-light:not([data-vuoto]) + .tour { max-height: 66%; }
 }
 
 .card-note { grid-column: 1 / -1; padding: 0 var(--card-gap) 1.25rem; background: var(--piano); }

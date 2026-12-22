@@ -162,7 +162,7 @@ function Backup({ started }: { started: boolean }) {
     setMessage('Progressi ripristinati.');
   };
   return (
-    <section class="panel">
+    <section class="panel backup">
       <h2>Copia dei progressi</h2>
       <p>I progressi e gli appunti stanno solo su questo dispositivo. Salvane una copia per portarli su un altro.</p>
       <div class="actions">
