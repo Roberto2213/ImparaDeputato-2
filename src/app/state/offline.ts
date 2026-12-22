@@ -77,7 +77,10 @@ export async function checkForUpdate(): Promise<string> {
   try {
     await registration.update();
   } catch {
-    return 'Non riesco a controllare: sembra che non ci sia connessione.';
+    // Con la rete attiva il problema è altrove: per esempio il sito ha cambiato indirizzo, e un sito installato non può seguirlo.
+    return navigator.onLine
+      ? "La rete c'è, ma il sito non risponde al controllo. Riprova più tardi oppure apri imparadeputati.it dal browser."
+      : "Non riesco a controllare: non c'è connessione.";
   }
   return updateReady.value || registration.installing ? "C'è una nuova versione: la trovi nell'avviso in basso." : "L'app è già aggiornata.";
 }
