@@ -36,9 +36,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: npm ci
       - name: Compila l'app di prova
-        run: npm run build:app && npx cap sync android && cd android && ./gradlew assembleDebug --console=plain
+        run: |
+          keytool -genkeypair -keystore "$CHIAVE_FILE" -storetype PKCS12 -alias imparadeputato -keyalg RSA -validity 1 -dname CN=prova -storepass "$CHIAVE_PASSWORD"
+          npm run build:app && npx cap sync android && (cd android && ./gradlew assembleRelease --console=plain)
+          export SITE_URL=http://localhost:8099
+          npm run build:app && npx cap sync android && (cd android && ./gradlew assembleDebug --console=plain)
         env:
-          SITE_URL: http://localhost:8099
+          CHIAVE_FILE: ${{ runner.temp }}/prova.jks
+          CHIAVE_PASSWORD: solo-per-la-prova
       - name: Attiva l'accelerazione dell'emulatore
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

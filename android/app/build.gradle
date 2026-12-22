@@ -31,15 +31,10 @@ android {
         }
     }
     buildTypes {
-        // Compressa come quella vera, così la prova nell'emulatore vale anche per l'APK distribuito.
-        debug {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
         release {
             if (System.getenv('CHIAVE_FILE')) signingConfig signingConfigs.release
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Con la compressione del codice l'app si chiude all'avvio.
+            minifyEnabled false
         }
     }
 }

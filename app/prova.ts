@@ -12,6 +12,8 @@ import type { Page } from '@playwright/test';
 const PORT = 8099;
 const PKG = 'io.github.roberto2213.imparadeputato';
 const APK = 'android/app/build/outputs/apk/debug/app-debug.apk';
+/** Stesso codice dell'APK distribuito, firmato con una chiave qualsiasi. */
+const FINAL = 'android/app/build/outputs/apk/release/app-release.apk';
 const PUBLIC = 'test-results/app/sito';
 const SHOTS = 'test-results/app/schermate';
 for (const dir of [PUBLIC, SHOTS]) mkdirSync(dir, { recursive: true });
@@ -70,9 +72,19 @@ async function search(page: Page, name: string, found: number): Promise<void> {
 
 try {
   execFileSync('adb', ['reverse', `tcp:${PORT}`, `tcp:${PORT}`]);
-  await device.installApk(readFileSync(APK));
-
   console.log((await shell('dumpsys webviewupdate')).split('\n').find((l) => l.includes('Current WebView')));
+  // L'APK distribuito non si può ispezionare: si controlla che si apra, resti aperto e mostri la pagina.
+  step('Avvio dell\'APK definitivo');
+  await device.installApk(readFileSync(FINAL));
+  await shell('logcat -c');
+  await shell(`am start -W -n ${PKG}/.MainActivity`);
+  await wait(15_000);
+  expect((await shell(`pidof ${PKG}`)).trim(), 'l\'app è aperta').not.toBe('');
+  expect(await shell('dumpsys activity activities')).toMatch(new RegExp(`ResumedActivity.*${PKG}`));
+  await picture('definitivo');
+  await shell(`pm uninstall ${PKG}`);
+
+  await device.installApk(readFileSync(APK));
   step('Primo avvio, senza versioni sul server');
   let page = await open();
   await expect(page.locator('h1')).toHaveText('Impara chi siede in Aula', { timeout: 60_000 });
@@ -162,6 +174,6 @@ try {
   console.error(error);
   console.error('Richieste al server:', requests);
   await picture('errore').catch(() => {});
-  console.error((await shell('logcat -d -t 6000')).split('\n').filter((l) => /Capacitor|Capgo|AndroidRuntime/i.test(l)).slice(-120).join('\n'));
+  console.error((await shell('logcat -d -t 6000')).split('\n').filter((l) => /Capacitor\/Console|AndroidRuntime|FATAL/.test(l)).slice(-120).join('\n'));
   process.exit(1);
 }
