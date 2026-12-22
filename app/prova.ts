@@ -151,6 +151,6 @@ try {
   console.error(error);
   console.error('Richieste al server:', requests);
   await picture('errore').catch(() => {});
-  console.error((await shell('logcat -d -t 400')).split('\n').filter((l) => /Capacitor|Capgo|chromium|AndroidRuntime/i.test(l)).slice(-120).join('\n'));
+  console.error((await shell('logcat -d -t 6000')).split('\n').filter((l) => /Capacitor|Capgo|AndroidRuntime/i.test(l)).slice(-120).join('\n'));
   process.exit(1);
 }

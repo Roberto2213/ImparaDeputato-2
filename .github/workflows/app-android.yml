@@ -48,6 +48,17 @@ jobs:
           profile: pixel_7
           disable-animations: true
           script: node app/prova.ts
+      - name: Schermate nel registro
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob('test-results/app/schermate/*.png')):
+              i = Image.open(f).convert('RGB'); i.thumbnail((540, 1200)); b = io.BytesIO(); i.save(b, 'JPEG', quality=70)
+              print('IMG', f.split('/')[-1], base64.b64encode(b.getvalue()).decode())
+          PY
       - name: Conserva le schermate
         if: always()
         uses: actions/upload-artifact@v7
