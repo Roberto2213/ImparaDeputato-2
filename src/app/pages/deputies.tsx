@@ -2,7 +2,7 @@ import { deputies, filterDeputies } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { goBack, href, navigate, route, withQuery } from '../state/router.ts';
 import { quizSetup, selection } from '../state/store.ts';
-import { count, DeputyLine, DeputyLink, GroupSelect, OrganSelect, Plate } from '../ui/bits.tsx';
+import { count, DeputyLine, DeputyLink, GroupSelect, OrganSelect, Plate, RegionSelect } from '../ui/bits.tsx';
 import { Icon } from '../ui/icon.tsx';
 
 /** I filtri stanno nell'indirizzo: la ricerca si può condividere e resta tornando indietro. */
@@ -11,7 +11,7 @@ const setFilter = (key: string, value: string) => navigate(withQuery({ [key]: va
 function useFilters() {
   const { query } = route.value;
   const filter = {
-    text: query.get('cerca') ?? '', group: query.get('gruppo') ?? '', organ: query.get('commissione') ?? '', ended: query.get('cessati') === 'si',
+    text: query.get('cerca') ?? '', group: query.get('gruppo') ?? '', organ: query.get('commissione') ?? '', region: query.get('regione') ?? '', ended: query.get('cessati') === 'si',
   };
   return { filter, found: filterDeputies(deputies.value, filter) };
 }
@@ -30,6 +30,7 @@ function Filters({ filter, withEnded = false }: { filter: ReturnType<typeof useF
         </div>
         <GroupSelect id="filtro-gruppo" value={filter.group} onChange={(v) => setFilter('gruppo', v)} />
         <OrganSelect id="filtro-commissione" value={filter.organ} onChange={(v) => setFilter('commissione', v)} />
+        <RegionSelect id="filtro-regione" value={filter.region} onChange={(v) => setFilter('regione', v)} />
         {withEnded && (
           <label class="check">
             <input class="form-check-input" type="checkbox" name="cessati" checked={filter.ended} onChange={(e) => setFilter('cessati', e.currentTarget.checked ? 'si' : '')} />
@@ -50,7 +51,7 @@ export function Deputies() {
   return (
     <>
       <div class="page-band">
-        <h1>Deputati</h1>
+        <div class="title-row"><h1>Deputati</h1><a href={href('/gruppi')}>Gruppi e commissioni</a></div>
         <Filters filter={filter} withEnded />
       </div>
       <p role="status" class="found">{count(found.length, 'deputato', 'deputati')}</p>

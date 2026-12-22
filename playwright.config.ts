@@ -15,7 +15,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'computer', use: { ...devices['Desktop Chrome'] } },
-    { name: 'telefono', use: { ...devices['Pixel 7'] }, testMatch: /(allenamento|pagine)\.spec\.ts/ },
+    { name: 'telefono', use: { ...devices['Pixel 7'] }, testMatch: /(allenamento|aggiunte|pagine)\.spec\.ts/ },
   ],
   webServer: {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',

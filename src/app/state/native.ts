@@ -98,6 +98,9 @@ export async function startNative(onOutcome: (outcome: Outcome) => void): Promis
   check();
 }
 
+export const shareText = (text: string): Promise<void> =>
+  Share.share({ text }).then(() => {}, () => { /* chiuso senza scegliere */ });
+
 export const shareLink = (title: string, url: string): Promise<void> =>
   Share.share({ title, url }).then(() => {}, () => { /* chiuso senza scegliere */ });
 

@@ -7,7 +7,7 @@ test('il tutorial si apre la prima volta, si sfoglia e si può rivedere', async 
   const tour = page.getByRole('dialog');
   await expect(tour).toContainText('Passo 1 di 5');
   await tour.getByRole('button', { name: 'Avanti' }).click();
-  await expect(tour.locator('.tour-modes dt')).toHaveCount(6);
+  await expect(tour.locator('.tour-modes dt')).toHaveCount(8);
   await tour.getByRole('button', { name: 'Indietro' }).click();
   for (let i = 0; i < 4; i++) await tour.getByRole('button', { name: 'Avanti' }).click();
   await tour.getByRole('button', { name: 'Ho capito' }).click();

@@ -2,6 +2,7 @@
  * Ripetizione dilazionata (metodo Leitner): chi sai torna sempre più di rado, chi sbagli torna subito.
  * Tutto resta nel dispositivo di chi studia.
  */
+import { SKILLS } from './modes.ts';
 import type { Mode, Skill } from './modes.ts';
 
 /** Giorni di attesa prima del ripasso, per ogni livello. */
@@ -27,9 +28,13 @@ export interface Progress {
   records: Partial<Record<Mode, number>>;
   /** Risposte per giorno: [date, giuste]. */
   days: Record<string, [answered: number, correct: number]>;
+  /** Appunti personali, per id del deputato. */
+  notes: Record<string, string>;
+  /** Quante volte due volti sono stati scambiati: la chiave è `coppia(a, b)`. */
+  confused: Record<string, number>;
 }
 
-export const emptyProgress = (): Progress => ({ version: 1, cards: {}, records: {}, days: {} });
+export const emptyProgress = (): Progress => ({ version: 1, cards: {}, records: {}, days: {}, notes: {}, confused: {} });
 
 export function dayKey(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -71,6 +76,41 @@ export function recordAnswer(progress: Progress, id: string, skill: Skill, corre
   };
 }
 
+export const MAX_NOTE = 300;
+
+export function writeNote(progress: Progress, id: string, text: string): Progress {
+  const { [id]: _, ...notes } = progress.notes;
+  return { ...progress, notes: text.trim() ? { ...notes, [id]: text.slice(0, MAX_NOTE) } : notes };
+}
+
+/** La stessa chiave in qualunque ordine. */
+export const pairKey = (a: string, b: string): string => (Number(a) < Number(b) ? `${a}-${b}` : `${b}-${a}`);
+
+/** Uno scambio tra due volti si annota; ogni volta che poi li si distingue, il conto scende. */
+export function noteConfusion(progress: Progress, id: string, chosen: string, options: string[]): Progress {
+  const confused = { ...progress.confused };
+  if (chosen !== id) {
+    const key = pairKey(id, chosen);
+    confused[key] = (confused[key] ?? 0) + 1;
+  } else {
+    for (const other of options) {
+      const key = pairKey(id, other);
+      if (!confused[key]) continue;
+      if (confused[key] > 1) confused[key]--;
+      else delete confused[key];
+    }
+  }
+  return { ...progress, confused };
+}
+
+/** Con chi viene scambiato un deputato, dal più frequente. */
+export const confusedWith = (progress: Progress, id: string): string[] =>
+  Object.entries(progress.confused)
+    .map(([key, times]) => ({ pair: key.split('-'), times }))
+    .filter(({ pair }) => pair.includes(id))
+    .sort((a, b) => b.times - a.times)
+    .map(({ pair }) => pair.find((other) => other !== id)!);
+
 export type Knowledge = 'nuovo' | 'in-studio' | 'imparato';
 
 export function knowledge(progress: Progress, id: string, skill: Skill, needed = DEFAULT_LEARNED): Knowledge {
@@ -101,7 +141,7 @@ export function parseProgress(value: unknown): Progress | null {
   if (!isObject(raw['cards'])) return null;
   for (const [id, skills] of Object.entries(raw['cards'])) {
     if (!/^\d+$/.test(id) || !isObject(skills)) continue;
-    for (const skill of ['volto', 'seggio'] as const) {
+    for (const skill of SKILLS) {
       const card = skills[skill];
       if (!isObject(card) || !isDay(card['due'])) continue;
       (result.cards[id] ??= {})[skill] = {
@@ -112,6 +152,12 @@ export function parseProgress(value: unknown): Progress | null {
   }
   if (isObject(raw['records'])) {
     for (const [mode, best] of Object.entries(raw['records'])) result.records[mode as Mode] = Math.min(count(best), 100);
+  }
+  if (isObject(raw['notes'])) {
+    for (const [id, note] of Object.entries(raw['notes'])) if (/^\d+$/.test(id) && typeof note === 'string' && note.trim()) result.notes[id] = note.slice(0, MAX_NOTE);
+  }
+  if (isObject(raw['confused'])) {
+    for (const [key, times] of Object.entries(raw['confused'])) if (/^\d+-\d+$/.test(key) && count(times)) result.confused[key] = count(times);
   }
   if (isObject(raw['days'])) {
     for (const [day, pair] of Object.entries(raw['days'])) if (isDay(day) && Array.isArray(pair)) result.days[day] = [count(pair[0]), count(pair[1])];

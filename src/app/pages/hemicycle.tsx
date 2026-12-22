@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'preact/hooks';
 import { activeDeputies, deputiesBySeat, familyList, filterDeputies, seatMap } from '../state/data.ts';
 import { href, navigate, route, withQuery } from '../state/router.ts';
+import type { Seat } from '../../core/types.ts';
 import { Board } from '../ui/board.tsx';
 import { count, DeputyLine, DeputyLink, OrganSelect } from '../ui/bits.tsx';
 import { Icon } from '../ui/icon.tsx';
+
+/** I posti dei deputati, senza banchi del Governo e della Presidenza. */
+const FREE = 'liberi';
+const isFree = ([n, , , sector]: Seat) => /^S\d+$/.test(sector) && !deputiesBySeat.value.has(n);
 
 const set = (changes: Record<string, string | null>) => navigate(withQuery(changes), { replace: true, keepScroll: true });
 
@@ -17,6 +22,7 @@ export function Hemicycle() {
     const found = filterDeputies(activeDeputies.value, { organ, text });
     return new Set(found.filter((d) => !groups.size || groups.has(d.family)).map((d) => d.id));
   }, [activeDeputies.value, organ, text, query.get('gruppi')]);
+  const free = useMemo(() => new Set(seatMap.value?.seats.filter(isFree).map((s) => s[0])), [seatMap.value, deputiesBySeat.value]);
   const filtered = groups.size > 0 || !!organ || !!text;
   const results = text && lit.size <= 6 ? activeDeputies.value.filter((d) => lit.has(d.id)) : [];
   const unseated = activeDeputies.value.filter((d) => d.seat === null && lit.has(d.id));
@@ -52,7 +58,7 @@ export function Hemicycle() {
           map={seatMap.value} zoomable focus={focus} label="Mappa dell'Aula. Usa le frecce per spostarti tra i seggi e Invio per aprire la scheda."
           look={(n) => {
             const d = deputiesBySeat.value.get(n);
-            if (!d) return { label: `Seggio ${n}, libero` };
+            if (!d) return { ...(groups.has(FREE) && free.has(n) && { color: 'var(--evidenza)' }), label: free.has(n) ? `Seggio ${n}, libero` : `Posto ${n}` };
             const on = lit.has(d.id);
             return { color: d.color, dim: !on, hollow: !on, ...(focus === n && { mark: 'scelto' as const }), label: `${d.fullName}, ${d.groupName}, seggio ${n}` };
           }}
@@ -73,10 +79,13 @@ export function Hemicycle() {
               {f.short} <span>{activeDeputies.value.filter((d) => d.family === f.key).length}</span>
             </button>
           ))}
+          <button type="button" aria-pressed={groups.has(FREE)} style={{ '--c': 'var(--evidenza)' }} onClick={() => toggle(FREE)}>
+            Seggi liberi <span>{free.size}</span>
+          </button>
         </div>
         {filtered && (
           <p role="status">
-            {count(lit.size, 'deputato', 'deputati')}. <a href={href('/emiciclo')} data-resta onClick={() => setText('')}>Accendi tutti</a>
+            {groups.has(FREE) && groups.size === 1 ? count(free.size, 'seggio libero', 'seggi liberi') : count(lit.size, 'deputato', 'deputati')}. <a href={href('/emiciclo')} data-resta onClick={() => setText('')}>Accendi tutti</a>
           </p>
         )}
       </div>

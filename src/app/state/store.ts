@@ -64,11 +64,19 @@ export const settings = stored<Settings>('preferenze', (raw) => {
   };
 });
 
+/** A che punto si è con un deputato, nell'abilità della modalità scelta. */
+export type Study = '' | 'nuovi' | 'da-imparare' | 'da-ripassare';
+/** Secondi per rispondere tra cui scegliere; 0 = senza limite. */
+export const LIMITS = [0, 5, 10, 20];
+
 export interface QuizSetup {
   mode: Mode;
   source: 'tutti' | 'selezione';
   group: string;
   organ: string;
+  region: string;
+  study: Study;
+  limit: number;
   rounds: number;
   order: Order;
 }
@@ -81,6 +89,9 @@ export const quizSetup = stored<QuizSetup>('allenamento', (raw) => {
     source: r['source'] === 'selezione' ? 'selezione' : 'tutti',
     group: text('group'),
     organ: text('organ'),
+    region: text('region'),
+    study: ['nuovi', 'da-imparare', 'da-ripassare'].includes(text('study')) ? (text('study') as Study) : '',
+    limit: LIMITS.includes(r['limit'] as number) ? (r['limit'] as number) : 0,
     rounds: typeof r['rounds'] === 'number' && r['rounds'] >= 1 ? Math.min(100, Math.floor(r['rounds'])) : 10,
     order: r['order'] === 'casuale' ? 'casuale' : 'mirato',
   };
@@ -90,6 +101,19 @@ export const selection = stored<string[]>('selezione', (raw) =>
   Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : []);
 
 export const progress = stored<Progress>('progressi', (raw) => parseProgress(raw) ?? emptyProgress());
+
+/** Partita a metà: se il telefono chiude l'app, o si ricarica la pagina, si riprende da lì. */
+export const savedSession = stored<unknown>('partita', (raw) => raw);
+
+/** Esito dell'ultima sfida del giorno finita. */
+export interface DailyResult {
+  day: string;
+  answers: boolean[];
+}
+export const dailyResult = stored<DailyResult | null>('sfida', (raw) => {
+  const r = object(raw);
+  return typeof r['day'] === 'string' && Array.isArray(r['answers']) ? { day: r['day'], answers: r['answers'].map((a) => a === true) } : null;
+});
 
 export const today = (): string => dayKey(new Date());
 

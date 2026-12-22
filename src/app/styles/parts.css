@@ -156,3 +156,9 @@ dialog:has(> .tour) { width: min(30rem, 100% - 2rem); }
 @media (width < 40rem) {
   dialog:has(> .tour) { width: 100%; }
 }
+
+.card-note { grid-column: 1 / -1; padding: 0 var(--card-gap) 1.25rem; background: var(--piano); }
+/* Il campo cresce con il testo; dove non si può, scorre. */
+.card-note textarea { field-sizing: content; width: 100%; height: auto; min-block-size: 4.5rem; max-block-size: 12rem; }
+.card-body + .card-note { padding-top: 0; }
+.card > dl + .card-note { padding-top: 1.25rem; }

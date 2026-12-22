@@ -1,8 +1,8 @@
 import { useRef, useState } from 'preact/hooks';
-import { MODES } from '../../quiz/modes.ts';
+import { MODE_FOR, MODES, SKILL_LABEL, SKILLS } from '../../quiz/modes.ts';
 import type { Skill } from '../../quiz/modes.ts';
 import { addDays, emptyProgress, isDue, knowledge, parseProgress, streak } from '../../quiz/progress.ts';
-import { activeDeputies, familyList } from '../state/data.ts';
+import { activeDeputies, deputiesById, familyList } from '../state/data.ts';
 import { progress, quizSetup, today, settings } from '../state/store.ts';
 import { startReview } from '../state/training.ts';
 import { count, DeputyLine, DeputyLink } from '../ui/bits.tsx';
@@ -23,13 +23,19 @@ export function ProgressPage() {
     .slice(0, 8);
   const review = (ids: string[]) => {
     const mode = MODES.find((m) => m.id === quizSetup.value.mode)!;
-    if (mode.skill !== skill) quizSetup.value = { ...quizSetup.value, mode: skill === 'volto' ? 'classica' : 'chi-siede' };
+    if (mode.skill !== skill) quizSetup.value = { ...quizSetup.value, mode: MODE_FOR[skill] };
     startReview(ids);
   };
+  const pairs = Object.entries(data.confused)
+    .map(([key, times]) => ({ key, times, people: key.split('-').flatMap((id) => deputiesById.value.get(id) ?? []).filter((d) => d.active) }))
+    .filter((p) => p.people.length === 2)
+    .sort((a, b) => b.times - a.times)
+    .slice(0, 5);
   const days = Array.from({ length: DAYS }, (_, i) => addDays(day, i - DAYS + 1));
   const most = Math.max(10, ...days.map((d) => data.days[d]?.[0] ?? 0));
   const run = streak(data, day);
   const started = Object.keys(data.cards).length > 0;
+  const saved = started || Object.keys(data.notes).length > 0;
 
   return (
     <div class="progress-page">
@@ -37,8 +43,8 @@ export function ProgressPage() {
         <h1>I tuoi progressi</h1>
         <fieldset class="switch">
           <legend class="visually-hidden">Che cosa guardare</legend>
-          {([['volto', 'Volti'], ['seggio', 'Seggi']] as const).map(([value, label]) => (
-            <label key={value}><input type="radio" name="abilita" value={value} checked={skill === value} onChange={() => setSkill(value)} />{label}</label>
+          {SKILLS.map((value) => (
+            <label key={value}><input type="radio" name="abilita" value={value} checked={skill === value} onChange={() => setSkill(value)} />{SKILL_LABEL[value]}</label>
           ))}
         </fieldset>
       </div>
@@ -100,15 +106,29 @@ export function ProgressPage() {
               <button class="btn btn-outline-primary" type="button" onClick={() => review(hardest.map((d) => d.id))}>Allenati su questi</button>
             </section>
           )}
+          {skill === 'volto' && pairs.length > 0 && (
+            <section class="panel">
+              <h2>Volti che confondi</h2>
+              <p>Tornano insieme tra le opzioni finché non li distingui.</p>
+              <ul class="pairs">
+                {pairs.map((p) => (
+                  <li key={p.key}>
+                    {p.people.map((d) => <DeputyLink key={d.id} deputy={d} class="person"><DeputyLine deputy={d} /></DeputyLink>)}
+                  </li>
+                ))}
+              </ul>
+              <button class="btn btn-outline-primary" type="button" onClick={() => review([...new Set(pairs.flatMap((p) => p.people.map((d) => d.id)))])}>Allenati a distinguerli</button>
+            </section>
+          )}
           <section class="panel">
             <h2>Record</h2>
             <ul class="records">
-              {MODES.map((m) => <li key={m.id}>{m.name} <strong>{data.records[m.id] === undefined ? 'nessuno' : `${data.records[m.id]}%`}</strong></li>)}
+              {MODES.filter((m) => m.id !== 'carte').map((m) => <li key={m.id}>{m.name} <strong>{data.records[m.id] === undefined ? 'nessuno' : `${data.records[m.id]}%`}</strong></li>)}
             </ul>
           </section>
         </>
       ) : <p>Qui vedrai chi hai imparato e chi ripassare, dopo il primo allenamento.</p>}
-      <Backup started={started} />
+      <Backup started={saved} />
     </div>
   );
 }
@@ -131,20 +151,20 @@ function Backup({ started }: { started: boolean }) {
       parsed = parseProgress(JSON.parse(await file.text()));
     } catch { /* gestito sotto */ }
     if (!parsed) return setMessage('Questo file non contiene progressi di ImparaDeputato.');
-    if (started && !confirm('I progressi su questo dispositivo saranno sostituiti da quelli del file. Continuare?')) return;
+    if (started && !confirm('I progressi e gli appunti su questo dispositivo saranno sostituiti da quelli del file. Continuare?')) return;
     progress.value = parsed;
     setMessage('Progressi ripristinati.');
   };
   return (
     <section class="panel">
       <h2>Copia dei progressi</h2>
-      <p>I progressi stanno solo su questo dispositivo. Salvane una copia per portarli su un altro.</p>
+      <p>I progressi e gli appunti stanno solo su questo dispositivo. Salvane una copia per portarli su un altro.</p>
       <div class="actions">
         <button class="btn btn-outline-primary" type="button" onClick={() => void download()} disabled={!started}>Salva una copia</button>
         <button class="btn btn-outline-primary" type="button" onClick={() => input.current?.click()}>Ripristina da una copia</button>
         <button
           type="button" class="btn btn-outline-primary" disabled={!started}
-          onClick={() => { if (confirm('Cancellare tutti i progressi e i record da questo dispositivo?')) progress.value = emptyProgress(); }}
+          onClick={() => { if (confirm('Cancellare tutti i progressi, i record e gli appunti da questo dispositivo?')) progress.value = emptyProgress(); }}
         >
           Azzera
         </button>

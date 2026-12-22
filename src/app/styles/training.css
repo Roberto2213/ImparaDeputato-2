@@ -75,3 +75,16 @@
   .round:has(.round-map) { grid-template-columns: 24rem minmax(0, 1fr); }
   .round-map .board svg:not(.icon) { max-height: calc(100dvh - 10rem); }
 }
+
+.countdown { min-width: 3ch; padding: 0 .5rem; border-radius: 4px; background: var(--blu-pieno); color: #fff; text-align: center; }
+.countdown abbr { text-decoration: none; }
+.countdown[data-poco] { background: light-dark(#b3203b, #d6405b); }
+.groups { grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); }
+.groups button { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.turn { justify-self: start; min-width: 14rem; min-height: 3.25rem; }
+.flashcard { border-left-color: var(--blu); }
+.judge { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.feedback .judge .btn { position: static; width: 100%; min-width: 0; min-height: 3.25rem; box-shadow: none; }
+.feedback .judge .btn-outline-primary { box-shadow: inset 0 0 0 1px var(--blu); }
+.note { padding-left: .625rem; border-left: 3px solid var(--blu); overflow-wrap: anywhere; }
+@media (width < 62rem) { .turn { width: 100%; } }

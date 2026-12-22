@@ -32,6 +32,7 @@ export const loadChanges = () => getJson<ChangeEntry[]>('novita.json');
 export const loadVerification = () => getJson<Verification>('verifica.json');
 
 export interface DeputyView extends Deputy {
+  region: string;
   fullName: string;
   groupName: string;
   color: string;
@@ -57,7 +58,7 @@ export const deputies = computed<DeputyView[]>(() => dataset.value?.deputies.map
   const organs = d.organs.map((m) => `${organsById.value.get(m.o)?.label ?? ''} ${m.r ?? ''}`);
   return {
     ...d, fullName: name, groupName, color: groupColor(group), family: familyOf(group),
-    photoUrl: d.photo || officialPhoto(d.id),
+    region: regionOf(d.constituency), photoUrl: d.photo || officialPhoto(d.id),
     haystack: ` ${fold([name, `${d.name} ${d.surname}`, compact(d.surname), groupName, group.code, d.constituency, d.groupRole ?? '', ...organs, d.seat ? `seggio ${d.seat}` : ''].join(' '))}`,
   };
 }) ?? []);
@@ -74,19 +75,30 @@ export const constituencyLabel = (raw: string): string => raw
   .replace("D'Aosta", "d'Aosta").replace('Africa Asia Oceania Antartide', 'Africa, Asia, Oceania e Antartide')
   .replace(/^America (.+)$/, (_, part: string) => `America ${part.toLowerCase()}`);
 
+/** Regione dal nome della circoscrizione: "Lazio 1 - P01" → "Lazio"; chi è eletto fuori dall'Italia sta in "Estero". */
+export function regionOf(constituency: string): string {
+  const name = constituency.split(' - ')[0]!.replace(/ \d+$/, '').replace("D'Aosta", "d'Aosta").trim();
+  return /^(Europa|America|Africa)/.test(name) ? ABROAD : name;
+}
+const ABROAD = 'Estero';
+export const regionList = computed(() =>
+  [...new Set(activeDeputies.value.map((d) => d.region).filter(Boolean))].sort((a, b) => Number(a === ABROAD) - Number(b === ABROAD) || a.localeCompare(b, 'it')));
+
 export interface Filter {
   text?: string;
   group?: string;
   organ?: string;
+  region?: string;
   ended?: boolean;
 }
 
 /** Ogni parola cercata deve comparire all'inizio di una parola del deputato: "bos iv" trova Boschi, IV-CR. */
-export function filterDeputies(list: DeputyView[], { text = '', group = '', organ = '', ended = false }: Filter): DeputyView[] {
+export function filterDeputies(list: DeputyView[], { text = '', group = '', organ = '', region = '', ended = false }: Filter): DeputyView[] {
   const words = fold(text).split(/[^a-z0-9+]+/).filter(Boolean);
   return list.filter((d) =>
     (ended || d.active) &&
     (!group || d.family === group) &&
+    (!region || d.region === region) &&
     (!organ || d.organs.some((m) => m.o === organ)) &&
     words.every((w) => new RegExp(`[^a-z0-9]${w.replace('+', '\\+')}`).test(d.haystack)));
 }

@@ -31,7 +31,7 @@ describe('elenco del widget', () => {
   const card = (due: string) => ({ volto: { box: 1, due, seen: 1, missed: 0 } });
 
   it('mette prima quelli da ripassare e salta quelli che non lo sono ancora', () => {
-    const list = widgetIds({ version: 1, cards: { '5': card('2026-01-01'), '6': card('2099-01-01') }, records: {}, days: {} }, ids, '2026-06-01');
+    const list = widgetIds({ version: 1, cards: { '5': card('2026-01-01'), '6': card('2099-01-01') }, records: {}, days: {}, notes: {}, confused: {} }, ids, '2026-06-01');
     expect(list[0]).toBe('5');
     expect(list).not.toContain('6');
     expect(list).toHaveLength(40);
@@ -39,14 +39,14 @@ describe('elenco del widget', () => {
 
   it('senza candidati usa tutti', () => {
     const cards = Object.fromEntries(ids.map((id) => [id, card('2099-01-01')]));
-    expect(widgetIds({ version: 1, cards, records: {}, days: {} }, ids, '2026-06-01')).toHaveLength(40);
+    expect(widgetIds({ version: 1, cards, records: {}, days: {}, notes: {}, confused: {} }, ids, '2026-06-01')).toHaveLength(40);
   });
 });
 
 it('calendario del ripasso: conta una volta chi è da ripassare per volto e seggio', () => {
   const skill = (due: string) => ({ box: 1, due, seen: 1, missed: 0 });
   const cards = { a: { volto: skill('2026-06-01'), seggio: skill('2026-06-01') }, b: { volto: skill('2026-06-03') } };
-  const { from, counts } = dueCalendar({ version: 1, cards, records: {}, days: {} }, ['a', 'b'], '2026-06-01');
+  const { from, counts } = dueCalendar({ version: 1, cards, records: {}, days: {}, notes: {}, confused: {} }, ['a', 'b'], '2026-06-01');
   expect(from).toBe('2026-06-01');
   expect(counts.slice(0, 3)).toEqual([1, 1, 2]);
 });

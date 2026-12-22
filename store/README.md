@@ -17,9 +17,11 @@ Impara a riconoscere i deputati della Repubblica: il volto, il gruppo parlamenta
 
 ImparaDeputato è un progetto didattico INDIPENDENTE. Non è un'app della Camera dei deputati, non la rappresenta e non è collegata ad alcun ente pubblico o partito.
 
-SEI MODI DI ALLENARSI
+OTTO MODI DI ALLENARSI
+• Carte: guarda la foto, prova a ricordare, gira la carta
 • Classica: vedi la foto, scegli il nome
 • Trova il volto: leggi il nome, scegli la foto
+• Di che gruppo è?: scegli il gruppo parlamentare
 • Manuale: scrivi cognome e gruppo
 • Chi siede qui?: scegli chi occupa il seggio acceso
 • Indovina il seggio: scrivi il numero
@@ -28,7 +30,14 @@ SEI MODI DI ALLENARSI
 RIPASSO SU MISURA
 Chi sbagli torna presto, chi sai torna dopo qualche giorno. Decidi tu dopo quante risposte esatte un deputato è imparato, e alleni solo un gruppo, una commissione o i deputati che scegli.
 
+SFIDA DEL GIORNO
+Dieci volti, uguali per tutti: gioca e condividi il risultato.
+
+PER RICORDARE MEGLIO
+Scrivi un appunto su ogni deputato e scopri quali volti confondi.
+
 CERCA E ESPLORA
+• Gruppi e commissioni, con incarichi e composizione
 • Elenco completo, con ricerca per nome, gruppo, commissione o seggio
 • Scheda con incarichi, circoscrizione e posto in Aula
 • Mappa interattiva dell'emiciclo

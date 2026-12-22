@@ -5,12 +5,13 @@ import type { Question, Session } from '../../quiz/session.ts';
 import { deputiesById, deputiesBySeat, familyList, neighbours, organsById, seatMap } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { navigate, route } from '../state/router.ts';
-import { settings } from '../state/store.ts';
-import { finished, lastAnswer, leave, next, position, previousRecord, reply, session, startReview } from '../state/training.ts';
+import { dailyResult, progress, settings } from '../state/store.ts';
+import { finished, lastAnswer, leave, next, position, previousRecord, reply, replyCard, session, startReview } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
 import type { SeatLook } from '../ui/board.tsx';
 import { count, DeputyLine, DeputyLink, GroupName, Plate } from '../ui/bits.tsx';
 import { Photo, preloadPhotos } from '../ui/photo.tsx';
+import { ShareDaily } from '../ui/share-daily.tsx';
 
 const view = (id: string): DeputyView => deputiesById.value.get(id)!;
 
@@ -37,7 +38,7 @@ function Round({ session: current, question }: { session: Session; question: Que
   const deputy = view(question.deputy.id);
   const upcoming = current.questions[position.value + 1];
   const points = current.answers.reduce((sum, a) => sum + a.points, 0);
-  const showPhoto = current.mode === 'classica' || current.mode === 'manuale' || current.mode === 'seggio';
+  const showPhoto = current.mode === 'classica' || current.mode === 'manuale' || current.mode === 'seggio' || current.mode === 'carte' || current.mode === 'gruppo';
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -63,8 +64,10 @@ function Round({ session: current, question }: { session: Session; question: Que
           e.preventDefault();
           next();
         }
-      } else if (question.options.length && /^[1-4]$/.test(e.key) && !target.closest('input, select, textarea')) {
-        reply({ kind: 'scelta', id: question.options[Number(e.key) - 1]!.id });
+      } else if (/^\d$/.test(e.key) && !target.closest('input, select, textarea')) {
+        const index = (Number(e.key) + 9) % 10; // lo 0 vale 10
+        if (question.options[index]) reply({ kind: 'scelta', id: question.options[index].id });
+        else if (current.mode === 'gruppo' && familyList.value[index]) reply({ kind: 'gruppo', group: familyList.value[index].key });
       }
     };
     addEventListener('keydown', onKey);
@@ -76,6 +79,7 @@ function Round({ session: current, question }: { session: Session; question: Que
       <header class="round-bar">
         <p>Domanda {position.value + 1} di {current.questions.length}</p>
         <Track session={current} />
+        {current.limit > 0 && !answered && <Countdown seconds={current.limit} />}
         <p>{current.mode === 'mappa' ? `${points} punti` : count(points, 'giusta', 'giuste')}</p>
         <button class="btn btn-outline-primary" type="button" onClick={quit}>Esci</button>
       </header>
@@ -83,17 +87,58 @@ function Round({ session: current, question }: { session: Session; question: Que
       <div class="round-main">
         <h1 ref={heading} tabIndex={-1}>
           {current.mode === 'mappa' ? <>Dove siede <strong>{deputy.fullName}</strong>?</>
-            : current.mode === 'volto' ? <>Chi di loro è <strong>{deputy.fullName}</strong>?</> : info.question}
+            : current.mode === 'volto' ? <>Chi di loro è <strong>{deputy.fullName}</strong>?</>
+              : current.mode === 'gruppo' ? <>Di che gruppo è <strong>{deputy.fullName}</strong>?</> : info.question}
         </h1>
         {current.mode === 'volto' && !answered && <GroupName deputy={deputy} />}
         {current.mode === 'mappa' && !answered && <p>Tocca il suo posto nella mappa: 100 punti se è quello giusto, di meno se ci vai vicino.</p>}
         {question.options.length > 0 && <Options question={question} />}
+        {current.mode === 'gruppo' && !answered && <GroupOptions />}
+        {current.mode === 'carte' && <FlashCard deputy={deputy} />}
         {current.mode === 'manuale' && !answered && <SurnameForm deputy={deputy} askGroup={current.askGroup} />}
         {current.mode === 'seggio' && !answered && <SeatForm />}
         {answered && <Feedback deputy={deputy} hidePhoto={showPhoto || current.mode === 'volto'} />}
       </div>
       {(current.mode === 'mappa' || current.mode === 'chi-siede') && <SeatQuestion session={current} deputy={deputy} />}
     </div>
+  );
+}
+
+/** Secondi che restano. Si ferma mentre la pagina non è in vista. */
+function Countdown({ seconds }: { seconds: number }) {
+  const [left, setLeft] = useState(seconds);
+  useEffect(() => {
+    const timer = setInterval(() => { if (!document.hidden) setLeft((s) => s - 1); }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => { if (left <= 0) reply({ kind: 'scaduto' }); }, [left]);
+  return <p class="countdown" role="timer" data-poco={left <= 3 ? '' : undefined}>{Math.max(0, left)} <abbr title="secondi">s</abbr></p>;
+}
+
+const GroupOptions = () => (
+  <div class="options groups">
+    {familyList.value.map((f, i) => (
+      <button key={f.key} type="button" onClick={() => reply({ kind: 'gruppo', group: f.key })}>
+        {i < 10 && <kbd aria-hidden="true">{(i + 1) % 10}</kbd>}<span class="group-name" style={{ '--c': f.color }}>{f.short}</span>
+      </button>
+    ))}
+  </div>
+);
+
+/** Si prova a ricordare, si gira la carta e ci si giudica da soli. */
+function FlashCard({ deputy }: { deputy: DeputyView }) {
+  const [turned, setTurned] = useState(false);
+  const answer = useRef<HTMLElement>(null);
+  useEffect(() => { if (turned) answer.current?.focus(); }, [turned]);
+  if (!turned) return <button type="button" class="btn btn-primary turn" onClick={() => setTurned(true)}>Gira la carta</button>;
+  return (
+    <section class="feedback flashcard" ref={answer} tabIndex={-1} aria-label="Risposta">
+      <WhoIs deputy={deputy} hidePhoto />
+      <div class="judge">
+        <button type="button" class="btn btn-outline-primary" onClick={() => replyCard(false)}>Non lo sapevo</button>
+        <button type="button" class="btn btn-primary" onClick={() => replyCard(true)}>Lo sapevo</button>
+      </div>
+    </section>
   );
 }
 
@@ -226,6 +271,27 @@ function SeatQuestion({ session: s, deputy }: { session: Session; deputy: Deputy
   );
 }
 
+/** Ciò che serve per ricordare la persona, compreso il proprio appunto. */
+function WhoIs({ deputy, hidePhoto }: { deputy: DeputyView; hidePhoto: boolean }) {
+  const roles = deputy.organs.filter((m) => m.r && m.r !== 'Capogruppo');
+  const main = roles[0] ?? deputy.organs[0];
+  const beside = neighbours(deputy);
+  const note = progress.value.notes[deputy.id];
+  return (
+    <div class="who-is">
+      {!hidePhoto && <Photo deputy={deputy} />}
+      <div>
+        <p class="person-name"><DeputyLink deputy={deputy}>{deputy.fullName}</DeputyLink></p>
+        <GroupName deputy={deputy} full />
+        {deputy.groupRole && <p>{deputy.groupRole} del gruppo</p>}
+        {main && <p>{main.r ? `${main.r}, ` : ''}{organsById.value.get(main.o)?.label}</p>}
+        {deputy.seat !== null && <p>Seggio <Plate seat={deputy.seat} />{beside.length > 0 && ` accanto a ${beside.map((d) => d.fullName).join(' e ')}`}</p>}
+        {note && <p class="note">Il tuo appunto: {note}</p>}
+      </div>
+    </div>
+  );
+}
+
 /** Dopo la risposta: esito e ciò che serve per ricordare la persona. */
 function Feedback({ deputy, hidePhoto }: { deputy: DeputyView; hidePhoto: boolean }) {
   const { answer, reply: given } = lastAnswer.value!;
@@ -233,25 +299,15 @@ function Feedback({ deputy, hidePhoto }: { deputy: DeputyView; hidePhoto: boolea
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   useEffect(() => button.current?.scrollIntoView({ block: 'nearest' }), []);
   const mode = session.value!.mode;
-  const roles = deputy.organs.filter((m) => m.r && m.r !== 'Capogruppo');
-  const main = roles[0] ?? deputy.organs[0];
-  const beside = neighbours(deputy);
   const verdict = answer.correct ? 'Giusto!'
+    : given.kind === 'scaduto' ? 'Tempo scaduto.'
     : mode === 'mappa' ? `Non è quello: ${count(answer.points, 'punto', 'punti')} per la vicinanza.`
+      : given.kind === 'gruppo' ? `Sbagliato: hai scelto ${familyList.value.find((f) => f.key === given.group)?.short}.`
       : given.kind === 'testo' && given.surname.trim() ? `Sbagliato: hai scritto “${given.surname.trim()}”.` : 'Sbagliato.';
   return (
     <section class="feedback" data-correct={answer.correct ? '' : undefined} aria-label="Risposta">
       <p class="verdict" role="status">{verdict}{!answer.correct && <span class="visually-hidden"> La risposta era {deputy.fullName}{deputy.seat && `, seggio ${deputy.seat}`}.</span>}</p>
-      <div class="who-is">
-        {!hidePhoto && <Photo deputy={deputy} />}
-        <div>
-          <p class="person-name"><DeputyLink deputy={deputy}>{deputy.fullName}</DeputyLink></p>
-          <GroupName deputy={deputy} full />
-          {deputy.groupRole && <p>{deputy.groupRole} del gruppo</p>}
-          {main && <p>{main.r ? `${main.r}, ` : ''}{organsById.value.get(main.o)?.label}</p>}
-          {deputy.seat !== null && <p>Seggio <Plate seat={deputy.seat} />{beside.length > 0 && ` accanto a ${beside.map((d) => d.fullName).join(' e ')}`}</p>}
-        </div>
-      </div>
+      <WhoIs deputy={deputy} hidePhoto={hidePhoto} />
       <button ref={button} type="button" class="btn btn-primary" onClick={next}>
         {position.value + 1 < session.value!.questions.length ? 'Avanti' : 'Vedi il risultato'}
       </button>
@@ -273,10 +329,11 @@ function Results({ session: s }: { session: Session }) {
       </h1>
       <p class="results-line">
         {s.mode === 'mappa' && <>Hai fatto <strong>{summary.points} punti</strong> su {summary.total * 100}. </>}
-        Precisione <strong>{summary.accuracy}%</strong> in modalità {info.name}.{' '}
+        {s.daily ? 'Sfida del giorno: precisione' : 'Precisione'} <strong>{summary.accuracy}%</strong> in modalità {info.name}.{' '}
         {isRecord ? <strong>Nuovo record!</strong> : best !== null ? `Il tuo record è ${best}%.` : ''}
-        {!summary.countsForRecord && !s.review && ' Il record conta da 5 domande in su.'}
+        {!summary.countsForRecord && !s.review && s.mode !== 'carte' && ' Il record conta da 5 domande in su.'}
       </p>
+      {s.daily && dailyResult.value && <div class="actions"><ShareDaily result={dailyResult.value} /></div>}
       <div class="actions">
         {summary.mistakes.length > 0 && (
           <button type="button" class="btn btn-primary" onClick={() => startReview(summary.mistakes.map((d) => d.id))}>

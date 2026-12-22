@@ -5,6 +5,7 @@ import './styles/main.css';
 import { dataset, loadData, loadError, seatMap } from './state/data.ts';
 import { startOffline } from './state/offline.ts';
 import { href, path, startRouter } from './state/router.ts';
+import { Groups } from './pages/groups.tsx';
 import { Home } from './pages/home.tsx';
 import { Training } from './pages/training.tsx';
 import { Deputies, Selection } from './pages/deputies.tsx';
@@ -22,6 +23,7 @@ const ROUTES: Record<string, [ComponentType, title: string]> = {
   '/allenamento': [Training, 'Allenamento'],
   '/selezione': [Selection, 'Scegli chi allenare'],
   '/deputati': [Deputies, 'Deputati'],
+  '/gruppi': [Groups, 'Gruppi e commissioni'],
   '/emiciclo': [Hemicycle, 'Emiciclo'],
   '/progressi': [ProgressPage, 'I tuoi progressi'],
   '/novita': [News, 'Novità e controlli sui dati'],

@@ -1,8 +1,10 @@
 import { useState } from 'preact/hooks';
 import { constituencyLabel, deputiesById, deputiesBySeat, formatDate, neighbours, officialPage, organsById, seatMap } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
-import { goBack, route, withQuery } from '../state/router.ts';
+import { goBack, href, route, withQuery } from '../state/router.ts';
 import { progress } from '../state/store.ts';
+import { SKILL_LABEL, SKILLS } from '../../quiz/modes.ts';
+import { MAX_NOTE, writeNote } from '../../quiz/progress.ts';
 import { adminUser } from '../state/session.ts';
 import { Board } from './board.tsx';
 import { DeputyLine, DeputyLink, GroupName, Plate } from './bits.tsx';
@@ -48,9 +50,9 @@ function Card({ deputy }: { deputy: DeputyView }) {
             <div><dt>Genere</dt><dd>{deputy.gender === 'f' ? 'Donna' : 'Uomo'}</dd></div>
             {seat === null && deputy.active && <div><dt>Seggio</dt><dd>Non indicato dalla Camera</dd></div>}
             {deputy.organs.length > 0 && <Organs organs={deputy.organs} />}
-            {cards && <div class="card-organs"><dt>I tuoi progressi</dt><dd>{(['volto', 'seggio'] as const).map((skill) => {
+            {cards && <div class="card-organs"><dt>I tuoi progressi</dt><dd>{SKILLS.map((skill) => {
               const card = cards[skill];
-              return card && <p key={skill}>{skill === 'volto' ? 'Volto' : 'Seggio'}: {card.seen - card.missed} giuste su {card.seen}, prossimo ripasso {formatDate(card.due)}</p>;
+              return card && <p key={skill}>{SKILL_LABEL[skill]}: {card.seen - card.missed} giuste su {card.seen}, prossimo ripasso {formatDate(card.due)}</p>;
             })}</dd></div>}
           </dl>
           {seat !== null && seatMap.value && (
@@ -73,6 +75,7 @@ function Card({ deputy }: { deputy: DeputyView }) {
               )}
             </div>
           )}
+          <Note id={deputy.id} />
           <footer>
             {(__APP__ || 'share' in navigator) && <button class="btn btn-outline-primary" type="button" onClick={() => void share(deputy)}><Icon name="condividi" /> Condividi</button>}
             <a href={officialPage(deputy.id)} target="_blank" rel="noopener">Scheda sul sito della Camera <Icon name="fuori" /></a>
@@ -83,6 +86,17 @@ function Card({ deputy }: { deputy: DeputyView }) {
     </article>
   );
 }
+
+/** Un aggancio per la memoria: ricompare dopo ogni risposta e nelle carte. Si salva mentre si scrive. */
+const Note = ({ id }: { id: string }) => (
+  <div class="card-note field">
+    <label for="appunto">Il tuo appunto per ricordarlo</label>
+    <textarea
+      class="form-control" id="appunto" name="appunto" rows={2} maxLength={MAX_NOTE} defaultValue={progress.peek().notes[id] ?? ''}
+      placeholder="Per esempio: occhiali tondi, siede in prima fila" onInput={(e) => (progress.value = writeNote(progress.value, id, e.currentTarget.value))}
+    />
+  </div>
+);
 
 /** L'indirizzo è quello del sito: chi lo riceve apre la scheda anche senza l'app. */
 async function share(deputy: DeputyView): Promise<void> {
@@ -95,7 +109,7 @@ async function share(deputy: DeputyView): Promise<void> {
 function Organs({ organs }: { organs: DeputyView['organs'] }) {
   const [wide] = useState(() => matchMedia('(width >= 40rem)').matches);
   const list = (items: DeputyView['organs']) => (
-    <ul>{items.map((m) => <li key={m.o}>{organsById.value.get(m.o)?.label}{m.r && <strong>{m.r}</strong>}</li>)}</ul>
+    <ul>{items.map((m) => <li key={m.o}><a href={href(`/gruppi?organo=${m.o}`)}>{organsById.value.get(m.o)?.label}</a>{m.r && <strong>{m.r}</strong>}</li>)}</ul>
   );
   const first = wide || organs.length <= 3 ? organs.length : 2;
   return (

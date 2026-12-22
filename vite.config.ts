@@ -13,7 +13,7 @@ const site = (process.env['SITE_URL'] || 'https://roberto2213.github.io/ImparaDe
 const MIN_SHELL = 1;
 
 /** Pagine con un indirizzo proprio: GitHub Pages non sa reindirizzarle a index.html, quindi ognuna ha la sua copia. */
-const ROUTES = ['allenamento', 'selezione', 'deputati', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'privacy', 'amministrazione', '404'];
+const ROUTES = ['allenamento', 'selezione', 'deputati', 'gruppi', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'privacy', 'amministrazione', '404'];
 
 /** File serviti così come sono e necessari anche senza rete. */
 const STATIC = ['manifest.webmanifest', 'icons/icona.svg', 'icons/icona-192.png', 'audio/inizio.mp3', 'audio/corretto.mp3', 'audio/sbagliato.mp3'];

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 for (const [width, font] of [[320, 16], [360, 20.8], [320, 20.8]] as const) {
   test(`largo ${width} con caratteri a ${font}px non scorre di lato`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
-    for (const path of ['', 'deputati', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'privacy']) {
+    for (const path of ['', 'deputati', 'gruppi', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'privacy']) {
       await page.goto(`./${path}`);
       await expect(page.locator('h1')).toBeVisible();
       await page.addStyleTag({ content: `html { font-size: ${font}px !important; }` });

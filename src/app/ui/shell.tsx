@@ -35,7 +35,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
     return () => removeEventListener('keydown', onKey);
   }, []);
   const { sounds } = settings.value;
-  const isCurrent = (to: string) => path.value === to || (to === '/' && (path.value === '/allenamento' || path.value === '/selezione'));
+  const isCurrent = (to: string) => path.value === to || (to === '/' && (path.value === '/allenamento' || path.value === '/selezione')) || (to === '/deputati' && path.value === '/gruppi');
   return (
     <div class="shell" data-playing={playing ? '' : undefined}>
       <div class="skiplinks"><a href="#contenuto">Vai al contenuto</a></div>

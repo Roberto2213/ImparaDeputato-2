@@ -1,20 +1,21 @@
 import { useMemo } from 'preact/hooks';
 import { MODES, modeInfo } from '../../quiz/modes.ts';
-import type { Mode } from '../../quiz/modes.ts';
+import type { Mode, Skill } from '../../quiz/modes.ts';
 import { isDue, knowledge } from '../../quiz/progress.ts';
-import { eligible, MAX_ROUNDS, setupProblem } from '../../quiz/session.ts';
+import { DAILY_ROUNDS, eligible, MAX_ROUNDS } from '../../quiz/session.ts';
 import { activeDeputies, dataset, deputiesBySeat, formatDate, seatMap } from '../state/data.ts';
 import { href } from '../state/router.ts';
-import { progress, quizSetup, selection, settings, today } from '../state/store.ts';
-import type { QuizSetup } from '../state/store.ts';
-import { pool, startTraining } from '../state/training.ts';
+import { dailyResult, LIMITS, progress, quizSetup, selection, settings, today } from '../state/store.ts';
+import type { QuizSetup, Study } from '../state/store.ts';
+import { leave, pool, problem as currentProblem, resume, session, startDaily, startTraining, unfinished } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
-import { count, GroupSelect, OrganSelect } from '../ui/bits.tsx';
+import { count, GroupSelect, OrganSelect, RegionSelect } from '../ui/bits.tsx';
+import { ShareDaily } from '../ui/share-daily.tsx';
 import { Icon } from '../ui/icon.tsx';
 import type { IconName } from '../ui/icon.tsx';
 
 const MODE_ICONS: Record<Mode, IconName> = {
-  classica: 'deputati', volto: 'volto', manuale: 'modifica', 'chi-siede': 'posto', seggio: 'numero', mappa: 'mappa',
+  carte: 'carte', gruppo: 'gruppo', classica: 'deputati', volto: 'volto', manuale: 'modifica', 'chi-siede': 'posto', seggio: 'numero', mappa: 'mappa',
 };
 
 const update = (changes: Partial<QuizSetup>) => (quizSetup.value = { ...quizSetup.value, ...changes });
@@ -23,8 +24,7 @@ export function Home() {
   const setup = quizSetup.value;
   const mode = modeInfo(setup.mode);
   const available = eligible(pool.value, setup.mode);
-  const problem = setup.source === 'selezione' && !selection.value.length
-    ? 'Scegli prima i deputati da allenare.' : setupProblem(pool.value, setup.mode);
+  const problem = currentProblem.value;
   const rounds = setup.source === 'selezione' ? available.length : Math.min(setup.rounds, available.length);
   const record = progress.value.records[setup.mode];
   const due = available.filter((d) => isDue(progress.value.cards[d.id]?.[mode.skill], today())).length;
@@ -35,6 +35,7 @@ export function Home() {
         <h1>Impara chi siede in Aula</h1>
         <p class="lead">Volti, gruppi e posti dei deputati della XIX legislatura.</p>
       </header>
+      <Strip />
       <section class="home-board panel" aria-label="Quanti ne riconosci">
         <KnowledgeBoard skill={mode.skill} />
       </section>
@@ -67,6 +68,38 @@ export function Home() {
   );
 }
 
+/** Una cosa sola alla volta: la partita da riprendere oppure la sfida di oggi. */
+function Strip() {
+  const current = session.value;
+  if (current && unfinished.value) {
+    return (
+      <section class="strip" aria-label="Allenamento a metà">
+        <Icon name="allenati" />
+        <p><strong>Hai un allenamento a metà</strong> {modeInfo(current.mode).name}, {current.answers.length} su {current.questions.length}</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onClick={resume}>Riprendi</button>
+          <button type="button" class="btn btn-outline-primary" onClick={leave}>Lascia</button>
+        </div>
+      </section>
+    );
+  }
+  const done = dailyResult.value?.day === today() ? dailyResult.value : null;
+  return (
+    <section class="strip" aria-label="Sfida del giorno">
+      <Icon name="sfida" />
+      <p>
+        <strong>Sfida del giorno</strong>{' '}
+        {done ? `Oggi ne hai indovinati ${done.answers.filter(Boolean).length} su ${done.answers.length}` : `${DAILY_ROUNDS} volti, uguali per tutti`}
+      </p>
+      <div class="actions">
+        {done ? <ShareDaily result={done} /> : <button type="button" class="btn btn-primary" onClick={startDaily}>Gioca</button>}
+      </div>
+    </section>
+  );
+}
+
+const STUDY: [Study, string][] = [['', 'Tutti'], ['nuovi', 'Mai visti'], ['da-imparare', 'Non ancora imparati'], ['da-ripassare', 'Da ripassare oggi']];
+
 /** Chi allenare: tutte le scelte restano in vista, senza pannelli da aprire. */
 function Who() {
   const setup = quizSetup.value;
@@ -79,6 +112,13 @@ function Who() {
           <>
             <GroupSelect id="gruppo" value={setup.group} onChange={(group) => update({ group })} />
             <OrganSelect id="commissione" value={setup.organ} onChange={(organ) => update({ organ })} />
+            <RegionSelect id="regione" value={setup.region} onChange={(region) => update({ region })} />
+            <div class="field">
+              <label for="studio">A che punto sei</label>
+              <select class="form-select" id="studio" name="studio" value={setup.study} onChange={(e) => update({ study: e.currentTarget.value as Study })}>
+                {STUDY.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </div>
             <div class="field">
               <label for="domande">Domande (1-{MAX_ROUNDS})</label>
               <input class="form-control"
@@ -94,11 +134,19 @@ function Who() {
             <div class="field">
               <label for="ordine">Ordine</label>
               <select class="form-select" id="ordine" name="ordine" value={setup.order} onChange={(e) => update({ order: e.currentTarget.value as QuizSetup['order'] })}>
-                <option value="mirato">Da ripassare</option>
+                <option value="mirato">Prima i ripassi</option>
                 <option value="casuale">A caso</option>
               </select>
             </div>
           </>
+        )}
+        {setup.mode !== 'carte' && (
+          <div class="field">
+            <label for="tempo">Tempo a domanda</label>
+            <select class="form-select" id="tempo" name="tempo" value={setup.limit} onChange={(e) => update({ limit: Number(e.currentTarget.value) })}>
+              {LIMITS.map((s) => <option key={s} value={s}>{s ? `${s} secondi` : 'Senza limite'}</option>)}
+            </select>
+          </div>
         )}
         <div class="field">
           <label for="fonte">Deputati</label>
@@ -114,7 +162,7 @@ function Who() {
 }
 
 /** Il tabellone: ogni deputato che impari accende il suo seggio. */
-export function KnowledgeBoard({ skill }: { skill: 'volto' | 'seggio' }) {
+export function KnowledgeBoard({ skill }: { skill: Skill }) {
   const states = useMemo(
     () => new Map(activeDeputies.value.map((d) => [d.id, knowledge(progress.value, d.id, skill, settings.value.learnAfter)])),
     [activeDeputies.value, progress.value, settings.value.learnAfter, skill],
@@ -136,7 +184,7 @@ export function KnowledgeBoard({ skill }: { skill: 'volto' | 'seggio' }) {
       />
       <figcaption>
         <p class="knowledge-count">
-          {skill === 'volto' ? 'Ne riconosci ' : 'Sai dove siedono in '}<strong>{learned}</strong> su {total}
+          {skill === 'volto' ? 'Ne riconosci ' : skill === 'gruppo' ? 'Sai il gruppo di ' : 'Sai dove siedono in '}<strong>{learned}</strong> su {total}
         </p>
         <p>{studying ? `${count(studying, 'altro è', 'altri sono')} in studio.` : ''} {learned === 0 && (settings.value.learnAfter === 1 ? 'Un seggio si accende quando indovini chi lo occupa.' : `Un seggio si accende quando indovini chi lo occupa ${settings.value.learnAfter} volte di fila.`)}</p>
       </figcaption>

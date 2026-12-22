@@ -3,9 +3,9 @@ import type { Deputy, SeatMap } from '../core/types.ts';
 import { surnameMatches } from '../core/text.ts';
 import { modeInfo } from './modes.ts';
 import type { Mode, Skill } from './modes.ts';
-import { isDue } from './progress.ts';
+import { confusedWith, emptyProgress, isDue } from './progress.ts';
 import type { Progress } from './progress.ts';
-import { shuffle } from './random.ts';
+import { seededRandom, shuffle } from './random.ts';
 import type { Random } from './random.ts';
 
 export const MAX_ROUNDS = 100;
@@ -35,6 +35,10 @@ export interface Session {
   askGroup: boolean;
   /** Ripasso degli errori: non conta per il record. */
   review: boolean;
+  /** Secondi per rispondere; 0 = senza limite. */
+  limit: number;
+  /** Giorno della sfida uguale per tutti (AAAA-MM-GG), se lo è. */
+  daily?: string;
 }
 
 export interface Setup {
@@ -51,6 +55,8 @@ export interface Setup {
   order: Order;
   askGroup: boolean;
   review?: boolean;
+  limit?: number;
+  daily?: string;
   progress: Progress;
   today: string;
   map: SeatMap;
@@ -99,7 +105,7 @@ const distance = (map: SeatMap, a: number, b: number): number => {
 };
 
 /** Opzioni sbagliate credibili: stesso sesso e, per due su tre, stesso gruppo; per i seggi, i vicini di banco. */
-export function distractors(target: Deputy, setup: Pick<Setup, 'mode' | 'pool' | 'everyone' | 'closed' | 'familyOf' | 'map'>, random: Random): Deputy[] {
+export function distractors(target: Deputy, setup: Pick<Setup, 'mode' | 'pool' | 'everyone' | 'closed' | 'familyOf' | 'map' | 'progress'>, random: Random): Deputy[] {
   const chosen: Deputy[] = [];
   const others = (list: Deputy[]) => list.filter((d) => d.active && d.id !== target.id && !chosen.includes(d));
   const take = (list: Deputy[], limit: number) => {
@@ -118,6 +124,9 @@ export function distractors(target: Deputy, setup: Pick<Setup, 'mode' | 'pool' |
     take(nearest.map((n) => n.d), wanted);
   } else {
     const sameGender = (list: Deputy[]) => list.filter((d) => d.gender === target.gender);
+    // Chi viene scambiato spesso con questo deputato torna tra le opzioni, finché non si impara a distinguerli.
+    const rivals = confusedWith(setup.progress, target.id);
+    take(sameGender(setup.closed ? setup.pool : setup.everyone).filter((d) => rivals.includes(d.id)), 1);
     if (setup.closed) take(sameGender(setup.pool), wanted);
     else take(sameGender(setup.everyone).filter((d) => setup.familyOf(d) === setup.familyOf(target)), wanted - 1);
     take(sameGender(setup.everyone), wanted);
@@ -136,6 +145,8 @@ export function createSession(setup: Setup): Session {
     answers: [],
     askGroup: setup.askGroup,
     review: setup.review ?? false,
+    limit: mode === 'carte' ? 0 : (setup.limit ?? 0),
+    ...(setup.daily && { daily: setup.daily }),
     questions: deputies.map((deputy) => ({
       deputy,
       options: info.choice ? shuffle([deputy, ...distractors(deputy, setup, random)], random) : [],
@@ -146,7 +157,10 @@ export function createSession(setup: Setup): Session {
 export type Reply =
   | { kind: 'scelta'; id: string }
   | { kind: 'testo'; surname: string; group: string | null }
-  | { kind: 'seggio'; seat: number };
+  | { kind: 'seggio'; seat: number }
+  | { kind: 'gruppo'; group: string }
+  | { kind: 'carta'; known: boolean }
+  | { kind: 'scaduto' };
 
 /** Punti per vicinanza: 100 solo al seggio esatto, poi a scalare con la distanza. */
 export function seatPoints(map: SeatMap, guess: number, right: number): number {
@@ -160,7 +174,9 @@ export function evaluate(session: Session, question: Question, reply: Reply, con
   if (reply.kind === 'scelta') correct = reply.id === deputy.id;
   else if (reply.kind === 'testo') {
     correct = surnameMatches(reply.surname, deputy.surname) && (!session.askGroup || reply.group === context.familyOf(deputy));
-  } else correct = reply.seat === deputy.seat;
+  } else if (reply.kind === 'gruppo') correct = reply.group === context.familyOf(deputy);
+  else if (reply.kind === 'carta') correct = reply.known;
+  else if (reply.kind === 'seggio') correct = reply.seat === deputy.seat;
   const points = session.mode === 'mappa' && reply.kind === 'seggio' && deputy.seat !== null
     ? seatPoints(context.map, reply.seat, deputy.seat)
     : Number(correct);
@@ -186,6 +202,45 @@ export function summarize(session: Session): Summary {
     accuracy: total ? Math.round((correct / total) * 100) : 0,
     points: session.answers.reduce((sum, a) => sum + a.points, 0),
     mistakes: session.questions.map((q) => q.deputy).filter((d) => wrong.has(d.id)),
-    countsForRecord: !session.review && total >= MIN_ROUNDS_FOR_RECORD,
+    // Nelle carte ci si giudica da soli: niente record.
+    countsForRecord: !session.review && session.mode !== 'carte' && total >= MIN_ROUNDS_FOR_RECORD,
   };
+}
+
+export const DAILY_ROUNDS = 10;
+
+/** Sfida del giorno: stesse domande e stesse opzioni per tutti, qualunque siano i progressi di chi gioca. */
+export function dailySession(everyone: Deputy[], familyOf: Setup['familyOf'], map: SeatMap, day: string): Session {
+  const sorted = [...everyone].sort((a, b) => Number(a.id) - Number(b.id));
+  return createSession({
+    mode: 'classica', pool: sorted, everyone: sorted, closed: false, familyOf, rounds: DAILY_ROUNDS, order: 'casuale', askGroup: true,
+    progress: emptyProgress(), today: day, map, daily: day, random: seededRandom(`sfida ${day}`),
+  });
+}
+
+/** Una partita a metà come testo salvabile: solo gli identificativi, i dati si riprendono dall'archivio. */
+export const packSession = (s: Session, day: string) => ({
+  day, mode: s.mode, askGroup: s.askGroup, review: s.review, limit: s.limit, daily: s.daily,
+  questions: s.questions.map((q) => [q.deputy.id, q.options.map((o) => o.id)]), answers: s.answers,
+});
+
+/** Ricostruisce una partita salvata oggi; `null` se è finita, vecchia o cita deputati che non ci sono più. */
+export function unpackSession(raw: unknown, find: (id: string) => Deputy | undefined, day: string): Session | null {
+  try {
+    const saved = raw as ReturnType<typeof packSession>;
+    if (!saved || saved.day !== day || !modeInfo(saved.mode) || saved.answers.length >= saved.questions.length) return null;
+    const need = (id: string): Deputy => {
+      const deputy = find(id);
+      if (!deputy?.active) throw new Error(id);
+      return deputy;
+    };
+    return {
+      mode: saved.mode, askGroup: saved.askGroup === true, review: saved.review === true, limit: Number(saved.limit) || 0,
+      ...(saved.daily && { daily: saved.daily }),
+      questions: saved.questions.map(([id, options]) => ({ deputy: need(id as string), options: (options as string[]).map(need) })),
+      answers: saved.answers.map((a) => ({ id: String(a.id), correct: a.correct === true, points: Number(a.points) || 0 })),
+    };
+  } catch {
+    return null;
+  }
 }

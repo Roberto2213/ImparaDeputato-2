@@ -1,6 +1,6 @@
 /** Pezzi piccoli usati in più pagine. */
 import type { ComponentChildren } from 'preact';
-import { familyList, organList } from '../state/data.ts';
+import { familyList, organList, regionList } from '../state/data.ts';
 import type { DeputyView } from '../state/data.ts';
 import { KIND_LABEL, KIND_ORDER } from '../../core/organs.ts';
 import { withQuery } from '../state/router.ts';
@@ -47,6 +47,16 @@ export const OrganSelect = ({ id, value, onChange }: SelectProps) => (
           </optgroup>
         );
       })}
+    </select>
+  </div>
+);
+
+export const RegionSelect = ({ id, value, onChange }: SelectProps) => (
+  <div class="field">
+    <label for={id}>Regione di elezione</label>
+    <select class="form-select" id={id} name={id} value={value} onChange={(e) => onChange(e.currentTarget.value)}>
+      <option value="">Tutte le regioni</option>
+      {regionList.value.map((r) => <option key={r} value={r}>{r}</option>)}
     </select>
   </div>
 );

@@ -12,15 +12,16 @@ const steps = (): [title: string, body: ComponentChildren][] => [
       <p>È un progetto indipendente: non rappresenta la Camera dei deputati né altri enti pubblici.</p>
     </>
   )],
-  ['Sei modi di allenarti', (
+  ['Otto modi di allenarti', (
     <dl class="tour-modes">
       {MODES.map((m) => <div key={m.id}><dt>{m.name} <span>{m.level}</span></dt><dd>{m.description}</dd></div>)}
     </dl>
   )],
   ['Scegli chi allenare', (
     <>
-      <p>Sotto le modalità scegli il gruppo, la commissione, quante domande fare e in che ordine.</p>
+      <p>Sotto le modalità scegli gruppo, commissione, regione, chi non hai ancora imparato, quante domande fare e in quanto tempo.</p>
       <p>Con “Selezione personale” ti alleni solo sui deputati che scegli tu. Poi tocca “Inizia”.</p>
+      <p>In cima trovi la sfida del giorno: dieci volti, uguali per tutti.</p>
     </>
   )],
   ['Ripasso e progressi', (
@@ -31,7 +32,7 @@ const steps = (): [title: string, body: ComponentChildren][] => [
   )],
   ['Deputati ed Emiciclo', (
     <>
-      <p>In “Deputati” cerchi per nome, gruppo, commissione o seggio: la scheda mostra dove siede.</p>
+      <p>In “Deputati” cerchi per nome, gruppo, commissione o seggio: la scheda mostra dove siede e ha uno spazio per i tuoi appunti.</p>
       <p>In “Emiciclo” esplori l'Aula toccando i posti.</p>
       {__APP__ && <p>Nelle impostazioni trovi il promemoria di ripasso e i widget. Tenendo premuta l'icona dell'app trovi le scorciatoie.</p>}
     </>

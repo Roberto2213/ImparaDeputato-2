@@ -1,4 +1,5 @@
 /** Quando ricordare il ripasso, e per quanti. Regole pure: le usa l'app Android per programmare le notifiche. */
+import { SKILLS } from './modes.ts';
 import type { Skill } from './modes.ts';
 import { addDays, dayKey, isDue } from './progress.ts';
 import type { Progress } from './progress.ts';
@@ -9,9 +10,9 @@ export const REMINDER_DAYS = 30;
 export const dueIds = (progress: Progress, ids: string[], skill: Skill, day: string): string[] =>
   ids.filter((id) => isDue(progress.cards[id]?.[skill], day));
 
-/** Quanti deputati saranno da ripassare quel giorno, per il volto o per il seggio. */
+/** Quanti deputati saranno da ripassare quel giorno, per una qualunque abilità. */
 const dueCount = (progress: Progress, ids: string[], day: string): number =>
-  new Set([...dueIds(progress, ids, 'volto', day), ...dueIds(progress, ids, 'seggio', day)]).size;
+  new Set(SKILLS.flatMap((skill) => dueIds(progress, ids, skill, day))).size;
 
 /** Per il widget del ripasso: il conteggio di oggi e dei giorni dopo, se l'app non viene più aperta. */
 export const dueCalendar = (progress: Progress, ids: string[], from: string): { from: string; counts: number[] } =>

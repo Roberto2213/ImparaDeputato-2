@@ -5,16 +5,14 @@ import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Haptics, NotificationType } from '@capacitor/haptics';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { effect } from '@preact/signals';
-import { modeInfo } from '../../quiz/modes.ts';
-import type { Skill } from '../../quiz/modes.ts';
+import { MODE_FOR, modeInfo, SKILLS } from '../../quiz/modes.ts';
 import { dueIds, dueCalendar, reminderPlan, widgetIds } from '../../quiz/reminder.ts';
 import type { Reminder } from '../../quiz/reminder.ts';
-import { setupProblem } from '../../quiz/session.ts';
 import { activeDeputies, deputiesById, seatMap } from './data.ts';
 import { appUrl, nativeFeatures } from './offline.ts';
 import { navigate } from './router.ts';
 import { progress, quizSetup, settings, today } from './store.ts';
-import { finished, pool, session, startReview, startTraining } from './training.ts';
+import { problem, startReview, startTraining, unfinished } from './training.ts';
 
 const CHANNEL = 'ripasso';
 const STORE = 'https://play.google.com/store/apps/details?id=io.github.roberto2213.imparadeputato';
@@ -93,15 +91,14 @@ function run(action: Action): void {
     return;
   }
   // Una partita a metà non si butta via.
-  if (session.value && !finished.value) return navigate('/allenamento');
-  if (action === 'allenati') return setupProblem(pool.value, quizSetup.value.mode) ? navigate('/') : startTraining();
+  if (unfinished.value) return navigate('/allenamento');
+  if (action === 'allenati') return problem.value ? navigate('/') : startTraining();
   const ids = activeDeputies.value.map((d) => d.id);
   const current = modeInfo(quizSetup.value.mode).skill;
-  const other: Skill = current === 'volto' ? 'seggio' : 'volto';
-  for (const skill of [current, other]) {
+  for (const skill of [current, ...SKILLS.filter((s) => s !== current)]) {
     const due = dueIds(progress.value, ids, skill, today());
     if (!due.length) continue;
-    if (skill !== current) quizSetup.value = { ...quizSetup.value, mode: skill === 'volto' ? 'classica' : 'chi-siede' };
+    if (skill !== current) quizSetup.value = { ...quizSetup.value, mode: MODE_FOR[skill] };
     return startReview(due.slice(0, quizSetup.value.rounds));
   }
   navigate('/');

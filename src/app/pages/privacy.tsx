@@ -11,9 +11,9 @@ export const Privacy = () => (
     </section>
     <section class="panel">
       <h2>Che cosa resta sul tuo dispositivo</h2>
-      <p>Progressi, preferenze, selezione dei deputati e foto già viste sono salvati solo sul dispositivo. L'autore non li riceve e non può leggerli.</p>
-      <p>Nell'app Android, se hai attivo il backup di Google, progressi e preferenze sono copiati nel tuo account Google, secondo le impostazioni del telefono.</p>
-      <p>Puoi esportare o cancellare i progressi dalla pagina Progressi. Per eliminare tutto, cancella i dati dell'app o del sito, oppure disinstalla l'app.</p>
+      <p>Progressi, appunti, preferenze, selezione dei deputati e foto già viste sono salvati solo sul dispositivo. L'autore non li riceve e non può leggerli.</p>
+      <p>Nell'app Android, se hai attivo il backup di Google, progressi, appunti e preferenze sono copiati nel tuo account Google, secondo le impostazioni del telefono.</p>
+      <p>Puoi esportare o cancellare progressi e appunti dalla pagina Progressi. Per eliminare tutto, cancella i dati dell'app o del sito, oppure disinstalla l'app.</p>
     </section>
     <section class="panel">
       <h2>A chi si collega</h2>
