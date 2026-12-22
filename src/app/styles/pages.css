@@ -1,4 +1,6 @@
 /* Pagina iniziale */
+/* Le colonne non si allargano oltre lo schermo. Sta prima di tutto: più sotto, sugli schermi larghi, le colonne diventano due. */
+.progress-page, .home, .setup, .progress-page > section { grid-template-columns: minmax(0, 1fr); }
 .home { display: grid; gap: 1.5rem; }
 .home-intro { display: grid; gap: .5rem; }
 .lead { font-size: 1.125rem; line-height: 1.5; font-weight: 400; color: var(--tenue); }
@@ -107,7 +109,6 @@ main > h1 + p { margin: -.5rem 0 1rem; }
 
 /* Progressi */
 .progress-page { display: grid; gap: 1.5rem; }
-.progress-page, .home, .setup, .progress-page > section { grid-template-columns: minmax(0, 1fr); }
 .progress-page > section { display: grid; gap: .75rem; justify-items: start; }
 .progress-page > section > :is(ol, ul, table) { width: 100%; }
 .progress-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
