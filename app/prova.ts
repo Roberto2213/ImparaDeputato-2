@@ -88,6 +88,10 @@ try {
   step('Primo avvio, senza versioni sul server');
   let page = await open();
   await expect(page.locator('h1')).toHaveText('Impara chi siede in Aula', { timeout: 60_000 });
+  await expect(page.locator('.tour')).toBeVisible();
+  await picture('tutorial');
+  await shell('input keyevent 4');
+  await expect(page.locator('.tour')).toHaveCount(0);
   await wait(4000);
   await picture('inizio');
   await page.locator('.bottom-nav a', { hasText: 'Deputati' }).click();

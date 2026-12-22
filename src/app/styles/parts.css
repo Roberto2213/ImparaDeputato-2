@@ -140,3 +140,19 @@ dialog::backdrop { background: rgb(0 20 41 / .7); overflow: hidden; overscroll-b
   .card > header:has(+ form) { padding-block: 0; }
   .card-body { grid-template-columns: 1.25fr 1fr; gap: 2.5rem; padding-block: 1.5rem; }
 }
+
+/* Tutorial */
+dialog:has(> .tour) { width: min(30rem, 100% - 2rem); }
+.tour { display: grid; gap: 1rem; padding: 1.25rem; }
+.tour-count { color: var(--tenue); font-size: .9375rem; padding-right: 3rem; }
+.tour-step { display: grid; gap: .75rem; }
+.tour-step h2 { font-size: 1.375rem; line-height: 1.25; }
+.tour-step h2:focus { outline: none; }
+.tour-modes { display: grid; gap: .625rem; }
+.tour-modes dt span { color: var(--tenue); font-weight: 400; font-size: .875rem; }
+.tour-modes dd { font-size: .9375rem; line-height: 1.35; }
+.tour-actions { display: flex; justify-content: space-between; gap: .75rem; }
+.tour-actions .btn { min-height: 3rem; min-width: 7rem; }
+@media (width < 40rem) {
+  dialog:has(> .tour) { width: 100%; }
+}

@@ -5,6 +5,7 @@ import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, native
 import { href } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import type { Settings as Preferences, Theme } from '../state/store.ts';
+import { tourOpen } from '../state/tour.ts';
 import { Icon } from '../ui/icon.tsx';
 
 const update = (changes: Partial<Preferences>) => (settings.value = { ...settings.value, ...changes });
@@ -61,6 +62,7 @@ export function Settings() {
       <section class="panel">
         <h2>App</h2>
         <div class="actions">
+          <button class="btn btn-outline-primary" type="button" onClick={() => (tourOpen.value = true)}>Rivedi il tutorial</button>
           {installPrompt.value && <button class="btn btn-outline-primary" type="button" onClick={() => void installApp()}>Installa l'app</button>}
           <button class="btn btn-outline-primary" type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti{__APP__ ? '' : " dell'app"}</button>
           {outdatedApp.value && __REPOSITORY__ && <a class="btn btn-outline-primary" href={APK_URL}>Scarica l'app per Android</a>}

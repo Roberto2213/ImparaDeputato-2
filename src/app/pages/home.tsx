@@ -51,7 +51,7 @@ export function Home() {
           ))}
         </fieldset>
         <p class="mode-description" aria-live="polite">
-          {mode.description}{record !== undefined && ` Il tuo record: ${record}% di risposte esatte.`}
+          <strong>{mode.name}</strong> ({mode.level.toLowerCase()}): {mode.description}{record !== undefined && ` Il tuo record: ${record}% di risposte esatte.`}
         </p>
         <Who />
         <div class="start">

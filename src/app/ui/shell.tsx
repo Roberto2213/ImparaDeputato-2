@@ -10,6 +10,7 @@ import { inTraining } from '../pages/training.tsx';
 import { Freshness } from '../pages/home.tsx';
 import { DeputyCard } from './deputy-card.tsx';
 import { Icon } from './icon.tsx';
+import { Tour } from './tour.tsx';
 import type { IconName } from './icon.tsx';
 
 const PAGES: [to: string, label: string, icon: IconName][] = [
@@ -97,6 +98,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
         </nav>
       )}
       <DeputyCard />
+      <Tour />
       {updateReady.value && !playing && (
         <div class="avviso-versione" role="status">
           <p>È pronta una nuova versione{__APP__ ? ' dell\'app e dei dati' : ' del sito'}.</p>

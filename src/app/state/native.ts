@@ -12,6 +12,7 @@ import { effect } from '@preact/signals';
 import { dataset } from './data.ts';
 import { startDevice } from './device.ts';
 import { settings } from './store.ts';
+import { closeTour, tourOpen } from './tour.ts';
 
 interface Release {
   versione: string;
@@ -86,7 +87,7 @@ export async function startNative(onOutcome: (outcome: Outcome) => void): Promis
     const style = { sistema: SystemBarsStyle.Default, chiaro: SystemBarsStyle.Light, scuro: SystemBarsStyle.Dark }[settings.value.theme];
     void SystemBars.setStyle({ style: edgeToEdge ? style : SystemBarsStyle.Dark, bar: SystemBarType.NavigationBar });
   });
-  void App.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : void App.minimizeApp()));
+  void App.addListener('backButton', ({ canGoBack }) => (tourOpen.value ? closeTour() : canGoBack ? history.back() : void App.minimizeApp()));
   const check = () => void checkRelease().then(onOutcome, () => { /* senza rete si resta alla versione che c'è */ });
   void App.addListener('resume', check);
   check();

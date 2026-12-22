@@ -44,24 +44,25 @@
   .home-board figcaption > :last-child { font-size: .9375rem; line-height: 1.35; }
   .home-board .board circle:not([data-off]) { stroke-width: 10; }
   .home-board { order: 1; }
-  .home-intro h1 { font-size: 1.5rem; }
+  .home-intro h1 { font-size: 1.375rem; }
+  .modes legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .home .lead { display: none; }
   .setup { display: flex; flex-direction: column; }
   .modes { grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); gap: .5rem; }
-  .mode { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; row-gap: .25rem; min-height: 4.5rem; padding: .5rem .25rem; text-align: center; }
+  .mode { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; row-gap: .125rem; min-height: 4.5rem; padding: .375rem .25rem; text-align: center; }
   .mode .icon { grid-row: auto; width: 1.5rem; height: 1.5rem; }
   .mode-name { font-size: .875rem; line-height: 1.2; }
-  .mode-level { display: none; }
-  .mode-description { order: 1; font-size: .9375rem; line-height: 1.35; }
-  .who { order: 0; border-top: 0; padding-top: 0; }
+  .mode-level { font-size: .75rem; }
+  .mode-description { font-size: .9375rem; line-height: 1.35; padding: .5rem .75rem; border-left: 4px solid var(--blu); background: var(--scelta); }
+  .who { border-top: 0; padding-top: 0; }
   .who legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .who label { font-size: .875rem; }
   .who-fields > * { min-width: 0; }
   .who-fields { align-items: end; }
   .who :is(.form-select, .form-control) { min-height: 2.75rem; }
   .home { gap: 1rem; }
-  .setup { gap: .875rem; }
-  .start { order: 2; gap: .25rem .5rem; margin: 0 calc(-1 * var(--margine)); padding: .5rem var(--margine); border-top: 1px solid var(--linea); }
+  .setup { gap: .625rem; }
+  .start { gap: .25rem .5rem; margin: 0 calc(-1 * var(--margine)); padding: .5rem var(--margine); border-top: 1px solid var(--linea); }
   .start .btn { flex: 0 1 auto; min-height: 3rem; padding: 0 1rem; font-size: 1.0625rem; }
   .start p { flex: 1 1 5rem; min-width: 0; font-size: .875rem; }
 }
