@@ -1,11 +1,9 @@
 name: App Android
 
-# Serve solo quando cambia la parte Android: dati e pagine arrivano alle app già installate con "Pubblica il sito".
+# Si avvia solo a mano (Actions → App Android → Run workflow), quando cambia la parte Android: dati e pagine
+# arrivano alle app già installate con "Pubblica il sito".
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['android/**', 'capacitor.config.ts', '.github/workflows/app-android.yml', 'app/prova.ts']
 
 permissions:
   contents: read

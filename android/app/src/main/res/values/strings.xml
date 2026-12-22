@@ -7,4 +7,13 @@
     <string name="sc_ripassa">Ripassa</string>
     <string name="sc_allenati">Allenati</string>
     <string name="sc_cerca">Cerca deputato</string>
+    <string name="widget_name">Chi è?</string>
+    <string name="widget_description">Una foto da riconoscere sulla schermata principale</string>
+    <string name="widget_photo">Foto di un deputato</string>
+    <string name="widget_reveal">Scopri</string>
+    <string name="widget_next">Avanti</string>
+    <string name="widget_retry">Riprova</string>
+    <string name="widget_seat">seggio %1$d</string>
+    <string name="widget_open_app">Apri l\'app una volta</string>
+    <string name="widget_offline">Foto non disponibili</string>
 </resources>

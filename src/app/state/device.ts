@@ -1,15 +1,16 @@
 /** Solo nell'app Android: promemoria di ripasso, vibrazione e scorciatoie sull'icona. */
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Haptics, NotificationType } from '@capacitor/haptics';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { effect } from '@preact/signals';
 import { modeInfo } from '../../quiz/modes.ts';
 import type { Skill } from '../../quiz/modes.ts';
-import { dueIds, reminderPlan } from '../../quiz/reminder.ts';
+import { dueIds, reminderPlan, widgetIds } from '../../quiz/reminder.ts';
 import type { Reminder } from '../../quiz/reminder.ts';
 import { setupProblem } from '../../quiz/session.ts';
-import { activeDeputies, seatMap } from './data.ts';
+import { activeDeputies, deputiesById, seatMap } from './data.ts';
 import { nativeFeatures } from './offline.ts';
 import { navigate } from './router.ts';
 import { progress, quizSetup, settings, today } from './store.ts';
@@ -25,7 +26,10 @@ export function startDevice(): void {
   void App.addListener('appUrlOpen', ({ url }) => {
     const action = /^imparadeputato:\/\/apri\/(ripassa|allenati|cerca)$/.exec(url)?.[1] as Action | undefined;
     if (action) whenReady(() => run(action));
+    const deputy = /^imparadeputato:\/\/apri\/deputato\/(\d+)$/.exec(url)?.[1];
+    if (deputy) whenReady(() => navigate(`/deputati?scheda=${deputy}`));
   });
+  effect(writeWidget);
   if (!reminder) return;
   void LocalNotifications.addListener('localNotificationActionPerformed', () => whenReady(() => run('ripassa')));
   effect(() => {
@@ -34,6 +38,18 @@ export function startDevice(): void {
     const ids = activeDeputies.value.map((d) => d.id);
     queue(on ? reminderPlan(progress.value, ids, reminderTime, new Date()) : []);
   });
+}
+
+/** L'elenco da cui il widget sulla schermata principale pesca le foto. */
+function writeWidget(): void {
+  if (!activeDeputies.value.length) return;
+  const ids = widgetIds(progress.value, activeDeputies.value.map((d) => d.id), today());
+  const list = ids.map((id) => {
+    const d = deputiesById.value.get(id)!;
+    return { id, name: d.fullName, group: d.groupName, seat: d.seat, photo: d.photoUrl };
+  });
+  void Filesystem.writeFile({ path: 'widget.json', data: JSON.stringify(list), directory: Directory.Data, encoding: Encoding.UTF8 })
+    .catch(() => { /* il widget tiene l'elenco di prima */ });
 }
 
 function whenReady(task: () => void): void {

@@ -61,7 +61,7 @@ Le correzioni a mano stanno in `public/dati/correzioni.json`: si sommano ai dati
 
 In più del sito ha il **promemoria di ripasso** (notifica nei giorni in cui c'è qualcuno da ripassare, programmata sul telefono senza server), la **vibrazione** sulle risposte e le **scorciatoie** tenendo premuta l'icona: Ripassa, Allenati, Cerca deputato.
 
-“Pubblica il sito” prepara il pacchetto a ogni pubblicazione. L'APK va rifatto solo se cambia la parte Android (`android/`, `capacitor.config.ts`, i componenti nativi): se ne occupa “App Android”, che prova l'app in due telefoni simulati, la firma e la mette tra le [versioni](../../releases). Quando si rifà:
+“Pubblica il sito” prepara il pacchetto a ogni pubblicazione. L'APK va rifatto solo se cambia la parte Android (`android/`, `capacitor.config.ts`, i componenti nativi): se ne occupa “App Android”, da avviare a mano (**Actions → App Android → Run workflow**), che prova l'app in due telefoni simulati, la firma e la mette tra le [versioni](../../releases). Quando si rifà:
 
 1. aumentare `versionCode` e `versionName` in `android/app/build.gradle`;
 2. se il sito non può più funzionare con le app già installate, portare allo stesso numero `MIN_SHELL` in `vite.config.ts`: chi ha l'app vecchia riceve l'invito a scaricare la nuova.

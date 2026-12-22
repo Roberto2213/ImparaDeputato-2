@@ -11,4 +11,10 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        WidgetProvider.fillEmpty(this);
+    }
 }

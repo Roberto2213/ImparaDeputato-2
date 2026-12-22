@@ -27,3 +27,14 @@ export function reminderPlan(progress: Progress, ids: string[], time: string, no
   }
   return plan;
 }
+
+/** Quanti deputati tiene in rotazione il widget. */
+const WIDGET_SIZE = 40;
+
+/** Per il widget: prima quelli da ripassare, poi quelli mai visti; se non bastano, tutti. */
+export function widgetIds(progress: Progress, ids: string[], day: string): string[] {
+  const due = dueIds(progress, ids, 'volto', day);
+  const unseen = ids.filter((id) => !progress.cards[id]?.volto);
+  const first = [...due, ...unseen];
+  return (first.length >= 8 ? first : [...first, ...ids.filter((id) => !first.includes(id))]).slice(0, WIDGET_SIZE);
+}
