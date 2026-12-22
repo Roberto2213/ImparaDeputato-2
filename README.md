@@ -15,7 +15,7 @@ Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto22
 
 ## Da dove vengono i dati
 
-Ogni giorno `pipeline/` legge le fonti ufficiali della Camera e le confronta tra loro:
+Il 1° e il 15 di ogni mese `pipeline/` legge le fonti ufficiali della Camera e le confronta tra loro:
 
 | Dato | Fonte principale |
 | --- | --- |
@@ -55,6 +55,17 @@ Non ci sono password nel codice né un server che le custodisca. Si entra con un
 
 Le correzioni a mano stanno in `public/dati/correzioni.json`: si sommano ai dati ufficiali, sopravvivono agli aggiornamenti e spariscono da sole quando la Camera riporta lo stesso valore.
 
+## App Android
+
+È il sito stesso, chiuso in un'app con [Capacitor](https://capacitorjs.com). **Si aggiorna da sola**: a ogni apertura confronta la sua versione con quella pubblicata su GitHub Pages e, se è diversa (codice o dati), scarica un pacchetto di circa 300 KB, ne verifica l'impronta e lo usa dall'avvio successivo, o subito toccando “Aggiorna”. Se la versione nuova non parte, torna a quella di prima. Senza rete usa quella che ha.
+
+“Pubblica il sito” prepara il pacchetto a ogni pubblicazione. L'APK va rifatto solo se cambia la parte Android (`android/`, `capacitor.config.ts`, i componenti nativi): se ne occupa “App Android”, che prova l'app in due telefoni simulati, la firma e la mette tra le [versioni](../../releases). Quando si rifà:
+
+1. aumentare `versionCode` e `versionName` in `android/app/build.gradle`;
+2. se il sito non può più funzionare con le app già installate, portare allo stesso numero `MIN_SHELL` in `vite.config.ts`: chi ha l'app vecchia riceve l'invito a scaricare la nuova.
+
+La firma usa due segreti del repository (**Settings → Secrets and variables → Actions**): `ANDROID_CHIAVE`, il file della chiave in base64, e `ANDROID_CHIAVE_PASSWORD`. La chiave **non va mai messa nel repository** e va conservata: senza la stessa chiave Android rifiuta gli aggiornamenti dell'APK.
+
 ## Lavorare sul codice
 
 Serve Node 22.18 o successivo.
@@ -65,6 +76,7 @@ npm run dev        # sito in locale
 npm test           # prove della logica e delle fonti
 npm run test:e2e   # prove nel browser (la prima volta: npx playwright install chromium)
 npm run build      # controllo dei tipi e compilazione
+npm run build:app  # la versione per l'app Android (serve Node 24 per i comandi di Capacitor)
 ```
 
 | Cartella | Contenuto |
@@ -73,6 +85,7 @@ npm run build      # controllo dei tipi e compilazione
 | `src/quiz/` | regole delle modalità, punteggi, ripasso programmato |
 | `src/app/` | interfaccia (Preact) |
 | `src/sw.js` | uso senza rete |
+| `app/`, `android/` | pacchetto degli aggiornamenti, prova nell'emulatore, progetto Android |
 | `pipeline/` | scaricamento e aggiornamento dei dati, senza dipendenze |
 | `tests/` | prove, con estratti reali delle pagine della Camera |
 
@@ -80,4 +93,4 @@ npm run build      # controllo dei tipi e compilazione
 
 Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Realizzato da Roberto Bastevole.
 
-Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Grafica: [Bootstrap Italia](https://github.com/italia/bootstrap-italia), BSD 3-Clause. Carattere Titillium Web: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)).
+Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Grafica: [Bootstrap Italia](https://github.com/italia/bootstrap-italia), BSD 3-Clause. Carattere Titillium Web: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)). App: [Capacitor](https://github.com/ionic-team/capacitor), MIT, e [capacitor-updater](https://github.com/Cap-go/capacitor-updater), MPL-2.0.

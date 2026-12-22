@@ -29,6 +29,23 @@ const getJson = async <T>(url: string): Promise<T> => {
   return (await response.json()) as T;
 };
 
+/** La versione scaricata, da attivare alla prossima apertura: mai da sola a metà di un allenamento. */
+const READY = 'versione-pronta';
+
+/** Vero se l'app sta ripartendo con la versione scaricata la volta scorsa. Ci prova una volta sola. */
+async function openReady(): Promise<boolean> {
+  const id = localStorage.getItem(READY);
+  if (!id) return false;
+  localStorage.removeItem(READY);
+  try {
+    if ((await CapacitorUpdater.current()).bundle.id === id) return false;
+    await CapacitorUpdater.set({ id });
+    return true;
+  } catch {
+    return false; // non c'è più, per esempio dopo aver installato un APK nuovo
+  }
+}
+
 let running: Promise<Outcome> | null = null;
 
 /** Più richieste insieme (avvio, ritorno all'app, pulsante) fanno un solo controllo. */
@@ -44,9 +61,7 @@ async function findRelease(): Promise<Outcome> {
   let bundle = bundles.find((b) => b.version === remote.versione && (b.status === 'pending' || b.status === 'success'));
   if (!bundle) {
     bundle = await CapacitorUpdater.download({ url: `${__SITE__}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
-    // Senza questa attesa il cambio avverrebbe passando a un'altra app, a metà di un allenamento.
-    await CapacitorUpdater.setMultiDelay({ delayConditions: [{ kind: 'kill' }] });
-    await CapacitorUpdater.next({ id: bundle.id });
+    localStorage.setItem(READY, bundle.id);
     const { bundle: current } = await CapacitorUpdater.current();
     for (const old of bundles) if (old.id !== current.id && old.id !== 'builtin') await CapacitorUpdater.delete({ id: old.id }).catch(() => { /* ci si riprova la prossima volta */ });
   }
@@ -54,7 +69,9 @@ async function findRelease(): Promise<Outcome> {
   return { state: 'pronta', apply: () => void CapacitorUpdater.set({ id }) };
 }
 
-export function startNative(onOutcome: (outcome: Outcome) => void): void {
+export async function startNative(onOutcome: (outcome: Outcome) => void): Promise<void> {
+  // Va fatto prima di notifyAppReady, che altrimenti direbbe buona la versione nuova senza averla vista partire.
+  if (await openReady()) return;
   // La versione è buona solo se è arrivata a mostrare i deputati.
   const stop = effect(() => {
     if (dataset.value) void CapacitorUpdater.notifyAppReady();
