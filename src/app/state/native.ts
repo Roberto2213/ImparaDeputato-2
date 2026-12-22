@@ -60,10 +60,12 @@ export function startNative(onOutcome: (outcome: Outcome) => void): void {
     if (dataset.value) void CapacitorUpdater.notifyAppReady();
   });
   addEventListener('pagehide', stop, { once: true });
-  // La barra dei pulsanti di Android segue il tema scelto; quella in alto sta sempre sul blu della testata.
+  // La barra in alto sta sempre sul blu della testata. Quella dei pulsanti segue il tema scelto, ma con i browser
+  // di sistema precedenti al 140 la pagina non arriva fin lì sotto: resta il blu dell'app, con i pulsanti chiari.
+  const edgeToEdge = Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1]) >= 140;
   effect(() => {
     const style = { sistema: SystemBarsStyle.Default, chiaro: SystemBarsStyle.Light, scuro: SystemBarsStyle.Dark }[settings.value.theme];
-    void SystemBars.setStyle({ style, bar: SystemBarType.NavigationBar });
+    void SystemBars.setStyle({ style: edgeToEdge ? style : SystemBarsStyle.Dark, bar: SystemBarType.NavigationBar });
   });
   void App.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : void App.minimizeApp()));
   const check = () => void checkRelease().then(onOutcome, () => { /* senza rete si resta alla versione che c'è */ });

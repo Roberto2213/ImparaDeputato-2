@@ -51,9 +51,15 @@ async function open(): Promise<Page> {
   await shell(`am start -W -n ${PKG}/.MainActivity`);
   return (await device.webView({ pkg: PKG })).page();
 }
-async function reopen(): Promise<Page> {
+/** Come fa una persona: prima esce dall'app, poi la chiude. */
+async function close(): Promise<void> {
+  await shell('input keyevent 3');
+  await wait(3000);
   await shell(`am force-stop ${PKG}`);
-  await wait(2000);
+  await wait(1000);
+}
+async function reopen(): Promise<Page> {
+  await close();
   return open();
 }
 async function search(page: Page, name: string, found: number): Promise<void> {
@@ -66,6 +72,7 @@ try {
   execFileSync('adb', ['reverse', `tcp:${PORT}`, `tcp:${PORT}`]);
   await device.installApk(readFileSync(APK));
 
+  console.log((await shell('dumpsys webviewupdate')).split('\n').find((l) => l.includes('Current WebView')));
   step('Primo avvio, senza versioni sul server');
   let page = await open();
   await expect(page.locator('h1')).toHaveText('Impara chi siede in Aula', { timeout: 60_000 });
@@ -99,11 +106,15 @@ try {
   await expect(page.locator('.feedback')).toBeVisible();
   const saved = await page.evaluate(() => localStorage.getItem('progressi'));
   expect(saved).toBeTruthy();
+  const progressKept = async (when: string) => expect(await page.evaluate(() => localStorage.getItem('progressi')), `progressi conservati ${when}`).toBe(saved);
+  page = await reopen();
+  await progressKept('chiudendo l\'app');
 
   step('Esce una versione nuova: l\'app la scarica e la propone');
   publish('prova-1', 'Zzprimo');
   page = await reopen();
   await expect(page.locator('.avviso-versione')).toBeVisible({ timeout: 60_000 });
+  await progressKept('prima di aggiornare');
   await wait(1000);
   await picture('avviso');
   await search(page, 'zzprimo', 0);
@@ -112,7 +123,7 @@ try {
   page = await (await device.webView({ pkg: PKG })).page();
   await search(page, 'zzprimo', 1);
   await picture('aggiornata');
-  expect(await page.evaluate(() => localStorage.getItem('progressi')), 'progressi conservati').toBe(saved);
+  await progressKept('aggiornando');
 
   step('Un\'altra versione, senza toccare nulla: entra alla riapertura');
   publish('prova-2', 'Zzsecondo');
@@ -125,12 +136,12 @@ try {
   publish('prova-3', 'Zzterzo', true);
   page = await reopen();
   await expect(page.locator('.avviso-versione')).toBeVisible({ timeout: 60_000 });
-  await shell(`am force-stop ${PKG}`);
-  await wait(2000);
+  await close();
   await shell(`am start -W -n ${PKG}/.MainActivity`);
   await wait(25_000);
   page = await (await device.webView({ pkg: PKG })).page();
   await search(page, 'zzsecondo', 1);
+  await progressKept('dopo il ritorno indietro');
   const downloads = () => requests.filter((r) => r.endsWith('prova-3.zip')).length;
   const before = downloads();
   page = await reopen();

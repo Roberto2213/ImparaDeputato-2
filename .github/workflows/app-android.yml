@@ -18,6 +18,11 @@ jobs:
   prova:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Il secondo ha un browser di sistema recente, che disegna anche sotto le barre di Android.
+        telefono: [{ api: '36', immagine: google_apis }, { api: '37.0', immagine: google_apis_ps16k }]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -42,8 +47,8 @@ jobs:
       - name: Prova l'app in un telefono Android simulato
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 36
-          target: google_apis
+          api-level: ${{ matrix.telefono.api }}
+          target: ${{ matrix.telefono.immagine }}
           arch: x86_64
           profile: pixel_7
           disable-animations: true
@@ -63,7 +68,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: schermate
+          name: schermate-${{ matrix.telefono.api }}
           path: test-results/app/schermate
 
   apk:

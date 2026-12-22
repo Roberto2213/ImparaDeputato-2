@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Si vede dietro le barre di sistema quando il browser di sistema è precedente al 140. -->
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 
 
