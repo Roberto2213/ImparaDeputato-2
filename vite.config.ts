@@ -13,7 +13,7 @@ const site = (process.env['SITE_URL'] || 'https://roberto2213.github.io/ImparaDe
 const MIN_SHELL = 1;
 
 /** Pagine con un indirizzo proprio: GitHub Pages non sa reindirizzarle a index.html, quindi ognuna ha la sua copia. */
-const ROUTES = ['allenamento', 'selezione', 'deputati', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'amministrazione', '404'];
+const ROUTES = ['allenamento', 'selezione', 'deputati', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'privacy', 'amministrazione', '404'];
 
 /** File serviti così come sono e necessari anche senza rete. */
 const STATIC = ['manifest.webmanifest', 'icons/icona.svg', 'icons/icona-192.png', 'audio/inizio.mp3', 'audio/corretto.mp3', 'audio/sbagliato.mp3'];
@@ -30,7 +30,7 @@ const contentPolicy = (app: boolean): Plugin => ({
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${hash(m[1]!, 'base64')}'`);
       const policy = [
         "default-src 'self'", `script-src 'self' ${inline.join(' ')}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:",
-        `connect-src 'self' https://api.github.com${app ? ` ${new URL(site).origin}` : ''}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+        `connect-src 'self' ${app ? new URL(site).origin : 'https://api.github.com'}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'",
       ].join('; ');
       return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
     },

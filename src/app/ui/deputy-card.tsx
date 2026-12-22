@@ -74,6 +74,7 @@ function Card({ deputy }: { deputy: DeputyView }) {
             </div>
           )}
           <footer>
+            {(__APP__ || 'share' in navigator) && <button class="btn btn-outline-primary" type="button" onClick={() => void share(deputy)}><Icon name="condividi" /> Condividi</button>}
             <a href={officialPage(deputy.id)} target="_blank" rel="noopener">Scheda sul sito della Camera <Icon name="fuori" /></a>
             {deputy.edited && <span>Alcuni dati sono stati corretti a mano dall'amministratore.</span>}
           </footer>
@@ -81,6 +82,13 @@ function Card({ deputy }: { deputy: DeputyView }) {
       )}
     </article>
   );
+}
+
+/** L'indirizzo è quello del sito: chi lo riceve apre la scheda anche senza l'app. */
+async function share(deputy: DeputyView): Promise<void> {
+  const url = `${__SITE__}/deputati?scheda=${deputy.id}`;
+  if (__APP__) return (await import('../state/native.ts')).shareLink(deputy.fullName, url);
+  await navigator.share({ title: deputy.fullName, url }).catch(() => { /* chiuso senza scegliere */ });
 }
 
 /** Le prime due sempre; le altre, sul telefono, si aprono: così sotto si vede subito il posto in Aula. */

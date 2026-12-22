@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(DevicePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
@@ -16,5 +17,6 @@ public class MainActivity extends BridgeActivity {
     public void onStop() {
         super.onStop();
         WidgetProvider.fillEmpty(this);
+        DueWidgetProvider.refresh(this);
     }
 }

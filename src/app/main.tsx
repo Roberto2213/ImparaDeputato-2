@@ -9,6 +9,7 @@ import { Home } from './pages/home.tsx';
 import { Training } from './pages/training.tsx';
 import { Deputies, Selection } from './pages/deputies.tsx';
 import { Hemicycle } from './pages/hemicycle.tsx';
+import { Privacy } from './pages/privacy.tsx';
 import { ProgressPage } from './pages/progress.tsx';
 import { News } from './pages/news.tsx';
 import { Settings } from './pages/settings.tsx';
@@ -25,7 +26,9 @@ const ROUTES: Record<string, [ComponentType, title: string]> = {
   '/progressi': [ProgressPage, 'I tuoi progressi'],
   '/novita': [News, 'Novità e controlli sui dati'],
   '/impostazioni': [Settings, 'Impostazioni'],
-  '/amministrazione': [lazy(() => import('./admin/admin.tsx')), 'Amministrazione'],
+  '/privacy': [Privacy, 'Privacy'],
+  // I dati si correggono dal sito: nell'app non serve, e chi la controlla per Google Play non potrebbe entrarci.
+  ...(__APP__ ? {} : { '/amministrazione': [lazy(() => import('./admin/admin.tsx')), 'Amministrazione'] }),
 };
 
 const NotFound = () => (

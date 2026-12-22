@@ -101,7 +101,7 @@ jobs:
         env:
           CHIAVE: ${{ secrets.ANDROID_CHIAVE }}
       - name: Compila l'app
-        run: npm run build:app && npx cap sync android && cd android && ./gradlew assembleRelease --console=plain
+        run: npm run build:app && npx cap sync android && cd android && ./gradlew testDebugUnitTest assembleRelease bundleRelease --console=plain
         env:
           CHIAVE_FILE: ${{ steps.chiave.outputs.file }}
           CHIAVE_PASSWORD: ${{ secrets.ANDROID_CHIAVE_PASSWORD }}
@@ -109,7 +109,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
       # Con la chiave la versione è pubblica; senza, l'APK non firmato resta in una bozza che vede solo chi gestisce il repository.
       - name: Mette l'APK tra le versioni
         run: |

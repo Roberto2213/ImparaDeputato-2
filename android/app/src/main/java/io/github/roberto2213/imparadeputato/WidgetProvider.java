@@ -9,7 +9,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.net.Uri;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.io.ByteArrayOutputStream;
@@ -20,8 +19,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -121,7 +118,7 @@ public class WidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_detail, context.getString(deputies.isEmpty() ? R.string.widget_open_app : R.string.widget_offline));
             views.setTextViewText(R.id.widget_button, context.getString(R.string.widget_retry));
             views.setOnClickPendingIntent(R.id.widget_button, broadcast(context, NEXT, widget));
-            views.setOnClickPendingIntent(R.id.widget_text, open(context, null));
+            views.setOnClickPendingIntent(R.id.widget_text, WidgetFiles.open(context, null));
         } else {
             state.edit().putString("id" + widget, deputy.optString("id")).apply();
             views.setViewVisibility(R.id.widget_photo, View.VISIBLE);
@@ -134,7 +131,7 @@ public class WidgetProvider extends AppWidgetProvider {
             PendingIntent tap = broadcast(context, reveal ? NEXT : REVEAL, widget);
             views.setOnClickPendingIntent(R.id.widget_button, tap);
             views.setOnClickPendingIntent(R.id.widget_photo, tap);
-            views.setOnClickPendingIntent(R.id.widget_text, reveal ? open(context, deputy.optString("id")) : tap);
+            views.setOnClickPendingIntent(R.id.widget_text, reveal ? WidgetFiles.open(context, "deputato/" + deputy.optString("id")) : tap);
         }
         manager.updateAppWidget(widget, views);
     }
@@ -144,21 +141,15 @@ public class WidgetProvider extends AppWidgetProvider {
         return PendingIntent.getBroadcast(context, widget, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Apre l'app, sulla scheda del deputato se indicato. */
-    private static PendingIntent open(Context context, String deputy) {
-        Intent intent = new Intent(context, MainActivity.class);
-        if (deputy != null) intent.setAction(Intent.ACTION_VIEW).setData(Uri.parse("imparadeputato://apri/deputato/" + deputy));
-        return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
     private static List<JSONObject> read(Context context) {
         List<JSONObject> list = new ArrayList<>();
+        String json = WidgetFiles.read(context, "widget.json");
+        if (json == null) return list;
         try {
-            File file = new File(context.getFilesDir(), "widget.json");
-            JSONArray array = new JSONArray(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+            JSONArray array = new JSONArray(json);
             for (int i = 0; i < array.length(); i++) list.add(array.getJSONObject(i));
-        } catch (IOException | JSONException e) {
-            // L'app non è ancora stata aperta.
+        } catch (JSONException e) {
+            list.clear();
         }
         return list;
     }

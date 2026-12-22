@@ -10,14 +10,15 @@ export const PHOTO_CACHE = 'foto';
 export const updateReady = signal<(() => void) | null>(null);
 /** L'app Android installata è troppo vecchia per le versioni nuove del sito: ne serve una nuova. */
 export const outdatedApp = signal(false);
-export const APK_URL = `https://github.com/${__REPOSITORY__}/releases/latest/download/ImparaDeputato.apk`;
+/** Da dove prendere l'app nuova: Google Play per chi l'ha installata da lì (lo impongono le sue regole), altrimenti l'APK. */
+export const appUrl = signal(`https://github.com/${__REPOSITORY__}/releases/latest/download/ImparaDeputato.apk`);
 
 const noteOutcome = (outcome: Outcome): void => {
   outdatedApp.value = outcome.state === 'app-vecchia';
   updateReady.value = outcome.state === 'pronta' ? outcome.apply : null;
 };
 /** Che cosa sa fare l'app Android installata; nel sito resta tutto falso. */
-export const nativeFeatures = signal({ reminder: false, vibration: false });
+export const nativeFeatures = signal({ reminder: false, vibration: false, widget: false });
 export const installPrompt = signal<InstallPromptEvent | null>(null);
 export const savedPhotos = signal(0);
 

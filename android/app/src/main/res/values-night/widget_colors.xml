@@ -2,4 +2,5 @@
 <resources>
     <color name="widget_background">#17263a</color>
     <color name="widget_text">#e8eef5</color>
+    <color name="widget_accent">#80b8ff</color>
 </resources>

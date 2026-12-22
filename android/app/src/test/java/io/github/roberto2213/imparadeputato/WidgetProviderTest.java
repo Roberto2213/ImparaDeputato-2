@@ -15,6 +15,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.time.LocalDate;
 import java.util.function.BooleanSupplier;
 import org.junit.Before;
 import org.junit.Test;
@@ -97,5 +98,26 @@ public class WidgetProviderTest {
         await(() -> text(widget, R.id.widget_button).equals("Riprova"));
         assertEquals("Apri l'app una volta", text(widget, R.id.widget_detail));
         assertEquals(View.GONE, widgets.getViewFor(widget).findViewById(R.id.widget_photo).getVisibility());
+    }
+
+    @Test
+    public void contaIRipassiDelGiorno() {
+        String json = "{\"from\":\"2026-12-22\",\"counts\":[0,3,7]}";
+        assertEquals(0, DueWidgetProvider.due(json, LocalDate.of(2026, 12, 22)));
+        assertEquals(3, DueWidgetProvider.due(json, LocalDate.of(2026, 12, 23)));
+        assertEquals("dopo l'ultimo giorno vale l'ultimo", 7, DueWidgetProvider.due(json, LocalDate.of(2027, 3, 1)));
+        assertEquals("orologio spostato indietro", 0, DueWidgetProvider.due(json, LocalDate.of(2026, 1, 1)));
+        assertEquals(-1, DueWidgetProvider.due(null, LocalDate.of(2026, 12, 22)));
+        assertEquals(-1, DueWidgetProvider.due("{}", LocalDate.of(2026, 12, 22)));
+    }
+
+    @Test
+    public void ilWidgetDelRipassoMostraIlConteggio() throws Exception {
+        String json = "{\"from\":\"2020-01-01\",\"counts\":[4]}";
+        Files.write(new File(context.getFilesDir(), "ripasso.json").toPath(), json.getBytes(StandardCharsets.UTF_8));
+        int widget = widgets.createWidget(DueWidgetProvider.class, R.layout.widget_due);
+        DueWidgetProvider.refresh(context);
+        assertEquals("4", text(widget, R.id.widget_due_count));
+        assertEquals("deputati da ripassare", text(widget, R.id.widget_due_text));
     }
 }

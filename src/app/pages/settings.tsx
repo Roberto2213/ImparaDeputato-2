@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { activeDeputies } from '../state/data.ts';
 import { MAX_LEARNED } from '../../quiz/progress.ts';
-import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, nativeFeatures, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
+import { appUrl, checkForUpdate, outdatedApp, installApp, installPrompt, nativeFeatures, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
 import { href } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import type { Settings as Preferences, Theme } from '../state/store.ts';
@@ -40,6 +40,7 @@ export function Settings() {
         )}
       </section>
       {__APP__ && nativeFeatures.value.reminder && <Reminders />}
+      {__APP__ && nativeFeatures.value.widget && <Widgets />}
       <section class="panel">
         <h2>Senza connessione</h2>
         <p>{__APP__ ? "L'app funziona anche senza rete." : 'Il sito funziona anche senza rete dopo la prima visita.'} Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
@@ -65,15 +66,33 @@ export function Settings() {
           <button class="btn btn-outline-primary" type="button" onClick={() => (tourOpen.value = true)}>Rivedi il tutorial</button>
           {installPrompt.value && <button class="btn btn-outline-primary" type="button" onClick={() => void installApp()}>Installa l'app</button>}
           <button class="btn btn-outline-primary" type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti{__APP__ ? '' : " dell'app"}</button>
-          {outdatedApp.value && __REPOSITORY__ && <a class="btn btn-outline-primary" href={APK_URL}>Scarica l'app per Android</a>}
+          {outdatedApp.value && __REPOSITORY__ && <a class="btn btn-outline-primary" href={appUrl.value}>Scarica l'app per Android</a>}
         </div>
         <p role="status">{updateMessage}</p>
       </section>
-      <section class="panel">
-        <h2>Amministrazione</h2>
-        <p><a href={href('/amministrazione')}><Icon name="lucchetto" /> Aggiorna e correggi i dati</a></p>
-      </section>
+      {!__APP__ && (
+        <section class="panel">
+          <h2>Amministrazione</h2>
+          <p><a href={href('/amministrazione')}><Icon name="lucchetto" /> Aggiorna e correggi i dati</a></p>
+        </section>
+      )}
+      <p><a href={href('/privacy')}>Informativa sulla privacy</a></p>
     </div>
+  );
+}
+
+/** Solo nell'app Android. */
+function Widgets() {
+  const add = async (name: 'chi-e' | 'ripasso') => (await import('../state/device.ts')).addWidget(name);
+  return (
+    <section class="panel">
+      <h2>Widget</h2>
+      <p>Allenati dalla schermata principale del telefono, senza aprire l'app.</p>
+      <div class="actions">
+        <button class="btn btn-outline-primary" type="button" onClick={() => void add('chi-e')}>Aggiungi “Chi è?”</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => void add('ripasso')}>Aggiungi “Da ripassare”</button>
+      </div>
+    </section>
   );
 }
 

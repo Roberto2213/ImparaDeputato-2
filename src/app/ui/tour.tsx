@@ -6,7 +6,12 @@ import { closeTour, tourOpen } from '../state/tour.ts';
 import { Dialog } from './dialog.tsx';
 
 const steps = (): [title: string, body: ComponentChildren][] => [
-  ['Benvenuto in ImparaDeputato', <p>Qui impari a riconoscere i deputati: il volto, il gruppo e il posto in Aula. Il giro dura meno di un minuto.</p>],
+  ['Benvenuto in ImparaDeputato', (
+    <>
+      <p>Qui impari a riconoscere i deputati: il volto, il gruppo e il posto in Aula. Il giro dura meno di un minuto.</p>
+      <p>È un progetto indipendente: non rappresenta la Camera dei deputati né altri enti pubblici.</p>
+    </>
+  )],
   ['Sei modi di allenarti', (
     <dl class="tour-modes">
       {MODES.map((m) => <div key={m.id}><dt>{m.name} <span>{m.level}</span></dt><dd>{m.description}</dd></div>)}
@@ -28,7 +33,7 @@ const steps = (): [title: string, body: ComponentChildren][] => [
     <>
       <p>In “Deputati” cerchi per nome, gruppo, commissione o seggio: la scheda mostra dove siede.</p>
       <p>In “Emiciclo” esplori l'Aula toccando i posti.</p>
-      {__APP__ && <p>Nelle impostazioni puoi attivare il promemoria di ripasso. Tenendo premuta l'icona dell'app trovi le scorciatoie.</p>}
+      {__APP__ && <p>Nelle impostazioni trovi il promemoria di ripasso e i widget. Tenendo premuta l'icona dell'app trovi le scorciatoie.</p>}
     </>
   )],
 ];

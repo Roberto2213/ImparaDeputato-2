@@ -182,6 +182,12 @@ try {
   await shell(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
   await page.locator('a[aria-label="Impostazioni"]').click();
   await expect(page.locator('input[name="vibrazione"]')).toBeVisible();
+  await expect(page.locator('h2', { hasText: 'Widget' })).toBeVisible();
+  await page.locator('button', { hasText: 'Da ripassare' }).click();
+  await wait(3000);
+  await picture('aggiungi-widget');
+  await shell('input keyevent 4');
+  await wait(1000);
   // Una risposta sbagliata garantisce qualcuno da ripassare; l'ora è fra poco.
   await page.evaluate(() => {
     const day = new Date().toLocaleDateString('sv');

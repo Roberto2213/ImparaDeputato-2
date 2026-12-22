@@ -59,7 +59,9 @@ Le correzioni a mano stanno in `public/dati/correzioni.json`: si sommano ai dati
 
 È il sito stesso, chiuso in un'app con [Capacitor](https://capacitorjs.com). **Si aggiorna da sola**: a ogni apertura confronta la sua versione con quella pubblicata su GitHub Pages e, se è diversa (codice o dati), scarica un pacchetto di circa 300 KB, ne verifica l'impronta e lo usa dall'avvio successivo, o subito toccando “Aggiorna”. Se la versione nuova non parte, torna a quella di prima. Senza rete usa quella che ha.
 
-In più del sito ha il **promemoria di ripasso** (notifica nei giorni in cui c'è qualcuno da ripassare, programmata sul telefono senza server), la **vibrazione** sulle risposte e le **scorciatoie** tenendo premuta l'icona: Ripassa, Allenati, Cerca deputato.
+In più del sito ha il **promemoria di ripasso** (notifica nei giorni in cui c'è qualcuno da ripassare, programmata sul telefono senza server), la **vibrazione** sulle risposte e le **scorciatoie** tenendo premuta l'icona (Ripassa, Allenati, Cerca deputato), due **widget** (“Chi è?” e “Da ripassare”) e il **backup** di progressi e preferenze nell'account Google. L'area di amministrazione resta solo sul sito.
+
+Testi, immagini e risposte per **Google Play** sono in [`store/`](store/README.md).
 
 “Pubblica il sito” prepara il pacchetto a ogni pubblicazione. L'APK va rifatto solo se cambia la parte Android (`android/`, `capacitor.config.ts`, i componenti nativi): se ne occupa “App Android”, da avviare a mano (**Actions → App Android → Run workflow**), che prova l'app in due telefoni simulati, la firma e la mette tra le [versioni](../../releases). Quando si rifà:
 

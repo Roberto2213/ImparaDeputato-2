@@ -1,35 +1,49 @@
 /** Solo nell'app Android: promemoria di ripasso, vibrazione e scorciatoie sull'icona. */
 import { App } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Haptics, NotificationType } from '@capacitor/haptics';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { effect } from '@preact/signals';
 import { modeInfo } from '../../quiz/modes.ts';
 import type { Skill } from '../../quiz/modes.ts';
-import { dueIds, reminderPlan, widgetIds } from '../../quiz/reminder.ts';
+import { dueIds, dueCalendar, reminderPlan, widgetIds } from '../../quiz/reminder.ts';
 import type { Reminder } from '../../quiz/reminder.ts';
 import { setupProblem } from '../../quiz/session.ts';
 import { activeDeputies, deputiesById, seatMap } from './data.ts';
-import { nativeFeatures } from './offline.ts';
+import { appUrl, nativeFeatures } from './offline.ts';
 import { navigate } from './router.ts';
 import { progress, quizSetup, settings, today } from './store.ts';
 import { finished, pool, session, startReview, startTraining } from './training.ts';
 
 const CHANNEL = 'ripasso';
+const STORE = 'https://play.google.com/store/apps/details?id=io.github.roberto2213.imparadeputato';
+
+/** Componente scritto per quest'app (DevicePlugin.java); manca negli APK prima dell'1.4. */
+const Device = registerPlugin<{
+  info(): Promise<{ fromStore: boolean; canPin: boolean }>;
+  pinWidget(options: { name: Widget }): Promise<void>;
+}>('Dispositivo');
+export type Widget = 'chi-e' | 'ripasso';
 type Action = 'ripassa' | 'allenati' | 'cerca';
 
 export function startDevice(): void {
   // Un APK precedente può ricevere questo codice come aggiornamento: non ha i componenti, e si fa senza.
   const reminder = Capacitor.isPluginAvailable('LocalNotifications');
-  nativeFeatures.value = { reminder, vibration: Capacitor.isPluginAvailable('Haptics') };
+  nativeFeatures.value = { reminder, vibration: Capacitor.isPluginAvailable('Haptics'), widget: false };
+  if (Capacitor.isPluginAvailable('Dispositivo')) {
+    void Device.info().then(({ fromStore, canPin }) => {
+      nativeFeatures.value = { ...nativeFeatures.value, widget: canPin };
+      if (fromStore) appUrl.value = STORE;
+    });
+  }
   void App.addListener('appUrlOpen', ({ url }) => {
     const action = /^imparadeputato:\/\/apri\/(ripassa|allenati|cerca)$/.exec(url)?.[1] as Action | undefined;
     if (action) whenReady(() => run(action));
     const deputy = /^imparadeputato:\/\/apri\/deputato\/(\d+)$/.exec(url)?.[1];
     if (deputy) whenReady(() => navigate(`/deputati?scheda=${deputy}`));
   });
-  effect(writeWidget);
+  effect(writeWidgets);
   if (!reminder) return;
   void LocalNotifications.addListener('localNotificationActionPerformed', () => whenReady(() => run('ripassa')));
   effect(() => {
@@ -40,17 +54,25 @@ export function startDevice(): void {
   });
 }
 
-/** L'elenco da cui il widget sulla schermata principale pesca le foto. */
-function writeWidget(): void {
+/** I widget leggono da qui: le foto fra cui pescare e quanti ripassi ci sono giorno per giorno. */
+function writeWidgets(): void {
   if (!activeDeputies.value.length) return;
-  const ids = widgetIds(progress.value, activeDeputies.value.map((d) => d.id), today());
+  const active = activeDeputies.value.map((d) => d.id);
+  const ids = widgetIds(progress.value, active, today());
   const list = ids.map((id) => {
     const d = deputiesById.value.get(id)!;
     return { id, name: d.fullName, group: d.groupName, seat: d.seat, photo: d.photoUrl };
   });
-  void Filesystem.writeFile({ path: 'widget.json', data: JSON.stringify(list), directory: Directory.Data, encoding: Encoding.UTF8 })
-    .catch(() => { /* il widget tiene l'elenco di prima */ });
+  save('widget.json', list);
+  save('ripasso.json', dueCalendar(progress.value, active, today()));
 }
+
+const save = (path: string, content: unknown): void =>
+  void Filesystem.writeFile({ path, data: JSON.stringify(content), directory: Directory.Data, encoding: Encoding.UTF8 })
+    .catch(() => { /* il widget tiene i dati di prima */ });
+
+/** Android mostra la sua richiesta di conferma. */
+export const addWidget = (name: Widget): Promise<void> => Device.pinWidget({ name });
 
 function whenReady(task: () => void): void {
   let done = false;

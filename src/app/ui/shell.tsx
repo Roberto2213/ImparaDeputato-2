@@ -2,7 +2,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { dataset, loadError } from '../state/data.ts';
-import { APK_URL, outdatedApp, updateReady } from '../state/offline.ts';
+import { appUrl, outdatedApp, updateReady } from '../state/offline.ts';
 import { href, navigate, path } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import { adminUser } from '../state/session.ts';
@@ -24,6 +24,7 @@ const PAGES: [to: string, label: string, icon: IconName][] = [
 export function Shell({ children }: { children: ComponentChildren }) {
   const playing = inTraining();
   useEffect(() => {
+    if (__APP__) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'g') {
         e.preventDefault();
@@ -84,7 +85,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <p>
             Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>, licenza CC BY-SA.
           </p>
-          <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0. Interfaccia con <a href="https://italia.github.io/bootstrap-italia/">Bootstrap Italia</a>.</p>
+          <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0. Interfaccia con <a href="https://italia.github.io/bootstrap-italia/">Bootstrap Italia</a>. <a href={href('/privacy')}>Privacy</a></p>
           </div></div>
         </footer>
       )}
@@ -101,14 +102,14 @@ export function Shell({ children }: { children: ComponentChildren }) {
       <Tour />
       {updateReady.value && !playing && (
         <div class="avviso-versione" role="status">
-          <p>È pronta una nuova versione{__APP__ ? ' dell\'app e dei dati' : ' del sito'}.</p>
+          <p>{__APP__ ? 'Ci sono dati e pagine nuovi.' : 'È pronta una nuova versione del sito.'}</p>
           <button type="button" class="btn btn-primary" onClick={() => updateReady.value?.()}>Aggiorna</button>
         </div>
       )}
       {outdatedApp.value && !playing && (
         <div class="avviso-versione" role="status">
           <p>Questa app è troppo vecchia per ricevere i nuovi dati.</p>
-          <a class="btn btn-primary" href={APK_URL}>Scarica la nuova</a>
+          <a class="btn btn-primary" href={appUrl.value}>Scarica la nuova</a>
         </div>
       )}
     </div>

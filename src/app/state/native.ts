@@ -98,6 +98,9 @@ export async function startNative(onOutcome: (outcome: Outcome) => void): Promis
   check();
 }
 
+export const shareLink = (title: string, url: string): Promise<void> =>
+  Share.share({ title, url }).then(() => {}, () => { /* chiuso senza scegliere */ });
+
 /** Nelle app Android i file non si scaricano: si passano al menu Condividi. */
 export async function shareFile(name: string, text: string): Promise<void> {
   const { uri } = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });

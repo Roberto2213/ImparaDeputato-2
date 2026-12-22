@@ -1,4 +1,4 @@
-import { widgetIds } from '../../src/quiz/reminder.ts';
+import { dueCalendar, widgetIds } from '../../src/quiz/reminder.ts';
 import { describe, expect, it } from 'vitest';
 import { emptyProgress } from '../../src/quiz/progress.ts';
 import { REMINDER_DAYS, reminderPlan } from '../../src/quiz/reminder.ts';
@@ -41,4 +41,12 @@ describe('elenco del widget', () => {
     const cards = Object.fromEntries(ids.map((id) => [id, card('2099-01-01')]));
     expect(widgetIds({ version: 1, cards, records: {}, days: {} }, ids, '2026-06-01')).toHaveLength(40);
   });
+});
+
+it('calendario del ripasso: conta una volta chi è da ripassare per volto e seggio', () => {
+  const skill = (due: string) => ({ box: 1, due, seen: 1, missed: 0 });
+  const cards = { a: { volto: skill('2026-06-01'), seggio: skill('2026-06-01') }, b: { volto: skill('2026-06-03') } };
+  const { from, counts } = dueCalendar({ version: 1, cards, records: {}, days: {} }, ['a', 'b'], '2026-06-01');
+  expect(from).toBe('2026-06-01');
+  expect(counts.slice(0, 3)).toEqual([1, 1, 2]);
 });
