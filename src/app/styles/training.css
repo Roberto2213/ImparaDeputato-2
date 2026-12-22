@@ -73,7 +73,7 @@
   .round:has(.round-photo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); max-width: 64rem; margin: 0 auto; }
   .round-photo .photo { height: auto; width: 100%; max-width: 24rem; margin: 0 0 0 auto; }
   .round:has(.round-map) { grid-template-columns: 24rem minmax(0, 1fr); }
-  .round-map .board svg:not(.icon) { max-height: calc(100dvh - 10rem); }
+  .round-map .board svg:not(.icon) { max-height: calc(100dvh - 11.5rem); }
 }
 
 .countdown { min-width: 3ch; padding: 0 .5rem; border-radius: 4px; background: var(--blu-pieno); color: #fff; text-align: center; }

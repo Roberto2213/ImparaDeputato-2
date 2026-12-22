@@ -18,31 +18,34 @@ import { News } from './pages/news.tsx';
 import { Settings } from './pages/settings.tsx';
 import { lazy } from './ui/lazy.tsx';
 import { Shell } from './ui/shell.tsx';
+import { fullTitle, PAGES } from '../core/pages.ts';
+import type { PagePath } from '../core/pages.ts';
 import type { ComponentType } from 'preact';
 
-const ROUTES: Record<string, [ComponentType, title: string]> = {
-  '/': [Home, 'Allenati'],
-  '/allenamento': [Training, 'Allenamento'],
-  '/selezione': [Selection, 'Scegli chi allenare'],
-  '/deputati': [Deputies, 'Deputati'],
-  '/gruppi': [Groups, 'Gruppi e commissioni'],
-  '/emiciclo': [Hemicycle, 'Emiciclo'],
-  '/progressi': [ProgressPage, 'I tuoi progressi'],
-  '/novita': [News, 'Novità e controlli sui dati'],
-  '/impostazioni': [Settings, 'Impostazioni'],
-  '/privacy': [Privacy, 'Privacy'],
+const ROUTES: Partial<Record<string, ComponentType>> = {
+  '/': Home,
+  '/allenamento': Training,
+  '/selezione': Selection,
+  '/deputati': Deputies,
+  '/gruppi': Groups,
+  '/emiciclo': Hemicycle,
+  '/progressi': ProgressPage,
+  '/novita': News,
+  '/impostazioni': Settings,
+  '/privacy': Privacy,
   // I dati si correggono dal sito: nell'app non serve, e chi la controlla per Google Play non potrebbe entrarci.
-  ...(__APP__ ? {} : { '/amministrazione': [lazy(() => import('./admin/admin.tsx')), 'Amministrazione'] }),
-};
+  ...(__APP__ ? {} : { '/amministrazione': lazy(() => import('./admin/admin.tsx')) }),
+} satisfies Partial<Record<PagePath, ComponentType>>;
 
 const NotFound = () => (
   <><h1>Questa pagina non esiste</h1><p>L'indirizzo potrebbe essere sbagliato. <a href={href('/')}>Vai agli allenamenti</a></p></>
 );
 
 function App() {
-  const [Page, title] = ROUTES[path.value] ?? [NotFound, 'Pagina non trovata'];
+  const Page = ROUTES[path.value] ?? NotFound;
+  const title = fullTitle(PAGES[Page === NotFound ? '/404' : (path.value as PagePath)]);
   useEffect(() => {
-    document.title = `${title} | ImparaDeputato`;
+    document.title = title;
   }, [title]);
   if (loadError.value) {
     return (

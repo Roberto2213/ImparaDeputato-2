@@ -78,6 +78,33 @@ test('tema: la scelta resta dopo il ricaricamento', async ({ page }) => {
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(12, 24, 38)');
 });
 
+for (const system of ['light', 'dark'] as const) {
+  test(`tema scelto a mano: vince su un dispositivo ${system === 'dark' ? 'scuro' : 'chiaro'}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: system });
+    const [name, background] = system === 'dark' ? ['Chiaro', 'rgb(255, 255, 255)'] : ['Scuro', 'rgb(12, 24, 38)'];
+    await page.goto('./impostazioni');
+    await page.getByText(name!, { exact: true }).click();
+    await expect(page.locator('html')).toHaveCSS('background-color', background!);
+    await page.reload();
+    await expect(page.locator('html')).toHaveCSS('background-color', background!);
+  });
+}
+
+test('i colori non dipendono da light-dark(), che i browser meno recenti non conoscono', async ({ page, request }) => {
+  await page.goto('./');
+  const sheets = await page.locator('link[rel=stylesheet]').evaluateAll((links) => links.map((l) => (l as HTMLLinkElement).href));
+  expect(sheets.length).toBeGreaterThan(0);
+  for (const sheet of sheets) expect(await (await request.get(sheet)).text()).not.toContain('light-dark(');
+});
+
+test('ogni pagina ha titolo e anteprima propri già nel file, prima del codice', async ({ request }) => {
+  const html = await (await request.get('./deputati.html')).text();
+  expect(html).toContain('<title>Deputati | ImparaDeputato</title>');
+  expect(html).toContain('property="og:image"');
+  expect((await request.get('./anteprima.png')).headers()['content-type']).toBe('image/png');
+  expect(await (await request.get('./robots.txt')).text()).toContain('Sitemap: https://imparadeputati.it/sitemap.xml');
+});
+
 test('novità: cambiamenti, controlli e fonti', async ({ page }) => {
   await page.goto('./novita');
   await expect(page.locator('.checks li').first()).toContainText('Deputati in carica');

@@ -139,5 +139,6 @@ export function noteRecord(mode: Mode, accuracy: number): number | null {
 
 effect(() => {
   const { theme } = settings.value;
-  document.documentElement.style.colorScheme = theme === 'sistema' ? 'light dark' : theme === 'chiaro' ? 'light' : 'dark';
+  if (theme === 'sistema') delete document.documentElement.dataset['tema'];
+  else document.documentElement.dataset['tema'] = theme;
 });

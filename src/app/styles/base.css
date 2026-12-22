@@ -2,6 +2,11 @@
 @font-face { font-family: 'Titillium Web'; src: url('../../fonts/titillium-web-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Titillium Web'; src: url('../../fonts/titillium-web-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
+/* Il tema scelto a mano sta in un attributo: la compilazione ne ricava anche i colori per i browser senza light-dark() (Safari prima della 17.5). */
+:root { color-scheme: light dark; }
+:root[data-tema='chiaro'] { color-scheme: light; }
+:root[data-tema='scuro'] { color-scheme: dark; }
+
 /* Colori di Bootstrap Italia. Il framework non ha un tema scuro: il secondo valore è il nostro. */
 :root {
   --blu: light-dark(#06c, #7fbcff);
