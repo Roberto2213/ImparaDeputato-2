@@ -4,6 +4,7 @@ import type { ChangeEntry, Dataset, Deputy, Group, Organ, SeatMap, Verification 
 import { LEGISLATURE } from '../../core/types.ts';
 import { families, familyOf, groupColor, longName } from '../../core/groups.ts';
 import { organLabel } from '../../core/organs.ts';
+import { officialPhoto, photoFile } from '../../core/photos.ts';
 import { compact, fold, fullName } from '../../core/text.ts';
 import { href } from './router.ts';
 
@@ -38,12 +39,14 @@ export interface DeputyView extends Deputy {
   color: string;
   family: string;
   photoUrl: string;
+  /** Se la prima manca, come per chi è appena entrato. */
+  photoFallback: string;
   /** Testo senza accenti in cui cerca la casella unica. */
   haystack: string;
 }
 
-export const officialPhoto = (id: string): string =>
-  `https://documenti.camera.it/_dati/leg${LEGISLATURE}/schededeputatinuovosito/fotoDefinitivo/big/d${id}.jpg`;
+/** Le copie ridotte stanno nel sito; l'app Android le prende da lì, così i suoi aggiornamenti restano leggeri. */
+const PHOTO_ROOT = __APP__ ? `${__SITE__}/` : new URL(import.meta.env.BASE_URL, location.origin).href;
 export const officialPage = (id: string): string => `https://www.camera.it/deputati/elenco/${LEGISLATURE}-${id}`;
 
 const UNKNOWN: Group = { id: '', code: '', name: 'Gruppo non indicato', color: '#87929a', mixed: false };
@@ -58,7 +61,7 @@ export const deputies = computed<DeputyView[]>(() => dataset.value?.deputies.map
   const organs = d.organs.map((m) => `${organsById.value.get(m.o)?.label ?? ''} ${m.r ?? ''}`);
   return {
     ...d, fullName: name, groupName, color: groupColor(group), family: familyOf(group),
-    region: regionOf(d.constituency), photoUrl: d.photo || officialPhoto(d.id),
+    region: regionOf(d.constituency), photoUrl: d.photo || PHOTO_ROOT + photoFile(d.id), photoFallback: officialPhoto(d.id),
     haystack: ` ${fold([name, `${d.name} ${d.surname}`, compact(d.surname), groupName, group.code, d.constituency, d.groupRole ?? '', ...organs, d.seat ? `seggio ${d.seat}` : ''].join(' '))}`,
   };
 }) ?? []);

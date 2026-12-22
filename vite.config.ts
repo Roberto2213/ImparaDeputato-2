@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
@@ -65,6 +65,8 @@ const androidApp = (): Plugin => ({
     this.emitFile({ type: 'asset', fileName: 'errore.html', source: readFileSync('app/errore.html') });
   },
   closeBundle() {
+    // Le foto si prendono dal sito: nel pacchetto peserebbero su ogni aggiornamento dell'app.
+    rmSync('dist-app/foto', { recursive: true, force: true });
     const files = readdirSync('dist-app', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile() && f.name !== 'versione.json').map((f) => `${f.parentPath}/${f.name}`).sort();
     const version = hash(files.map((f) => `${f} ${hash(readFileSync(f))}`).join('\n')).slice(0, 12);

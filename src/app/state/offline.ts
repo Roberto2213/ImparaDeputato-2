@@ -1,7 +1,7 @@
 /** Uso senza rete e salvataggio delle foto. */
-import { signal } from '@preact/signals';
+import { computed, signal } from '@preact/signals';
 import type { Outcome } from './native.ts';
-import { loadData } from './data.ts';
+import { activeDeputies, loadData } from './data.ts';
 import type { DeputyView } from './data.ts';
 import { href } from './router.ts';
 
@@ -19,7 +19,9 @@ const noteOutcome = (outcome: Outcome): void => {
 };
 /** Che cosa sa fare l'app Android installata; nel sito resta tutto falso. */
 export const nativeFeatures = signal({ reminder: false, vibration: false, widget: false });
-export const savedPhotos = signal(0);
+const savedUrls = signal<ReadonlySet<string>>(new Set());
+/** Una persona, una foto: possono esserci ancora gli originali salvati prima delle copie ridotte. */
+export const savedPhotos = computed(() => activeDeputies.value.filter((d) => savedUrls.value.has(d.photoUrl) || savedUrls.value.has(d.photoFallback)).length);
 
 let registration: ServiceWorkerRegistration | undefined;
 
@@ -82,7 +84,7 @@ export async function checkForUpdate(): Promise<string> {
 
 async function countPhotos(): Promise<void> {
   try {
-    if (await caches.has(PHOTO_CACHE)) savedPhotos.value = (await (await caches.open(PHOTO_CACHE)).keys()).length;
+    if (await caches.has(PHOTO_CACHE)) savedUrls.value = new Set((await (await caches.open(PHOTO_CACHE)).keys()).map((r) => r.url));
   } catch { /* cache non disponibile */ }
 }
 
@@ -115,12 +117,7 @@ export async function downloadPhotos(deputies: DeputyView[]): Promise<void> {
     const queue = [...deputies];
     const worker = async () => {
       for (let d = queue.shift(); d && !cancelled.aborted; d = queue.shift()) {
-        if (!(await cache.match(d.photoUrl))) {
-          if (!(await isPhoto(d.photoUrl))) {
-            await forgetPhoto(d.photoUrl);
-            progress.failed++;
-          } else if (!(await cache.match(d.photoUrl))) throw new Error('spazio esaurito');
-        }
+        if (!(await savePhoto(cache, d.photoUrl)) && !(await savePhoto(cache, d.photoFallback))) progress.failed++;
         progress.done++;
         show('corso');
       }
@@ -132,6 +129,17 @@ export async function downloadPhotos(deputies: DeputyView[]): Promise<void> {
     show('errore');
   }
   await countPhotos();
+}
+
+/** Falso se l'indirizzo non dà una foto. */
+async function savePhoto(cache: Cache, url: string): Promise<boolean> {
+  if (await cache.match(url)) return true;
+  if (!(await isPhoto(url))) {
+    await forgetPhoto(url);
+    return false;
+  }
+  if (!(await cache.match(url))) throw new Error('spazio esaurito');
+  return true;
 }
 
 function isPhoto(url: string): Promise<boolean> {

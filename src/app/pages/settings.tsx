@@ -50,7 +50,7 @@ export function Settings() {
       {__APP__ && nativeFeatures.value.widget && <Widgets />}
       <section class="panel offline">
         <h2>Senza connessione</h2>
-        <p>{__APP__ ? "L'app funziona anche senza rete." : 'Il sito funziona anche senza rete dopo la prima visita.'} Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
+        <p>{__APP__ ? "L'app funziona anche senza rete." : 'Il sito funziona anche senza rete dopo la prima visita.'} Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 5 MB).</p>
         {download.state === 'corso' ? (
           <>
             <label for="foto-avanzamento">{download.done} foto su {download.total}</label>

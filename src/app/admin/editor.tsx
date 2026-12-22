@@ -4,7 +4,8 @@ import { editFixes } from '../../core/fixes.ts';
 import { longName } from '../../core/groups.ts';
 import { KIND_LABEL, KIND_ORDER } from '../../core/organs.ts';
 import type { EditableField, Membership } from '../../core/types.ts';
-import { dataset, deputiesBySeat, officialPhoto, organList, seatMap } from '../state/data.ts';
+import { dataset, deputiesBySeat, organList, seatMap } from '../state/data.ts';
+import { officialPhoto } from '../../core/photos.ts';
 import type { DeputyView } from '../state/data.ts';
 import { editArchive } from './repository.ts';
 

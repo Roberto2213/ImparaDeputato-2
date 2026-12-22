@@ -40,5 +40,5 @@ export async function begin(page: Page, mode: string, rounds = 10): Promise<void
 /** Deputato della domanda in corso, riconosciuto dall'indirizzo della foto. */
 export async function deputyInPhoto(page: Page): Promise<Deputy> {
   const src = await page.locator('.round-photo img').getAttribute('src');
-  return active.find((d) => src!.includes(`/d${d.id}.`))!;
+  return active.find((d) => src!.includes(`/${d.id}.webp`))!;
 }

@@ -17,7 +17,7 @@ export const Privacy = () => (
     </section>
     <section class="panel">
       <h2>A chi si collega</h2>
-      <p>Per funzionare scarica i dati e le pagine da GitHub Pages e le foto dal sito della Camera dei deputati. Come per ogni sito, questi servizi ricevono l'indirizzo IP e le informazioni tecniche della richiesta, e li trattano secondo le proprie regole: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.camera.it/privacy">Camera dei deputati</a>.</p>
+      <p>Per funzionare scarica dati, pagine e foto da GitHub Pages. Solo se manca una foto, per esempio di chi è appena entrato, la chiede al sito della Camera dei deputati. Come per ogni sito, questi servizi ricevono l'indirizzo IP e le informazioni tecniche della richiesta, e li trattano secondo le proprie regole: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.camera.it/privacy">Camera dei deputati</a>.</p>
       <p>Non vengono inviati i tuoi progressi né altre informazioni su di te.</p>
     </section>
     <section class="panel">
@@ -26,7 +26,7 @@ export const Privacy = () => (
     </section>
     <section class="panel">
       <h2>Dati dei deputati</h2>
-      <p>Nomi, gruppi, incarichi, seggi e foto sono informazioni pubbliche sull'attività parlamentare, prese da <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>. ImparaDeputato è un progetto indipendente: non rappresenta la Camera dei deputati né altri enti pubblici.</p>
+      <p>Nomi, gruppi, incarichi, seggi e foto sono informazioni pubbliche sull'attività parlamentare, prese da <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>. Le foto sono della Camera dei deputati, con licenza <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.it">CC BY-NC-ND 4.0</a>: sono intere e non ritoccate, e non si possono usare a fini commerciali. ImparaDeputato è un progetto indipendente: non rappresenta la Camera dei deputati né altri enti pubblici.</p>
     </section>
     <section class="panel">
       <h2>Contatti</h2>

@@ -42,7 +42,7 @@ test('si gioca tutta con la tastiera', async ({ page, isMobile }) => {
 test('trova il volto: la foto giusta tra quattro', async ({ page }) => {
   await begin(page, 'Trova il volto', 1);
   const right = byName.get((await page.locator('h1 strong').textContent())!)!;
-  await page.locator(`.faces button:has(img[src*="/d${right.id}."])`).click();
+  await page.locator(`.faces button:has(img[src*="/${right.id}.webp"])`).click();
   await expect(page.locator('.verdict')).toContainText('Giusto');
 });
 

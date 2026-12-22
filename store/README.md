@@ -87,6 +87,6 @@ L'app scarica da GitHub Pages dati e pagine (HTML, CSS, JavaScript nella WebView
 
 **Firma.** Se in “Integrità dell'app” si lascia creare la chiave a Google, chi ha già l'APK deve disinstallarlo prima di passare alla versione dello Store: prima vanno esportati i progressi (Progressi → copia). Per evitarlo si può caricare la chiave attuale come chiave di firma, **prima** della prima pubblicazione.
 
-**Da verificare prima**: le condizioni d'uso delle foto dei deputati nell'[avviso legale della Camera](https://www.camera.it/avvisolegale). I dati aperti hanno licenza CC BY-SA 4.0, ma le foto potrebbero avere regole proprie.
+**Foto**: l'[avviso legale della Camera](https://comunicazione.camera.it/policy/avvisolegale) le permette con licenza CC BY-NC-ND 4.0: uso non commerciale, fonte indicata, nessuna modifica. L'app deve quindi restare gratuita e senza pubblicità.
 
 Per ogni versione nuova: aumentare `versionCode` e `versionName` in `android/app/build.gradle`.

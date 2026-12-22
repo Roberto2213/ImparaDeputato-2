@@ -2,7 +2,7 @@
  * Uso senza rete. I segnaposto sono riempiti durante la compilazione (vite.config.ts).
  *  - Sito: salvato tutto insieme, una copia per versione.
  *  - Dati: si mostra subito la copia salvata e intanto si controlla se ce n'è una nuova.
- *  - Foto: salvate man mano che si vedono.
+ *  - Foto: salvate man mano che si vedono. Sono copie ridotte del sito; dalla Camera arrivano solo quelle che mancano.
  */
 const APP = `sito-${'__VERSIONE__'}`;
 const DATA = 'dati';
@@ -10,6 +10,7 @@ const PHOTOS = 'foto';
 const FILES = [/* __FILE__ */];
 const DATA_FILES = ['dati/deputati.json', 'dati/emiciclo.json', 'dati/novita.json', 'dati/verifica.json'];
 const PHOTO_HOST = 'documenti.camera.it';
+const COPY = /\/foto\/\d+\/(\w+)\.webp$/;
 /** Nell'app Android i file del sito sono già sul telefono: qui restano solo le foto. */
 const PHOTOS_ONLY = '__SOLO_FOTO__' === 'si';
 const scope = self.registration.scope;
@@ -42,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
-  if (url.hostname === PHOTO_HOST) {
+  if (url.hostname === PHOTO_HOST || COPY.test(url.pathname)) {
     if (request.destination === 'image') event.respondWith(photo(request));
   } else if (PHOTOS_ONLY) {
     // Alla rete, o ai file dentro l'app.
@@ -80,5 +81,8 @@ async function photo(request) {
   if (saved) return saved;
   const response = await fetch(request);
   if (response.ok || response.type === 'opaque') await cache.put(request.url, response.clone()).catch(() => {});
+  const id = response.ok && COPY.exec(request.url)?.[1];
+  // La copia ridotta prende il posto dell'originale salvato dalle versioni precedenti, dieci volte più pesante.
+  if (id) for (const old of await cache.keys()) if (old.url.includes(PHOTO_HOST) && old.url.endsWith(`/d${id}.jpg`)) await cache.delete(old);
   return response;
 }

@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "aggiorna": "node pipeline/cli.ts",
+    "foto": "node pipeline/photos.ts",
     "build:app": "tsc --noEmit && vite build --mode app",
     "pacchetto": "node app/pacchetto.ts"
   },
@@ -36,6 +37,7 @@
     "@types/node": "^26.6.12",
     "bootstrap-italia": "^2.18.3",
     "sass": "^1.109.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

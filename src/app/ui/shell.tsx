@@ -84,7 +84,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <p><strong>ImparaDeputato</strong></p>
           <Freshness />
           <p>
-            Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>, licenza CC BY-SA.
+            Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Dati: <a href="https://dati.camera.it">dati.camera.it</a> e <a href="https://www.camera.it/deputati/">camera.it</a>, licenza CC BY-SA. Foto: Camera dei deputati, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.it">CC BY-NC-ND 4.0</a>.
           </p>
           <p>Realizzato da Roberto Bastevole. Codice con licenza CC BY-SA 4.0. Interfaccia con <a href="https://italia.github.io/bootstrap-italia/">Bootstrap Italia</a>. <a href={href('/privacy')}>Privacy</a></p>
           </div></div>

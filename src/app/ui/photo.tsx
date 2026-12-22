@@ -10,20 +10,20 @@ interface Props {
   priority?: boolean;
 }
 
-/** Foto ufficiale, con una sagoma al suo posto finché carica e se non è disponibile. */
+/** Copia ridotta della foto ufficiale, o l'originale se manca; una sagoma al suo posto finché carica e se non è disponibile. */
 export function Photo({ deputy, alt = '', lazy = false, priority = false }: Props) {
-  const [failed, setFailed] = useState('');
-  const missing = failed === deputy.photoUrl;
+  const [failed, setFailed] = useState<string[]>([]);
+  const url = [deputy.photoUrl, deputy.photoFallback].find((u) => !failed.includes(u));
   return (
     <span class="photo">
-      {missing ? (
+      {!url ? (
         alt && <span class="visually-hidden">{alt} (foto non disponibile)</span>
       ) : (
         // La chiave fa ripartire l'immagine da zero: non si vede mai la foto della domanda precedente.
         <img
-          key={deputy.photoUrl} src={deputy.photoUrl} alt={alt} width="96" height="128" decoding="async" referrerpolicy="no-referrer"
+          key={url} src={url} alt={alt} width="96" height="128" decoding="async" referrerpolicy="no-referrer"
           {...(lazy && { loading: 'lazy' as const })} {...(priority && { fetchpriority: 'high' as const })}
-          onError={() => { setFailed(deputy.photoUrl); void forgetPhoto(deputy.photoUrl); }}
+          onError={() => { setFailed([...failed, url]); void forgetPhoto(url); }}
         />
       )}
     </span>

@@ -8,6 +8,7 @@ Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto22
 
 - **Allenamento di oggi**: con un tocco, i ripassi in scadenza e qualche volto nuovo, prima presentato e poi chiesto. Gli errori tornano nella stessa partita e la difficoltà cresce con ciò che sai.
 - **Guida al primo utilizzo**: attraversa le pagine e illumina ogni funzione. Si rivede dalle impostazioni.
+- **Foto dal sito stesso**: copie leggere degli originali della Camera, preparate da `npm run foto`. Se ne manca una si usa l'originale.
 - **Otto modalità di allenamento**: Carte (si gira e ci si giudica da soli), Classica (dalla foto al nome), Trova il volto, Di che gruppo è?, Manuale (scrivi cognome e gruppo), Chi siede qui?, Indovina il seggio, Clicca il seggio.
 - **Ripasso programmato**: chi sbagli torna presto, chi sai torna dopo giorni o settimane. Sul tabellone dell'Aula si accende il seggio di chi hai imparato: quante risposte esatte di fila servono si sceglie nelle impostazioni.
 - **Sfida del giorno**: dieci volti uguali per tutti, con il risultato da condividere.
@@ -101,4 +102,4 @@ npm run build:app  # la versione per l'app Android (serve Node 24 per i comandi 
 
 Progetto didattico indipendente, non affiliato né approvato dalla Camera dei deputati. Realizzato da Roberto Bastevole.
 
-Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Grafica: [Bootstrap Italia](https://github.com/italia/bootstrap-italia), BSD 3-Clause. Carattere Titillium Web: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)). App: [Capacitor](https://github.com/ionic-team/capacitor), MIT, e [capacitor-updater](https://github.com/Cap-go/capacitor-updater), MPL-2.0.
+Codice: [CC BY-SA 4.0](LICENSE). Dati: [dati.camera.it](https://dati.camera.it) e [camera.it](https://www.camera.it), CC BY-SA. Foto: Camera dei deputati, [CC BY-NC-ND 4.0](public/foto/LICENZA.txt), solo per usi non commerciali. Grafica: [Bootstrap Italia](https://github.com/italia/bootstrap-italia), BSD 3-Clause. Carattere Titillium Web: SIL Open Font License ([src/fonts/OFL.txt](src/fonts/OFL.txt)). App: [Capacitor](https://github.com/ionic-team/capacitor), MIT, e [capacitor-updater](https://github.com/Cap-go/capacitor-updater), MPL-2.0.

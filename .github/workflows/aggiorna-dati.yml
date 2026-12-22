@@ -37,14 +37,18 @@ jobs:
         id: dati
         continue-on-error: true
         run: node pipeline/cli.ts ${{ inputs.forza && '--forza' || '' }}
+      # Gli strumenti si installano solo se è entrato qualcuno di cui manca la foto.
+      - name: Prepara le foto dei nuovi deputati
+        continue-on-error: true
+        run: node pipeline/photos.ts --mancanti || (npm ci && npm run foto)
       # Anche un aggiornamento fermato dai controlli lascia scritto il motivo in verifica.json.
       - name: Salva i dati nel repository
         id: salva
         run: |
-          if [ -z "$(git status --porcelain public/dati)" ]; then exit 0; fi
+          if [ -z "$(git status --porcelain public/dati public/foto)" ]; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/dati
+          git add public/dati public/foto
           git commit -m "Aggiorna i dati"
           git pull --rebase
           git push

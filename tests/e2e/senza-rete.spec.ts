@@ -42,10 +42,29 @@ test('una risposta sbagliata del server non resta salvata al posto della foto', 
   await page.goto('./impostazioni');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.route(`https://documenti.camera.it/**/d${d.id}.jpg`, (route) => route.fulfill({ status: 403, body: 'no' }), { times: 1 });
+  for (const url of [`https://documenti.camera.it/**/d${d.id}.jpg`, `**/foto/*/${d.id}.webp`]) {
+    await context.route(url, (route) => route.fulfill({ status: 403, body: 'no' }), { times: 1 });
+  }
   await page.getByRole('button', { name: 'Scarica tutte le foto' }).click();
   await expect(page.getByText('1 foto non si sono scaricate')).toBeVisible({ timeout: 20_000 });
   await page.goto(`./deputati?scheda=${d.id}`);
   const photo = page.getByRole('dialog').locator('img').first();
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('se manca la copia della foto si usa quella della Camera', async ({ page, context }) => {
+  const d = active[5]!;
+  await context.route(`**/foto/*/${d.id}.webp`, (route) => route.fulfill({ status: 404, body: 'no' }));
+  await page.goto(`./deputati?scheda=${d.id}`);
+  const photo = page.getByRole('dialog').locator('img').first();
+  await expect(photo).toHaveAttribute('src', new RegExp(`documenti.camera.it.*/d${d.id}.jpg`));
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('le foto arrivano dal sito, senza chiedere nulla alla Camera', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('camera.it')) asked.push(r.url()); });
+  await page.goto('./deputati');
+  await expect.poll(() => page.locator('.people img').first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(250);
+  expect(asked).toEqual([]);
 });
