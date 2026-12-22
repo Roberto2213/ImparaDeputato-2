@@ -29,9 +29,9 @@
 .accordion[open] > summary.accordion-button.accordion-button::after { transform: translateY(-25%) rotate(-135deg); }
 .accordion > summary.accordion-button.accordion-button:hover { color: var(--blu); }
 .accordion > summary span { color: var(--tenue); font-weight: 400; }
-.who { border-bottom: 1px solid var(--linea); }
-.who-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .875rem 1rem; padding-bottom: 1.25rem; }
-.who-fields .field:nth-child(3) { grid-column: 1 / -1; }
+.who { border-top: 1px solid var(--linea); padding-top: .75rem; }
+.who legend { margin: 0 0 .5rem; }
+.who-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .625rem; padding-bottom: .5rem; }
 .who-selection { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
 /* Il pulsante per iniziare resta in vista anche mentre si scelgono i filtri. */
@@ -44,10 +44,26 @@
   .home-board figcaption > :last-child { font-size: .9375rem; line-height: 1.35; }
   .home-board .board circle:not([data-off]) { stroke-width: 10; }
   .home-board { order: 1; }
-  .home .lead { font-size: 1rem; }
+  .home-intro h1 { font-size: 1.5rem; }
+  .home .lead { display: none; }
+  .setup { display: flex; flex-direction: column; }
+  .modes { grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); gap: .5rem; }
+  .mode { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; row-gap: .25rem; min-height: 4.5rem; padding: .5rem .25rem; text-align: center; }
+  .mode .icon { grid-row: auto; width: 1.5rem; height: 1.5rem; }
+  .mode-name { font-size: .875rem; line-height: 1.2; }
+  .mode-level { display: none; }
+  .mode-description { order: 1; font-size: .9375rem; line-height: 1.35; }
+  .who { order: 0; border-top: 0; padding-top: 0; }
+  .who legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .who label { font-size: .875rem; }
+  .who-fields > * { min-width: 0; }
+  .who-fields { align-items: end; }
+  .who :is(.form-select, .form-control) { min-height: 2.75rem; }
   .home { gap: 1rem; }
   .setup { gap: .875rem; }
-  .start { margin: 0 calc(-1 * var(--margine)); padding-inline: var(--margine); border-top: 1px solid var(--linea); }
+  .start { order: 2; gap: .25rem .5rem; margin: 0 calc(-1 * var(--margine)); padding: .5rem var(--margine); border-top: 1px solid var(--linea); }
+  .start .btn { flex: 0 1 auto; min-height: 3rem; padding: 0 1rem; font-size: 1.0625rem; }
+  .start p { flex: 1 1 5rem; min-width: 0; font-size: .875rem; }
 }
 @media (width >= 62rem) {
   .home { grid-template-columns: minmax(26rem, 33rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
@@ -89,11 +105,12 @@ main > h1 + p { margin: -.5rem 0 1rem; }
 
 /* Progressi */
 .progress-page { display: grid; gap: 1.5rem; }
+.progress-page, .home, .setup, .progress-page > section { grid-template-columns: minmax(0, 1fr); }
 .progress-page > section { display: grid; gap: .75rem; justify-items: start; }
 .progress-page > section > :is(ol, ul, table) { width: 100%; }
 .progress-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-.days { display: grid; grid-template-columns: repeat(14, 1fr); gap: .25rem; max-width: 36rem; }
-.days li { display: grid; grid-template-rows: 6rem auto; justify-items: center; font-size: .875rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: .125rem; max-width: 36rem; }
+.days li { overflow: hidden; display: grid; grid-template-rows: 6rem auto; justify-items: center; font-size: .875rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
 .days .bar { align-self: end; width: min(100%, 1.5rem); height: max(2px, calc(var(--h) * 100%)); border-radius: 2px 2px 0 0; background: linear-gradient(to top, var(--giusto) calc(var(--giuste) * 100%), color-mix(in srgb, var(--giusto) 30%, var(--fondo)) 0); }
 .by-group { margin: 0; }
 .by-group :is(th, td) { padding: .625rem 1rem .625rem 0; font-weight: 400; }

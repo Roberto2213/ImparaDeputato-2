@@ -31,10 +31,8 @@ export const chooseMode = (page: Page, name: string) => page.locator('.modes lab
 export async function begin(page: Page, mode: string, rounds = 10): Promise<void> {
   await page.goto('./');
   await chooseMode(page, mode);
-  const who = page.locator('.who');
-  if (!(await who.getAttribute('open').then((o) => o !== null))) await who.locator('summary').click();
-  await page.getByLabel('Domande (da 1 a 100)').fill(String(rounds));
-  await page.getByLabel('Domande (da 1 a 100)').blur();
+  await page.getByLabel('Domande (1-100)').fill(String(rounds));
+  await page.getByLabel('Domande (1-100)').blur();
   await page.getByRole('button', { name: /^Inizia/ }).click();
   await expect(page.locator('.round')).toBeVisible();
 }

@@ -31,8 +31,8 @@ function Card({ deputy }: { deputy: DeputyView }) {
     <article class="card" style={{ '--c': deputy.color }}>
       <Photo deputy={deputy} alt={`Foto di ${deputy.fullName}`} priority />
       <header>
-        <GroupName deputy={deputy} full />
         <h2 id="scheda-nome">{deputy.fullName}{!deputy.active && <span class="badge badge-cessato">Cessato</span>}</h2>
+        <GroupName deputy={deputy} full />
         {deputy.groupRole && <p>{deputy.groupRole} del gruppo</p>}
         {!deputy.active && deputy.endedOn && <p>Mandato terminato il {formatDate(deputy.endedOn)}</p>}
         {adminUser.value && !editing && (
@@ -47,11 +47,7 @@ function Card({ deputy }: { deputy: DeputyView }) {
             <div><dt>Circoscrizione</dt><dd>{constituencyLabel(deputy.constituency) || 'Non indicata'}</dd></div>
             <div><dt>Genere</dt><dd>{deputy.gender === 'f' ? 'Donna' : 'Uomo'}</dd></div>
             {seat === null && deputy.active && <div><dt>Seggio</dt><dd>Non indicato dalla Camera</dd></div>}
-            {deputy.organs.length > 0 && (
-              <div class="card-organs"><dt>Commissioni e altri organi</dt><dd><ul>{deputy.organs.map((m) => (
-                <li key={m.o}>{organsById.value.get(m.o)?.label}{m.r && <strong>{m.r}</strong>}</li>
-              ))}</ul></dd></div>
-            )}
+            {deputy.organs.length > 0 && <Organs organs={deputy.organs} />}
             {cards && <div class="card-organs"><dt>I tuoi progressi</dt><dd>{(['volto', 'seggio'] as const).map((skill) => {
               const card = cards[skill];
               return card && <p key={skill}>{skill === 'volto' ? 'Volto' : 'Seggio'}: {card.seen - card.missed} giuste su {card.seen}, prossimo ripasso {formatDate(card.due)}</p>;
@@ -84,5 +80,28 @@ function Card({ deputy }: { deputy: DeputyView }) {
         </>
       )}
     </article>
+  );
+}
+
+/** Le prime due sempre; le altre, sul telefono, si aprono: così sotto si vede subito il posto in Aula. */
+function Organs({ organs }: { organs: DeputyView['organs'] }) {
+  const [wide] = useState(() => matchMedia('(width >= 40rem)').matches);
+  const list = (items: DeputyView['organs']) => (
+    <ul>{items.map((m) => <li key={m.o}>{organsById.value.get(m.o)?.label}{m.r && <strong>{m.r}</strong>}</li>)}</ul>
+  );
+  const first = wide || organs.length <= 3 ? organs.length : 2;
+  return (
+    <div class="card-organs">
+      <dt>Commissioni e altri organi</dt>
+      <dd>
+        {list(organs.slice(0, first))}
+        {first < organs.length && (
+          <details class="more">
+            <summary>Mostra altre {organs.length - first}</summary>
+            {list(organs.slice(first))}
+          </details>
+        )}
+      </dd>
+    </div>
   );
 }

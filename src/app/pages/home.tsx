@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo } from 'preact/hooks';
 import { MODES, modeInfo } from '../../quiz/modes.ts';
 import type { Mode } from '../../quiz/modes.ts';
 import { isDue, knowledge } from '../../quiz/progress.ts';
 import { eligible, MAX_ROUNDS, setupProblem } from '../../quiz/session.ts';
-import { activeDeputies, dataset, deputiesBySeat, familyList, formatDate, organsById, seatMap } from '../state/data.ts';
+import { activeDeputies, dataset, deputiesBySeat, formatDate, seatMap } from '../state/data.ts';
 import { href } from '../state/router.ts';
 import { progress, quizSetup, selection, settings, today } from '../state/store.ts';
 import type { QuizSetup } from '../state/store.ts';
@@ -67,36 +67,20 @@ export function Home() {
   );
 }
 
-/** Chi allenare. Se non ci sta nello schermo resta chiuso, con le scelte attuali nel titolo. */
+/** Chi allenare: tutte le scelte restano in vista, senza pannelli da aprire. */
 function Who() {
   const setup = quizSetup.value;
-  const [open] = useState(() => matchMedia('(min-width: 62rem) and (min-height: 58rem)').matches);
-  const summary = setup.source === 'selezione'
-    ? count(selection.value.length, 'deputato scelto', 'deputati scelti')
-    : [
-      familyList.value.find((f) => f.key === setup.group)?.short ?? 'Tutti i gruppi',
-      organsById.value.get(setup.organ)?.label,
-      count(setup.rounds, 'domanda', 'domande'),
-    ].filter(Boolean).join(', ');
+  const chosen = setup.source === 'selezione';
   return (
-    <details class="accordion who" open={open}>
-      <summary class="accordion-button"><strong>Chi allenare</strong> <span>{summary}</span></summary>
+    <fieldset class="who">
+      <legend>Chi allenare</legend>
       <div class="who-fields">
-        <div class="field">
-          <label for="fonte">Deputati</label>
-          <select class="form-select" id="fonte" name="fonte" value={setup.source} onChange={(e) => update({ source: e.currentTarget.value as QuizSetup['source'] })}>
-            <option value="tutti">Tutti, con i filtri</option>
-            <option value="selezione">Selezione personale</option>
-          </select>
-        </div>
-        {setup.source === 'selezione' ? (
-          <p class="who-selection"><a class="btn btn-outline-primary" href={href('/selezione')}>Scegli i deputati</a> {summary}</p>
-        ) : (
+        {!chosen && (
           <>
             <GroupSelect id="gruppo" value={setup.group} onChange={(group) => update({ group })} />
             <OrganSelect id="commissione" value={setup.organ} onChange={(organ) => update({ organ })} />
             <div class="field">
-              <label for="domande">Domande (da 1 a {MAX_ROUNDS})</label>
+              <label for="domande">Domande (1-{MAX_ROUNDS})</label>
               <input class="form-control"
                 id="domande" name="domande" type="number" inputMode="numeric" min={1} max={MAX_ROUNDS} required value={setup.rounds}
                 onChange={(e) => {
@@ -110,14 +94,22 @@ function Who() {
             <div class="field">
               <label for="ordine">Ordine</label>
               <select class="form-select" id="ordine" name="ordine" value={setup.order} onChange={(e) => update({ order: e.currentTarget.value as QuizSetup['order'] })}>
-                <option value="mirato">Prima chi va ripassato</option>
+                <option value="mirato">Da ripassare</option>
                 <option value="casuale">A caso</option>
               </select>
             </div>
           </>
         )}
+        <div class="field">
+          <label for="fonte">Deputati</label>
+          <select class="form-select" id="fonte" name="fonte" value={setup.source} onChange={(e) => update({ source: e.currentTarget.value as QuizSetup['source'] })}>
+            <option value="tutti">Tutti, con i filtri</option>
+            <option value="selezione">Selezione personale</option>
+          </select>
+        </div>
+        {chosen && <p class="who-selection"><a class="btn btn-outline-primary" href={href('/selezione')}>Scegli i deputati</a> {count(selection.value.length, 'deputato scelto', 'deputati scelti')}</p>}
       </div>
-    </details>
+    </fieldset>
   );
 }
 

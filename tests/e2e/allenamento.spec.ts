@@ -67,8 +67,6 @@ test('manuale: cognome con un errore di battitura, gruppo e aiuti', async ({ pag
 
 test('manuale: con un gruppo già scelto chiede solo il cognome', async ({ page }) => {
   await page.goto('./');
-  const who = page.locator('.who');
-  if ((await who.getAttribute('open')) === null) await who.locator('summary').click();
   await page.getByLabel('Gruppo parlamentare').selectOption({ label: 'Lega' });
   await begin(page, 'Manuale', 1);
   await expect(page.getByLabel('Cognome')).toBeVisible();
