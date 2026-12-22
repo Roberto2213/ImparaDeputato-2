@@ -14,8 +14,6 @@ import { archive, editArchive, loadArchive } from './repository.ts';
 import { resumeUpdate, runUpdate, update } from './update.ts';
 import { Upload } from './upload.tsx';
 
-declare const __REPOSITORY__: string;
-
 export const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
 export default function Admin() {

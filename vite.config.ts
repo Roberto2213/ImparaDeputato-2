@@ -1,10 +1,16 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /** Percorso del sito: "/" su un dominio proprio, "/nome-repo/" su GitHub Pages. */
 const base = `/${(process.env['BASE_PATH'] ?? '').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
+
+/** Indirizzo pubblico del sito, da cui l'app Android prende le versioni nuove. */
+const site = (process.env['SITE_URL'] || 'https://roberto2213.github.io/ImparaDeputato-2').replace(/\/$/, '');
+
+/** Versione dell'app Android (versionCode in android/app/build.gradle) che il sito richiede: va alzata solo aggiungendo componenti nativi. */
+const MIN_SHELL = 1;
 
 /** Pagine con un indirizzo proprio: GitHub Pages non sa reindirizzarle a index.html, quindi ognuna ha la sua copia. */
 const ROUTES = ['allenamento', 'selezione', 'deputati', 'emiciclo', 'progressi', 'novita', 'impostazioni', 'amministrazione', '404'];
@@ -15,7 +21,7 @@ const STATIC = ['manifest.webmanifest', 'icons/icona.svg', 'icons/icona-192.png'
 const hash = (text: string | Uint8Array, format: 'base64' | 'hex' = 'hex') => createHash('sha256').update(text).digest(format);
 
 /** Politica dei contenuti: solo script di questo sito, più quello in linea del tema riconosciuto dalla sua impronta. */
-const contentPolicy = (): Plugin => ({
+const contentPolicy = (app: boolean): Plugin => ({
   name: 'politica-contenuti',
   apply: 'build',
   transformIndexHtml: {
@@ -24,7 +30,7 @@ const contentPolicy = (): Plugin => ({
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${hash(m[1]!, 'base64')}'`);
       const policy = [
         "default-src 'self'", `script-src 'self' ${inline.join(' ')}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:",
-        "connect-src 'self' https://api.github.com", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+        `connect-src 'self' https://api.github.com${app ? ` ${new URL(site).origin}` : ''}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'",
       ].join('; ');
       return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
     },
@@ -49,14 +55,35 @@ const offline = (): Plugin => ({
   },
 });
 
-export default defineConfig({
-  base,
-  plugins: [contentPolicy(), offline()],
+/** Per l'app Android: service worker per le sole foto e impronta della versione, calcolata su tutti i file. */
+const androidApp = (): Plugin => ({
+  name: 'app-android',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'sw.js', source: readFileSync('src/sw.js', 'utf8').replace('__SOLO_FOTO__', 'si') });
+    this.emitFile({ type: 'asset', fileName: 'errore.html', source: readFileSync('app/errore.html') });
+  },
+  closeBundle() {
+    const files = readdirSync('dist-app', { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile() && f.name !== 'versione.json').map((f) => `${f.parentPath}/${f.name}`).sort();
+    const version = hash(files.map((f) => `${f} ${hash(readFileSync(f))}`).join('\n')).slice(0, 12);
+    writeFileSync('dist-app/versione.json', JSON.stringify({ versione: version, guscio: MIN_SHELL }));
+  },
+});
+
+export default defineConfig(({ mode }) => ({
+  base: mode === 'app' ? '/' : base,
+  plugins: mode === 'app' ? [contentPolicy(true), androidApp()] : [contentPolicy(false), offline()],
   // Su GitHub Actions è "proprietario/nome": l'area di amministrazione lo propone già compilato.
-  define: { __REPOSITORY__: JSON.stringify(process.env['GITHUB_REPOSITORY'] ?? '') },
+  define: {
+    __REPOSITORY__: JSON.stringify(process.env['GITHUB_REPOSITORY'] ?? ''),
+    __APP__: String(mode === 'app'),
+    __SITE__: JSON.stringify(site),
+  },
   // light-dark() resta com'è: la conversione per i browser vecchi non segue il tema scelto a mano.
   // Bootstrap Italia usa ancora @import: gli avvisi di Sass riguardano i suoi sorgenti, non i nostri.
   css: { preprocessorOptions: { scss: { loadPaths: ['node_modules/bootstrap-italia/src/scss'], quietDeps: true, silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'] } } },
-  build: { target: 'es2022', cssTarget: ['chrome123', 'firefox120', 'safari17.5'], modulePreload: { polyfill: false } },
+  build: { outDir: mode === 'app' ? 'dist-app' : 'dist', target: 'es2022', cssTarget: ['chrome123', 'firefox120', 'safari17.5'], modulePreload: { polyfill: false } },
   test: { include: ['tests/unit/**/*.test.ts'] },
-});
+}));

@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "pipeline", "tests", "vite.config.ts", "playwright.config.ts"]
+  "include": ["src", "app", "pipeline", "tests", "vite.config.ts", "capacitor.config.ts", "playwright.config.ts"]
 }

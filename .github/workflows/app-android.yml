@@ -1,0 +1,102 @@
+name: App Android
+
+# Serve solo quando cambia la parte Android: dati e pagine arrivano alle app già installate con "Pubblica il sito".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'capacitor.config.ts', '.github/workflows/app-android.yml', 'app/prova.ts']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-android
+  cancel-in-progress: true
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - name: Compila l'app di prova
+        run: npm run build:app && npx cap sync android && cd android && ./gradlew assembleDebug --console=plain
+        env:
+          SITE_URL: http://localhost:8099
+      - name: Attiva l'accelerazione dell'emulatore
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prova l'app in un telefono Android simulato
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: node app/prova.ts
+      - name: Conserva le schermate
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: schermate
+          path: test-results/app/schermate
+
+  apk:
+    needs: prova
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - name: Prepara la chiave
+        id: chiave
+        run: |
+          if [ -z "$CHIAVE" ]; then echo "::warning::Manca il segreto ANDROID_CHIAVE: l'APK non sarà firmato né pubblicato."; exit 0; fi
+          echo "$CHIAVE" | base64 -d > "$RUNNER_TEMP/chiave.jks"
+          echo "file=$RUNNER_TEMP/chiave.jks" >> "$GITHUB_OUTPUT"
+        env:
+          CHIAVE: ${{ secrets.ANDROID_CHIAVE }}
+      - name: Compila l'app
+        run: npm run build:app && npx cap sync android && cd android && ./gradlew assembleRelease --console=plain
+        env:
+          CHIAVE_FILE: ${{ steps.chiave.outputs.file }}
+          CHIAVE_PASSWORD: ${{ secrets.ANDROID_CHIAVE_PASSWORD }}
+      - name: Conserva l'APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/release/*.apk
+      - name: Pubblica l'APK tra le versioni
+        if: steps.chiave.outputs.file
+        run: |
+          code=$(sed -nE 's/^ *versionCode ([0-9]+).*/\1/p' android/app/build.gradle)
+          cp android/app/build/outputs/apk/release/app-release.apk ImparaDeputato.apk
+          gh release view "app-$code" >/dev/null 2>&1 || gh release create "app-$code" --title "App Android $code" --notes "Scarica ImparaDeputato.apk sul telefono e aprilo. Dati e pagine si aggiornano poi da soli."
+          gh release upload "app-$code" ImparaDeputato.apk --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

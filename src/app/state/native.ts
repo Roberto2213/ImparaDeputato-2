@@ -1,0 +1,78 @@
+/**
+ * Solo nell'app Android. L'app contiene il sito com'era quando è stata costruita; a ogni apertura guarda se
+ * su GitHub Pages c'è una versione diversa (codice o dati), la scarica e la usa dall'avvio successivo.
+ * Se una versione scaricata non riesce a partire, il componente nativo torna da solo a quella di prima.
+ */
+import { App } from '@capacitor/app';
+import { SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { effect } from '@preact/signals';
+import { dataset } from './data.ts';
+import { settings } from './store.ts';
+
+interface Release {
+  versione: string;
+  /** Versione minima dell'app installata: cresce solo quando il sito usa funzioni native nuove. */
+  guscio: number;
+}
+interface RemoteRelease extends Release {
+  zip: string;
+  sha256: string;
+}
+export type Outcome = { state: 'aggiornata' } | { state: 'pronta'; apply: () => void } | { state: 'app-vecchia' };
+
+const getJson = async <T>(url: string): Promise<T> => {
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return (await response.json()) as T;
+};
+
+let running: Promise<Outcome> | null = null;
+
+/** Più richieste insieme (avvio, ritorno all'app, pulsante) fanno un solo controllo. */
+export const checkRelease = (): Promise<Outcome> => (running ??= findRelease().finally(() => (running = null)));
+
+async function findRelease(): Promise<Outcome> {
+  const [installed, remote] = await Promise.all([getJson<Release>('/versione.json'), getJson<RemoteRelease>(`${__SITE__}/app/versione.json`)]);
+  if (installed.versione === remote.versione) return { state: 'aggiornata' };
+  if (Number((await App.getInfo()).build) < remote.guscio) return { state: 'app-vecchia' };
+  const { bundles } = await CapacitorUpdater.list();
+  // Già provata e tornata indietro: riprovarla a ogni apertura darebbe solo avvii lenti.
+  if (bundles.some((b) => b.version === remote.versione && b.status === 'error')) return { state: 'aggiornata' };
+  let bundle = bundles.find((b) => b.version === remote.versione && (b.status === 'pending' || b.status === 'success'));
+  if (!bundle) {
+    bundle = await CapacitorUpdater.download({ url: `${__SITE__}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
+    // Senza questa attesa il cambio avverrebbe passando a un'altra app, a metà di un allenamento.
+    await CapacitorUpdater.setMultiDelay({ delayConditions: [{ kind: 'kill' }] });
+    await CapacitorUpdater.next({ id: bundle.id });
+    const { bundle: current } = await CapacitorUpdater.current();
+    for (const old of bundles) if (old.id !== current.id && old.id !== 'builtin') await CapacitorUpdater.delete({ id: old.id }).catch(() => { /* ci si riprova la prossima volta */ });
+  }
+  const { id } = bundle;
+  return { state: 'pronta', apply: () => void CapacitorUpdater.set({ id }) };
+}
+
+export function startNative(onOutcome: (outcome: Outcome) => void): void {
+  // La versione è buona solo se è arrivata a mostrare i deputati.
+  const stop = effect(() => {
+    if (dataset.value) void CapacitorUpdater.notifyAppReady();
+  });
+  addEventListener('pagehide', stop, { once: true });
+  // La barra dei pulsanti di Android segue il tema scelto; quella in alto sta sempre sul blu della testata.
+  effect(() => {
+    const style = { sistema: SystemBarsStyle.Default, chiaro: SystemBarsStyle.Light, scuro: SystemBarsStyle.Dark }[settings.value.theme];
+    void SystemBars.setStyle({ style, bar: SystemBarType.NavigationBar });
+  });
+  void App.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : void App.minimizeApp()));
+  const check = () => void checkRelease().then(onOutcome, () => { /* senza rete si resta alla versione che c'è */ });
+  void App.addListener('resume', check);
+  check();
+}
+
+/** Nelle app Android i file non si scaricano: si passano al menu Condividi. */
+export async function shareFile(name: string, text: string): Promise<void> {
+  const { uri } = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+  await Share.share({ title: name, files: [uri] }).catch(() => { /* chiuso senza scegliere */ });
+}

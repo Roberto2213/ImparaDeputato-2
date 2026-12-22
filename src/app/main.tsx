@@ -42,7 +42,7 @@ function App() {
       <Shell>
         <h1>I dati non si sono caricati</h1>
         <p>Controlla la connessione e riprova.</p>
-        <button type="button" class="primary" onClick={() => void loadData()}>Riprova</button>
+        <button type="button" class="btn btn-primary" onClick={() => void loadData()}>Riprova</button>
       </Shell>
     );
   }

@@ -92,7 +92,7 @@ dialog::backdrop { background: rgb(0 20 41 / .7); overflow: hidden; overscroll-b
 /* Resta in vista scorrendo e non toglie spazio al contenuto. */
 .dialog-close { position: sticky; z-index: 1; top: .5rem; display: grid; margin: .5rem .5rem -3.25rem auto; border-radius: 50%; background: var(--piano); }
 @media (width < 40rem) {
-  dialog { width: 100%; max-width: none; margin: auto 0 0; max-height: calc(100dvh - 2rem); border-radius: 8px 8px 0 0; }
+  dialog { width: 100%; max-width: none; margin: auto 0 0; max-height: calc(100dvh - 2rem - var(--sopra)); padding-bottom: var(--sotto); border-radius: 8px 8px 0 0; }
 }
 
 .dialog-close .icon { width: 2rem; height: 2rem; }

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-app/
 .cache/
 test-results/
 playwright-report/

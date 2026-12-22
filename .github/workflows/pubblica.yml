@@ -40,6 +40,11 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: ${{ steps.pagine.outputs.base_path }}
+      # Le app Android già installate prendono da qui codice e dati nuovi.
+      - name: Aggiunge il pacchetto per l'app Android
+        run: npm run build:app && npm run pacchetto
+        env:
+          SITE_URL: ${{ steps.pagine.outputs.base_url }}
       - name: Prepara i file
         uses: actions/upload-pages-artifact@v5
         with:

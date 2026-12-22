@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { activeDeputies } from '../state/data.ts';
-import { checkForUpdate, installApp, installPrompt, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
+import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
 import { href } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import type { Settings as Preferences, Theme } from '../state/store.ts';
@@ -30,7 +30,7 @@ export function Settings() {
       </section>
       <section class="panel">
         <h2>Senza connessione</h2>
-        <p>Il sito funziona anche senza rete dopo la prima visita. Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
+        <p>{__APP__ ? "L'app funziona anche senza rete." : 'Il sito funziona anche senza rete dopo la prima visita.'} Le foto si salvano man mano che le vedi: qui puoi scaricarle tutte insieme (circa 35 MB).</p>
         {download.state === 'corso' ? (
           <>
             <label for="foto-avanzamento">{download.done} foto su {download.total}</label>
@@ -51,7 +51,8 @@ export function Settings() {
         <h2>App</h2>
         <div class="actions">
           {installPrompt.value && <button class="btn btn-outline-primary" type="button" onClick={() => void installApp()}>Installa l'app</button>}
-          <button class="btn btn-outline-primary" type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti dell'app</button>
+          <button class="btn btn-outline-primary" type="button" onClick={async () => { setUpdateMessage('Controllo…'); setUpdateMessage(await checkForUpdate()); }}>Cerca aggiornamenti{__APP__ ? '' : " dell'app"}</button>
+          {outdatedApp.value && __REPOSITORY__ && <a class="btn btn-outline-primary" href={APK_URL}>Scarica l'app per Android</a>}
         </div>
         <p role="status">{updateMessage}</p>
       </section>

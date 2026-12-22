@@ -1,0 +1,19 @@
+import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  // Non va mai cambiato: per Android un identificativo diverso è un'altra app.
+  appId: 'io.github.roberto2213.imparadeputato',
+  appName: 'ImparaDeputato',
+  webDir: 'dist-app',
+  backgroundColor: '#0066cc',
+  // Sotto questa versione del browser di sistema i colori non funzionano: si spiega come aggiornarlo.
+  server: { errorPath: 'errore.html' },
+  android: { minWebViewVersion: 123 },
+  plugins: {
+    SystemBars: { insetsHandling: 'css', style: 'DARK' },
+    // Gli aggiornamenti arrivano solo dal nostro sito (src/app/state/native.ts): i server di Capgo restano spenti.
+    CapacitorUpdater: { autoUpdate: 'off', updateUrl: '', statsUrl: '', channelUrl: '', appReadyTimeout: 15_000, autoDeleteFailed: false },
+  },
+};
+
+export default config;

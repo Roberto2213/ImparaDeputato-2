@@ -116,9 +116,12 @@ export function ProgressPage() {
 function Backup({ started }: { started: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(progress.value)], { type: 'application/json' }));
-    Object.assign(document.createElement('a'), { href: url, download: `progressi-${today()}.json` }).click();
+  const download = async () => {
+    const name = `progressi-${today()}.json`;
+    const text = JSON.stringify(progress.value);
+    if (__APP__) return (await import('../state/native.ts')).shareFile(name, text);
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: url, download: name }).click();
     URL.revokeObjectURL(url);
   };
   const restore = async (file: File | undefined) => {
@@ -137,7 +140,7 @@ function Backup({ started }: { started: boolean }) {
       <h2>Copia dei progressi</h2>
       <p>I progressi stanno solo su questo dispositivo. Salvane una copia per portarli su un altro.</p>
       <div class="actions">
-        <button class="btn btn-outline-primary" type="button" onClick={download} disabled={!started}>Salva una copia</button>
+        <button class="btn btn-outline-primary" type="button" onClick={() => void download()} disabled={!started}>Salva una copia</button>
         <button class="btn btn-outline-primary" type="button" onClick={() => input.current?.click()}>Ripristina da una copia</button>
         <button
           type="button" class="btn btn-outline-primary" disabled={!started}

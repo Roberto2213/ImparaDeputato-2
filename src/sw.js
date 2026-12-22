@@ -10,9 +10,12 @@ const PHOTOS = 'foto';
 const FILES = [/* __FILE__ */];
 const DATA_FILES = ['dati/deputati.json', 'dati/emiciclo.json', 'dati/novita.json', 'dati/verifica.json'];
 const PHOTO_HOST = 'documenti.camera.it';
+/** Nell'app Android i file del sito sono già sul telefono: qui restano solo le foto. */
+const PHOTOS_ONLY = '__SOLO_FOTO__' === 'si';
 const scope = self.registration.scope;
 
 self.addEventListener('install', (event) => {
+  if (PHOTOS_ONLY) return void self.skipWaiting();
   event.waitUntil((async () => {
     const app = await caches.open(APP);
     await app.addAll(FILES.map((file) => new Request(new URL(file, scope), { cache: 'reload' })));
@@ -41,6 +44,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   if (url.hostname === PHOTO_HOST) {
     if (request.destination === 'image') event.respondWith(photo(request));
+  } else if (PHOTOS_ONLY) {
+    // Alla rete, o ai file dentro l'app.
   } else if (url.href.startsWith(`${scope}dati/`)) {
     event.respondWith(freshData(event, url.origin + url.pathname));
   } else if (url.href.startsWith(scope)) {

@@ -2,7 +2,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { dataset, loadError } from '../state/data.ts';
-import { applyUpdate, updateReady } from '../state/offline.ts';
+import { APK_URL, outdatedApp, updateReady } from '../state/offline.ts';
 import { href, navigate, path } from '../state/router.ts';
 import { settings } from '../state/store.ts';
 import { adminUser } from '../state/session.ts';
@@ -99,8 +99,14 @@ export function Shell({ children }: { children: ComponentChildren }) {
       <DeputyCard />
       {updateReady.value && !playing && (
         <div class="avviso-versione" role="status">
-          <p>È pronta una nuova versione del sito.</p>
-          <button type="button" class="btn btn-primary" onClick={applyUpdate}>Aggiorna</button>
+          <p>È pronta una nuova versione{__APP__ ? ' dell\'app e dei dati' : ' del sito'}.</p>
+          <button type="button" class="btn btn-primary" onClick={() => updateReady.value?.()}>Aggiorna</button>
+        </div>
+      )}
+      {outdatedApp.value && !playing && (
+        <div class="avviso-versione" role="status">
+          <p>Questa app è troppo vecchia per ricevere i nuovi dati.</p>
+          <a class="btn btn-primary" href={APK_URL}>Scarica la nuova</a>
         </div>
       )}
     </div>

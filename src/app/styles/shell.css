@@ -1,4 +1,12 @@
-.shell { display: flex; flex-direction: column; min-height: 100dvh; }
+:root {
+  /* Spazio delle barre di sistema: nell'app Android lo comunica Capacitor, altrove il browser. */
+  --sopra: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sotto: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+body { padding-top: var(--sopra); }
+/* Sotto l'ora e la batteria c'è sempre il blu, anche durante l'allenamento e scorrendo. */
+body::before { content: ''; position: fixed; z-index: 6; inset: 0 0 auto; height: var(--sopra); background: var(--testata-alta); }
+.shell { display: flex; flex-direction: column; min-height: calc(100dvh - var(--sopra)); }
 .skiplinks { position: fixed; z-index: 5; inset: 0 0 auto; translate: 0 -110%; }
 .skiplinks:focus-within { translate: none; }
 .wrap { width: 100%; max-width: 82rem; margin: 0 auto; padding-inline: var(--margine); }
@@ -64,11 +72,11 @@ main:focus { outline: none; }
 @media (width < 62rem) {
   .it-header-slim-wrapper { font-size: .8125rem; }
   .it-header-slim-wrapper .wrap { min-height: 1.875rem; }
-  .shell:not([data-playing]) { --tab: calc(4rem + env(safe-area-inset-bottom)); padding-bottom: var(--tab); }
+  .shell:not([data-playing]) { --tab: calc(4rem + var(--sotto)); padding-bottom: var(--tab); }
   .shell[data-playing] .it-header-wrapper { display: none; }
   .bottom-nav { display: block; z-index: 4; height: var(--tab); overflow: visible; }
   .bottom-nav::before { content: none; }
-  .bottom-nav ul { height: 100%; align-items: stretch; padding-bottom: env(safe-area-inset-bottom); background: var(--piano); border-top: 1px solid var(--linea); box-shadow: 0 -.125rem .75rem rgb(0 43 85 / .1); }
+  .bottom-nav ul { height: 100%; align-items: stretch; padding-bottom: var(--sotto); background: var(--piano); border-top: 1px solid var(--linea); box-shadow: 0 -.125rem .75rem rgb(0 43 85 / .1); }
   .bottom-nav ul li { flex: 1 1 0; min-width: 0; margin: 0; }
   .bottom-nav a { display: grid; align-content: center; justify-items: center; gap: .125rem; height: 100%; color: var(--tenue); border-top: 3px solid transparent; }
   .bottom-nav a.active { color: var(--blu); border-top-color: var(--blu); }

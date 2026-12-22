@@ -1,11 +1,21 @@
 /** App installabile, uso senza rete e salvataggio delle foto. */
 import { signal } from '@preact/signals';
+import type { Outcome } from './native.ts';
 import { loadData } from './data.ts';
 import type { DeputyView } from './data.ts';
 import { href } from './router.ts';
 
 export const PHOTO_CACHE = 'foto';
-export const updateReady = signal<ServiceWorker | null>(null);
+/** Passa alla versione nuova, quando ce n'è una pronta. */
+export const updateReady = signal<(() => void) | null>(null);
+/** L'app Android installata è troppo vecchia per le versioni nuove del sito: ne serve una nuova. */
+export const outdatedApp = signal(false);
+export const APK_URL = `https://github.com/${__REPOSITORY__}/releases/latest/download/ImparaDeputato.apk`;
+
+const noteOutcome = (outcome: Outcome): void => {
+  outdatedApp.value = outcome.state === 'app-vecchia';
+  updateReady.value = outcome.state === 'pronta' ? outcome.apply : null;
+};
 export const installPrompt = signal<InstallPromptEvent | null>(null);
 export const savedPhotos = signal(0);
 
@@ -21,7 +31,13 @@ export function startOffline(): void {
     installPrompt.value = e as InstallPromptEvent;
   });
   void countPhotos();
+  if (__APP__) void import('./native.ts').then(({ startNative }) => startNative(noteOutcome));
   if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
+  if (__APP__) {
+    // Nell'app i file ci sono già: il service worker salva solo le foto.
+    void navigator.serviceWorker.register('/sw.js');
+    return;
+  }
   const controlled = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -36,17 +52,26 @@ export function startOffline(): void {
   navigator.serviceWorker.register(href('/sw.js')).then((reg) => {
     registration = reg;
     const watch = (worker: ServiceWorker | null) => worker?.addEventListener('statechange', () => {
-      if (worker.state === 'installed' && navigator.serviceWorker.controller) updateReady.value = worker;
+      if (worker.state === 'installed' && navigator.serviceWorker.controller) updateReady.value = () => worker.postMessage('attiva');
     });
-    if (reg.waiting && navigator.serviceWorker.controller) updateReady.value = reg.waiting;
+    const { waiting } = reg;
+    if (waiting && navigator.serviceWorker.controller) updateReady.value = () => waiting.postMessage('attiva');
     watch(reg.installing);
     reg.addEventListener('updatefound', () => watch(reg.installing));
   }, () => { /* senza service worker il sito funziona comunque, ma solo con la rete */ });
 }
 
-export const applyUpdate = (): void => updateReady.value?.postMessage('attiva');
-
 export async function checkForUpdate(): Promise<string> {
+  if (__APP__) {
+    const { checkRelease } = await import('./native.ts');
+    try {
+      const outcome = await checkRelease();
+      noteOutcome(outcome);
+      return { aggiornata: "L'app e i dati sono già aggiornati.", pronta: "C'è una nuova versione: la trovi nell'avviso in basso.", 'app-vecchia': "Per continuare ad aggiornarti serve la nuova versione dell'app: scaricala da qui sotto." }[outcome.state];
+    } catch {
+      return 'Non riesco a controllare: sembra che non ci sia connessione.';
+    }
+  }
   await loadData();
   if (!registration) return 'I dati sono stati ricaricati.';
   try {
