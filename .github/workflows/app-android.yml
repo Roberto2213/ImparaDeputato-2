@@ -107,12 +107,20 @@ jobs:
         with:
           name: apk
           path: android/app/build/outputs/apk/release/*.apk
-      - name: Pubblica l'APK tra le versioni
-        if: steps.chiave.outputs.file
+      # Con la chiave la versione è pubblica; senza, l'APK non firmato resta in una bozza che vede solo chi gestisce il repository.
+      - name: Mette l'APK tra le versioni
         run: |
-          code=$(sed -nE 's/^ *versionCode ([0-9]+).*/\1/p' android/app/build.gradle)
-          cp android/app/build/outputs/apk/release/app-release.apk ImparaDeputato.apk
-          gh release view "app-$code" >/dev/null 2>&1 || gh release create "app-$code" --title "App Android $code" --notes "Scarica ImparaDeputato.apk sul telefono e aprilo. Dati e pagine si aggiornano poi da soli."
-          gh release upload "app-$code" ImparaDeputato.apk --clobber
+          tag="app-$(sed -nE 's/^ *versionCode ([0-9]+).*/\1/p' android/app/build.gradle)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --draft --title "App Android ${tag#app-}" --notes "Scarica ImparaDeputato.apk sul telefono e aprilo. Dati e pagine si aggiornano poi da soli."
+          if [ -n "$FIRMATO" ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk ImparaDeputato.apk
+            gh release upload "$tag" ImparaDeputato.apk --clobber
+            gh release delete-asset "$tag" non-firmato.apk --yes 2>/dev/null || true
+            gh release edit "$tag" --draft=false --latest
+          else
+            cp android/app/build/outputs/apk/release/app-release-unsigned.apk non-firmato.apk
+            gh release upload "$tag" non-firmato.apk --clobber
+          fi
         env:
+          FIRMATO: ${{ steps.chiave.outputs.file }}
           GH_TOKEN: ${{ github.token }}
