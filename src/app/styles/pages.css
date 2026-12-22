@@ -8,7 +8,7 @@
 .knowledge-count { color: var(--testo); font-size: 1.125rem; }
 .knowledge-count strong { color: var(--blu); font-size: 2.25rem; font-variant-numeric: tabular-nums; line-height: 1; }
 
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: .625rem; }
 .modes legend { margin: 0 0 .5rem; }
 .mode {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; column-gap: .75rem; min-height: 4.25rem;

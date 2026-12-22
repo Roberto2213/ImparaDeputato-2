@@ -5,7 +5,7 @@ import { isDue, knowledge } from '../../quiz/progress.ts';
 import { eligible, MAX_ROUNDS, setupProblem } from '../../quiz/session.ts';
 import { activeDeputies, dataset, deputiesBySeat, familyList, formatDate, organsById, seatMap } from '../state/data.ts';
 import { href } from '../state/router.ts';
-import { progress, quizSetup, selection, today } from '../state/store.ts';
+import { progress, quizSetup, selection, settings, today } from '../state/store.ts';
 import type { QuizSetup } from '../state/store.ts';
 import { pool, startTraining } from '../state/training.ts';
 import { Board } from '../ui/board.tsx';
@@ -124,8 +124,8 @@ function Who() {
 /** Il tabellone: ogni deputato che impari accende il suo seggio. */
 export function KnowledgeBoard({ skill }: { skill: 'volto' | 'seggio' }) {
   const states = useMemo(
-    () => new Map(activeDeputies.value.map((d) => [d.id, knowledge(progress.value, d.id, skill)])),
-    [activeDeputies.value, progress.value, skill],
+    () => new Map(activeDeputies.value.map((d) => [d.id, knowledge(progress.value, d.id, skill, settings.value.learnAfter)])),
+    [activeDeputies.value, progress.value, settings.value.learnAfter, skill],
   );
   if (!seatMap.value) return null;
   const learned = [...states.values()].filter((s) => s === 'imparato').length;
@@ -146,7 +146,7 @@ export function KnowledgeBoard({ skill }: { skill: 'volto' | 'seggio' }) {
         <p class="knowledge-count">
           {skill === 'volto' ? 'Ne riconosci ' : 'Sai dove siedono in '}<strong>{learned}</strong> su {total}
         </p>
-        <p>{studying ? `${count(studying, 'altro è', 'altri sono')} in studio.` : ''} {learned === 0 && 'Un seggio si accende quando indovini chi lo occupa in tre giorni diversi.'}</p>
+        <p>{studying ? `${count(studying, 'altro è', 'altri sono')} in studio.` : ''} {learned === 0 && (settings.value.learnAfter === 1 ? 'Un seggio si accende quando indovini chi lo occupa.' : `Un seggio si accende quando indovini chi lo occupa ${settings.value.learnAfter} volte di fila.`)}</p>
       </figcaption>
     </figure>
   );

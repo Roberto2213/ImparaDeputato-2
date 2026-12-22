@@ -1,7 +1,7 @@
 /** Memoria del dispositivo: preferenze, progressi e selezione personale. */
 import { effect, signal } from '@preact/signals';
 import type { Signal } from '@preact/signals';
-import { dayKey, emptyProgress, parseProgress, recordAnswer } from '../../quiz/progress.ts';
+import { dayKey, DEFAULT_LEARNED, emptyProgress, MAX_LEARNED, parseProgress, recordAnswer } from '../../quiz/progress.ts';
 import type { Progress } from '../../quiz/progress.ts';
 import type { Mode, Skill } from '../../quiz/modes.ts';
 import { isMode } from '../../quiz/modes.ts';
@@ -40,6 +40,8 @@ export interface Settings {
   sounds: boolean;
   /** Dopo una risposta giusta passa da solo alla domanda successiva. */
   autoNext: boolean;
+  /** Risposte esatte di fila perché un deputato conti come imparato. */
+  learnAfter: number;
   /** Le tre voci che seguono valgono solo nell'app Android. */
   reminder: boolean;
   /** Ora del promemoria, HH:MM. */
@@ -55,6 +57,7 @@ export const settings = stored<Settings>('preferenze', (raw) => {
     theme: r['theme'] === 'chiaro' || r['theme'] === 'scuro' ? r['theme'] : 'sistema',
     sounds: r['sounds'] !== false,
     autoNext: r['autoNext'] === true,
+    learnAfter: Number.isInteger(r['learnAfter']) && (r['learnAfter'] as number) >= 1 && (r['learnAfter'] as number) <= MAX_LEARNED ? (r['learnAfter'] as number) : DEFAULT_LEARNED,
     reminder: r['reminder'] === true,
     reminderTime: typeof r['reminderTime'] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r['reminderTime']) ? r['reminderTime'] : '18:00',
     vibration: r['vibration'] !== false,

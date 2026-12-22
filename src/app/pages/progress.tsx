@@ -3,7 +3,7 @@ import { MODES } from '../../quiz/modes.ts';
 import type { Skill } from '../../quiz/modes.ts';
 import { addDays, emptyProgress, isDue, knowledge, parseProgress, streak } from '../../quiz/progress.ts';
 import { activeDeputies, familyList } from '../state/data.ts';
-import { progress, quizSetup, today } from '../state/store.ts';
+import { progress, quizSetup, today, settings } from '../state/store.ts';
 import { startReview } from '../state/training.ts';
 import { count, DeputyLine, DeputyLink } from '../ui/bits.tsx';
 import { KnowledgeBoard } from './home.tsx';
@@ -18,7 +18,7 @@ export function ProgressPage() {
   const card = (id: string) => data.cards[id]?.[skill];
   const due = people.filter((d) => isDue(card(d.id), day));
   const hardest = people
-    .filter((d) => (card(d.id)?.missed ?? 0) > 0 && knowledge(data, d.id, skill) !== 'imparato')
+    .filter((d) => (card(d.id)?.missed ?? 0) > 0 && knowledge(data, d.id, skill, settings.value.learnAfter) !== 'imparato')
     .sort((a, b) => card(b.id)!.missed / card(b.id)!.seen - card(a.id)!.missed / card(a.id)!.seen || card(b.id)!.missed - card(a.id)!.missed)
     .slice(0, 8);
   const review = (ids: string[]) => {
@@ -76,8 +76,8 @@ export function ProgressPage() {
               <tbody>
                 {familyList.value.map((f) => {
                   const members = people.filter((d) => d.family === f.key);
-                  const known = members.filter((d) => knowledge(data, d.id, skill) === 'imparato').length;
-                  const studying = members.filter((d) => knowledge(data, d.id, skill) === 'in-studio').length;
+                  const known = members.filter((d) => knowledge(data, d.id, skill, settings.value.learnAfter) === 'imparato').length;
+                  const studying = members.filter((d) => knowledge(data, d.id, skill, settings.value.learnAfter) === 'in-studio').length;
                   return (
                     <tr key={f.key} style={{ '--c': f.color, '--sai': known / members.length, '--studi': (known + studying) / members.length }}>
                       <th scope="row"><span class="group-name">{f.short}</span></th>

@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { activeDeputies } from '../state/data.ts';
+import { MAX_LEARNED } from '../../quiz/progress.ts';
 import { APK_URL, checkForUpdate, outdatedApp, installApp, installPrompt, nativeFeatures, photoDownload, downloadPhotos, stopPhotos, savedPhotos } from '../state/offline.ts';
 import { href } from '../state/router.ts';
 import { settings } from '../state/store.ts';
@@ -27,6 +28,12 @@ export function Settings() {
         </fieldset>
         <label class="check"><input class="form-check-input" type="checkbox" name="suoni" checked={sounds} onChange={(e) => update({ sounds: e.currentTarget.checked })} />Suoni durante l'allenamento</label>
         <label class="check"><input class="form-check-input" type="checkbox" name="avanti" checked={autoNext} onChange={(e) => update({ autoNext: e.currentTarget.checked })} />Dopo una risposta giusta passa da solo alla domanda successiva</label>
+        <div class="field">
+          <label for="soglia">Un deputato è imparato dopo</label>
+          <select class="form-select" id="soglia" name="soglia" value={settings.value.learnAfter} onChange={(e) => update({ learnAfter: Number(e.currentTarget.value) })}>
+            {Array.from({ length: MAX_LEARNED }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n === 1 ? '1 risposta esatta' : `${n} risposte esatte di fila`}</option>)}
+          </select>
+        </div>
         {nativeFeatures.value.vibration && (
           <label class="check"><input class="form-check-input" type="checkbox" name="vibrazione" checked={settings.value.vibration} onChange={(e) => update({ vibration: e.currentTarget.checked })} />Vibrazione quando rispondi</label>
         )}

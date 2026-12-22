@@ -1,0 +1,37 @@
+/* Animazioni brevi, solo per chi non ha chiesto di ridurle. Si animano solo opacità, posizione e scala.
+   Il riempimento è "backwards": finita l'animazione non resta nessuna trasformazione che sposti gli elementi fissi. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes entra { from { opacity: 0; translate: 0 .75rem; } }
+  @keyframes appari { from { opacity: 0; } }
+  @keyframes sali { from { translate: 0 100%; } }
+  @keyframes premiato { 50% { scale: 1.035; } }
+  @keyframes scossa { 20%, 60% { translate: -.375rem; } 40%, 80% { translate: .375rem; } }
+
+  /* Cambio di pagina e di domanda */
+  main > :not(.round), .round-photo, .round-map { animation: entra .28s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .round-main > h1, .round-main > .answer-form { animation: entra .25s ease-out backwards; }
+  .options > button { animation: entra .25s ease-out backwards; }
+  .options > :nth-child(2) { animation-delay: 40ms; }
+  .options > :nth-child(3) { animation-delay: 80ms; }
+  .options > :nth-child(4) { animation-delay: 120ms; }
+
+  /* Risposta */
+  .options > button[data-state='giusto'] { animation: premiato .4s ease-out; }
+  .options > button[data-state='sbagliato'] { animation: scossa .4s ease-in-out; }
+  .options > button { transition: opacity .25s, border-color .15s, box-shadow .15s, scale .1s; }
+  .feedback, .avviso-versione { animation: entra .3s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .track li { transition: background-color .3s; }
+
+  /* Scheda del deputato */
+  dialog[open] { animation: entra .25s ease-out backwards; }
+  dialog[open]::backdrop { animation: appari .25s ease-out; }
+  @media (width < 40rem) {
+    dialog[open] { animation: sali .3s cubic-bezier(.2, .7, .2, 1) backwards; }
+  }
+
+  /* Il tocco si sente */
+  .btn:active:not(:disabled), .mode:active, .options > button:active:not(:disabled), .bottom-nav a:active, .btn-icona:active { scale: .97; }
+  .btn, .mode { transition: background-color .15s, border-color .15s, box-shadow .15s, scale .1s; }
+  .bottom-nav a .icon { transition: translate .2s; }
+  .bottom-nav a.active .icon { translate: 0 -.125rem; }
+}

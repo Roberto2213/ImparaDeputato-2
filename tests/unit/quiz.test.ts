@@ -87,7 +87,7 @@ describe('correzione', () => {
 describe('ripasso', () => {
   it('allunga gli intervalli a ogni risposta giusta e ricomincia dopo un errore', () => {
     let card = answerCard(undefined, true, TODAY);
-    expect(card).toEqual({ box: 1, due: '2026-12-22', seen: 1, missed: 0 });
+    expect(card).toEqual({ box: 1, due: '2026-12-22', seen: 1, missed: 0, streak: 1 });
     expect(answerCard(card, true, TODAY)).toMatchObject({ box: 1, due: '2026-12-22', seen: 2 });
     for (let i = 0; i < 6; i++) card = answerCard(card, true, card.due);
     expect(card.box).toBe(INTERVALS.length - 1);
@@ -112,4 +112,16 @@ describe('ripasso', () => {
     expect(parseProgress({ version: 1, cards: { '1': { volto: { box: 99, due: 'x' } }, __proto__x: {} } })!.cards).toEqual({});
   });
   it('usa il giorno locale', () => expect(dayKey(new Date(2026, 0, 5, 0, 30))).toBe('2026-01-05'));
+});
+
+describe('soglia scelta nelle impostazioni', () => {
+  it('conta le risposte esatte di fila, anche nello stesso giorno, e riparte dopo un errore', () => {
+    let progress = emptyProgress();
+    for (let i = 0; i < 4; i++) progress = recordAnswer(progress, '1', 'volto', true, '2026-03-10');
+    expect(knowledge(progress, '1', 'volto', 4)).toBe('imparato');
+    expect(knowledge(progress, '1', 'volto', 5)).toBe('in-studio');
+    expect(progress.cards['1']!.volto!.box).toBe(1);
+    progress = recordAnswer(progress, '1', 'volto', false, '2026-03-10');
+    expect(knowledge(progress, '1', 'volto', 1)).toBe('in-studio');
+  });
 });

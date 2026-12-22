@@ -7,7 +7,7 @@ Riscrittura da zero di [roberto2213/imparadeputato](https://github.com/roberto22
 ## Che cosa fa
 
 - **Sei modalità di allenamento**: Classica (dalla foto al nome), Trova il volto, Manuale (scrivi cognome e gruppo), Chi siede qui?, Indovina il seggio, Clicca il seggio.
-- **Ripasso programmato**: chi sbagli torna presto, chi sai torna dopo giorni o settimane. Sul tabellone dell'Aula si accende il seggio di chi hai imparato.
+- **Ripasso programmato**: chi sbagli torna presto, chi sai torna dopo giorni o settimane. Sul tabellone dell'Aula si accende il seggio di chi hai imparato: quante risposte esatte di fila servono si sceglie nelle impostazioni.
 - **Filtri** per gruppo e commissione, oppure una selezione personale. Risultato finale con record e ripasso degli errori.
 - **Ricerca e schede** di tutti i deputati, **mappa dell'emiciclo** con filtri per gruppo e commissione.
 - **Novità**: chi entra, chi esce, chi cambia gruppo o posto, e i controlli fatti sui dati.
