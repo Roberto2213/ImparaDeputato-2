@@ -23,7 +23,7 @@ interface RemoteRelease extends Release {
   zip: string;
   sha256: string;
 }
-export type Outcome = { state: 'aggiornata' } | { state: 'pronta'; apply: () => void } | { state: 'app-vecchia' };
+export type Outcome = { state: 'aggiornata' } | { state: 'pronta'; apply: () => void } | { state: 'app-vecchia' } | { state: 'non-scaricata'; code: string | undefined };
 
 const getJson = async <T>(url: string): Promise<T> => {
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
@@ -62,7 +62,12 @@ async function findRelease(): Promise<Outcome> {
   if (bundles.some((b) => b.version === remote.versione && b.status === 'error')) return { state: 'aggiornata' };
   let bundle = bundles.find((b) => b.version === remote.versione && (b.status === 'pending' || b.status === 'success'));
   if (!bundle) {
-    bundle = await CapacitorUpdater.download({ url: `${__SITE__}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
+    try {
+      bundle = await CapacitorUpdater.download({ url: `${__SITE__}/app/${remote.zip}`, version: remote.versione, checksum: remote.sha256 });
+    } catch (error) {
+      // Il sito risponde, è lo scaricamento del telefono a non andare: non va detto che manca la rete.
+      return { state: 'non-scaricata', code: (error as { code?: string }).code };
+    }
     localStorage.setItem(READY, bundle.id);
     const { bundle: current } = await CapacitorUpdater.current();
     for (const old of bundles) if (old.id !== current.id && old.id !== 'builtin') await CapacitorUpdater.delete({ id: old.id }).catch(() => { /* ci si riprova la prossima volta */ });

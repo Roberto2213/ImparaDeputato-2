@@ -69,9 +69,13 @@ export async function checkForUpdate(): Promise<string> {
     try {
       const outcome = await checkRelease();
       noteOutcome(outcome);
+      if (outcome.state === 'non-scaricata') {
+        const code = outcome.code ? ` (${outcome.code})` : '';
+        return `C'è una versione nuova, ma il telefono non è riuscito a scaricarla${code}. Spegni risparmio batteria, risparmio dati ed eventuale VPN, poi riprova.`;
+      }
       return { aggiornata: "L'app e i dati sono già aggiornati.", pronta: "C'è una nuova versione: la trovi nell'avviso in basso.", 'app-vecchia': "Per continuare ad aggiornarti serve la nuova versione dell'app: scaricala da qui sotto." }[outcome.state];
     } catch {
-      return 'Non riesco a controllare: sembra che non ci sia connessione.';
+      return 'Non riesco a raggiungere il sito degli aggiornamenti: controlla la connessione.';
     }
   }
   await loadData();
